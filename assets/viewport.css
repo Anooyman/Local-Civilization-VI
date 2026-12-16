@@ -1,0 +1,6 @@
+#chart #terrain3d{display:block;width:100%;height:100%;position:absolute;inset:0;pointer-events:none;z-index:0;background:#3e778e}
+#chart #terrain3d[hidden]{display:none}
+#chart #map{position:relative;z-index:0}
+#chart[data-view="3d"]{background:#356784}
+#chart[data-view="3d"]::after{box-shadow:inset 0 0 34px #103d4e54}
+#tools button[data-act="grid"][aria-pressed=true],#tools button[data-act="yieldLens"][aria-pressed=true]{color:#fff3b7;background:#33596c}

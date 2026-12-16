@@ -1,0 +1,47 @@
+/* 六角文明 · 星图蓝与甲板铜。仅改饰面，不改变原布局和交互范围。 */
+:root{--ink:#0c1d32;--jade:#7ae7d7;--line:#3a5772;--gold:#ffdf91;--dim:#b3c9d9}
+body{background:#102539;color:#fff4db}
+header{background:linear-gradient(180deg,#193a59,#0b2038 82%,#101e31);border-bottom-color:#cfab62;box-shadow:0 2px 0 #71532e,0 6px 24px #07132670}
+.logo h1,.panelhead h2{color:#ffe49e;text-shadow:0 2px #55452d}
+.logo small{color:#d8b978}.logo svg{filter:drop-shadow(0 1px 5px #efc86838)}
+#chart{background-color:#16385a;background-image:repeating-linear-gradient(30deg,#c7e9ff08 0 1px,transparent 1px 65px),repeating-linear-gradient(-30deg,#c7e9ff08 0 1px,transparent 1px 65px),radial-gradient(ellipse,#26658a,#0d253f)}
+#chart:after{box-shadow:inset 0 0 54px #00153154}
+#panel{background:radial-gradient(ellipse at 42% 0%,#1e4663,transparent 54%),linear-gradient(163deg,#122c4a,#0c1d32);border-left-color:#b69350;box-shadow:inset 3px 0 0 #173451,-5px 0 20px #000b1a3b}
+#bottom,#modalTitle,.policyBar{background:linear-gradient(175deg,#173752,#102239);border-color:#a58a55}
+dialog{background:linear-gradient(155deg,#204968,#102342 70%,#0f2031);border-color:#e4c57c;border-radius:12px}
+dialog::backdrop{background:#020c1db0}
+#content p,#floating p,#lower .feed{color:#d7e5ef}
+#lower .feed{border-color:#3e5874}
+#detail h2,#title{color:#fff3ca;text-shadow:0 1px 2px #0f233e}
+.float{border-color:#caa75d;background:linear-gradient(155deg,#143653f3,#0a1a31ee);border-radius:8px;box-shadow:inset 0 0 0 2px #152b45,0 4px 16px #04213557}
+#floating b,#toast{color:#ffdf8a}
+#atlas{border-color:#d5b674;background:linear-gradient(157deg,#284e67,#0e2037)}
+#ribbon{color:#e2ebef;border-color:#789397}
+#tools button:hover{background:#295577}
+.box{background:linear-gradient(160deg,#102c48b8,#081a2e8a);border-color:#49708a;border-radius:8px}
+.tag{color:#85ecd4;background:#123d4c;border-color:#29757c}
+.bar{background:#284663}.bar i{box-shadow:inset 0 1px #fff3}
+button,select,input{background:linear-gradient(155deg,#285373,#193957);border-color:#547994;border-radius:6px;box-shadow:inset 0 1px #d3efff13}
+button:hover:not(:disabled),button:focus-visible,select:hover{background:#2c6083;border-color:#a2e5e9}
+button.hot{background:linear-gradient(#fff0ac,#f4c769 56%,#e0a850);box-shadow:inset 0 0 0 2px #ffe2a287,0 2px 0 #866435;color:#192842}
+button.primary{background:linear-gradient(#187174,#0a515f);border-color:#44aeaa}
+.plain,header button{background:transparent;box-shadow:none}
+.choice.focus{background:#265878;box-shadow:inset 3px 0 #eece75}
+.nav button{border-color:#4c6982;background:linear-gradient(#27496866,#152e4e)}
+.nav button[data-act="research"]{border-color:#4f9faf;color:#9be9ff}
+.nav button[data-act="civ"]{border-color:#986d99;color:#ffd2ec}
+.nav button[data-act="victory"]{border-color:#af8d56;color:#ffe1a0}
+@media(min-width:1280px){
+  .nav button:is([data-act="research"],[data-act="civ"])::before{content:"";display:inline-block;width:16px;height:16px;margin-right:4px;vertical-align:-3px;background:currentColor;mask:var(--emblem) center/contain no-repeat;-webkit-mask:var(--emblem) center/contain no-repeat}
+  .nav button[data-act="research"]{--emblem:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 2h8v2h-1v6l7 10q0 2-2 2H4q-2 0-2-2l7-10V4H8zm3 2v7l-4 5q2-2 5-1t5 1l-4-5V4z' fill-rule='evenodd'/%3E%3C/svg%3E")}
+  .nav button[data-act="civ"]{--emblem:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M1 7l11-6 11 6v2H1zm3 3h3v8H4zm6.5 0h3v8h-3zm6.5 0h3v8h-3zM2 19h20v3H2z'/%3E%3C/svg%3E")}
+}
+@media(min-width:1450px){
+  .nav button[data-act]::before{content:"";display:inline-block;width:16px;height:16px;margin-right:4px;vertical-align:-3px;background:currentColor;mask:var(--emblem) center/contain no-repeat;-webkit-mask:var(--emblem) center/contain no-repeat}
+  .nav button[data-act="deal:1"]{--emblem:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 5h13V2l7 5-7 5V9H2Zm20 10H9v-3l-7 5 7 5v-3h13Z' fill-rule='evenodd'/%3E%3C/svg%3E")}
+  .nav button[data-act="diplomacy"]{--emblem:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 19Q15 16 21 3q-1 14-17 19ZM18 8Q18 2 23 1q-1 5-5 7ZM14 12q-5-6 0-10 4 5 0 10ZM8 16q-7-2-5-9 6 2 5 9ZM11 19q8-1 7 4-5 2-7-4ZM17 14q4-6 7-3-1 5-7 3Z' fill-rule='evenodd'/%3E%3C/svg%3E")}
+  .nav button[data-act="empire"]{--emblem:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M1 22V10h6v12Zm7 0V6l4-5 4 5v16Zm9 0V10h6v12ZM10 22h4v-5q-2-4-4 0ZM3 12v4h2v-4Zm16 0v4h2v-4Z' fill-rule='evenodd'/%3E%3C/svg%3E")}
+  .nav button[data-act="victory"]{--emblem:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 2h12v2h5v4q0 6-7 6l-3 2v3h5v3H6v-3h5v-3l-3-2q-7 0-7-6V4h5Zm0 4H3q0 6 4 6Zm12 0-1 6q4 0 4-6Z' fill-rule='evenodd'/%3E%3C/svg%3E")}
+  .nav button[data-act="help"]{--emblem:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M1 3q6-1 10 2v17q-4-3-10-2Zm12 2q4-3 10-2v17q-6-1-10 2ZM3 7l6 1V7L3 6Zm0 4 6 1v-1l-6-1Zm12-3 6-1V6l-6 1Zm0 4 6-1v-1l-6 1Z' fill-rule='evenodd'/%3E%3C/svg%3E")}
+  .nav button[data-act="file"]{--emblem:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 2h15l5 5v15H2Zm4 1v6h11V3Zm0 18h12v-8H6Zm7-17h2v4h-2Z' fill-rule='evenodd'/%3E%3C/svg%3E")}
+}

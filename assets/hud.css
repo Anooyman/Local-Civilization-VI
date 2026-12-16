@@ -1,0 +1,77 @@
+/* 远古开拓：墨色、黄铜和皮纸。用于地表读图，版图铺满中间。 */
+body.hud7 {
+ --ink8:#20251d;--vellum8:#f3e5bf;--brass8:#bfa479;--shadow8:#191d18;
+ background:#161b17; color:#f8eed3;
+}
+body.hud7>header{
+ background:linear-gradient(180deg,#31342c,#1d211c);
+ border-bottom:2px solid #aa946c;
+ box-shadow:0 6px 12px #24261665;
+}
+.hud7>header>#stats>div{border-right:1px solid #ddc58c2b}
+.hud7>header .nav button{
+ color:#f1ddac;background:#312f267d;border:1px solid #a68d566b;border-radius:3px;
+}
+.hud7>header .nav button:hover,.hud7>header .nav button:focus-visible{
+ background:#f7e1a3;color:#251e14;border-color:#fff1b2;
+}
+.hud7 #h7Tracker .h7Trend{
+ color:#f8efd5;background:linear-gradient(135deg,#35413d,#212927 72%);
+ border:1px solid #9aab9794;box-shadow:0 3px 1px #232b223a,0 8px 26px #1117;
+ text-shadow:0 1px 3px #151c1c; border-radius:3px;
+}
+.hud7 #h7Tracker .h7Magenta{background:linear-gradient(135deg,#48382f,#302821 72%);border-color:#b28c7294}
+.hud7 #h7Tracker .h7Trend:hover{background:#46524a}
+.hud7 #h7Tracker .h7Magenta:hover{background:#58473a}
+.hud7 #h7Tracker .h7Stamp{background:#242b24;border-color:#a6c8ae;color:#b9e9c7}
+.hud7 #h7Tracker .h7Magenta .h7Stamp{border-color:#e0bb90;color:#f4cba3}
+.hud7 #h7Tracker .h7Thin i{background:linear-gradient(90deg,#96a78e,#b5e5bb)}
+.hud7 #h7Tracker .h7Magenta .h7Thin i{background:linear-gradient(90deg,#ab8974,#edc499)}
+.hud7 #panel {border-color:#bda77f;box-shadow:0 12px 35px #0e171177;background:linear-gradient(160deg,#332f24f7,#20261ef7);color:#f7efd9}
+.hud7 .h7ProdTitle{background:#d9c598;color:#24271f;border-bottom:1px solid #ad945f;padding:.72rem .8rem}
+.hud7 .h7ProdTitle small{color:#54462d;font-size:.73rem;letter-spacing:.07em}
+.hud7 .h7ProdTitle h2{color:#201e18}
+.hud7 .h7ProdTitle .h7Tiny{color:#f8eaca;background:#57503a;border-color:#7f6d4e}
+.hud7 .h7Stats>span,.hud7 .h7Meta,.hud7 .h7Queued{border-color:#bc9e6d50}
+.hud7 .h7Current,.hud7 .h7Project{border-color:#a68e615e;background:#282c22}
+.hud7 .h7Project.locked{background:#282920;border-color:#b99e5c4d}
+.hud7 .h7Project.locked strong{color:#ddc8a9}
+.hud7 .h7Why{color:#e5bba4}
+.hud7 .h7Flex small,.hud7 .h7Description{color:#dbd4bd}
+.hud7 .h7Do{color:#241b0e;background:linear-gradient(#f3d9a1,#d5b982);border-color:#efdba8}
+.hud7 .h7Secondary,.hud7 .h7Tab,.hud7 .h7Tiny{color:#e8d9b6;background:#3c3b2d;border-color:#8e7c56aa}
+.hud7 .h7Do:hover,.hud7 .h7Secondary:hover,.hud7 .h7Tab.active{color:#211d14;background:#fff0c1;border-color:#fff0c1}
+.hud7 .h7Action{background:linear-gradient(#fff0cc,#e1c18b);color:#2e281b;border-color:#e1c18b}
+.hud7 .h7Action:focus-visible,.hud7 #h7Tracker button:focus-visible{outline:2px solid #fff3bb;outline-offset:3px}
+.hud7 #h7Task .h7Prompt{background:linear-gradient(#303529f3,#21271df5);border:1px solid #a18d66;box-shadow:0 4px 23px #171d17a3;padding:6px;border-radius:5px}
+.hud7 #h7Task .h7Prompt>small{color:#e9d8b7}
+.hud7 #h7Task .h7Secondary{font-size:.77rem}
+.hud7 #h7Alerts .h7Notice{background:#333927ec;border:1px solid #a89868;border-radius:2px;color:#fff4d2;padding:4px 9px;white-space:nowrap;max-width:48vw;overflow:hidden;text-overflow:ellipsis}
+body.hud7 #ribbon{border-color:#af986755;background:#282d22d7;color:#fff2c6}
+@media (max-width:560px){
+ .hud7>header .nav{gap:2px}
+ .hud7 #h7Alerts .h7Notice{display:none}
+ .hud7 #h7Task .h7Prompt{padding:4px}
+}
+
+.hud7 #main[data-hud-panel=city] #panel:has(.h8Glance){width:min(270px,calc(100vw - 30px));}
+.hud7 .h8Glance{display:grid;gap:8px;}
+.hud7 .h8Glance h2{color:#f8eaca;margin:4px 0}
+.hud7 .h8Glance small{color:#e2d5b9}
+.hud7 .h8Nums{display:flex;gap:12px;padding:4px 0;border-top:1px solid #c5ac703e;border-bottom:1px solid #c5ac703e;font-size:.81rem}
+.hud7 .h8Now .bar{margin:.25rem 0 0}
+.hud7 .h8Glance .h7Action{margin-top:4px}
+@media(min-width:761px){
+ .hud7 #main[data-hud-panel=city] #panel:has(.h8Glance),
+ .hud7 #main[data-hud-panel=unit] #panel{
+  bottom:auto;max-height:calc(100% - 130px);
+ }
+ .hud7 #main[data-hud-panel=unit] #panel{width:294px}
+ .hud7 #main[data-hud-panel=unit] #panel #scroll,
+ .hud7 #main[data-hud-panel=city] #panel:has(.h8Glance) #scroll{height:auto;min-height:0}
+}
+.hud7 #main[data-hud-panel=unit] #panel button[data-act=settle]{
+ background:#3c3b2d;color:#f5e5bb;border:1px solid #c3a97a;
+}
+/* Base toast anchored from top in older layouts: unset that edge to avoid stretching. */
+body.hud7 #toast{top:auto;bottom:52px;left:50%;right:auto;transform:translateX(-50%);height:auto;max-height:min(21vh,120px);max-width:min(420px,80vw);overflow:auto;font-size:.86rem;}

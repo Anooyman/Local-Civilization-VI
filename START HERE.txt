@@ -1,0 +1,121 @@
+HEX CIVILIZATIONS v1.0  •  OFFLINE SINGLE-PLAYER EDITION
+========================================================
+
+1. Extract the entire ZIP. Keep the folders next to index.html.
+2. Open index.html in a recent desktop version of Chrome or Edge.
+3. Click the globe marked “English” in the upper right. Click “中文” to switch back.
+   Inside a match the globe is at the right end of the top bar.
+
+There is no installation, account, web server or internet connection required.
+The game uses WebGL for 3D. If it is unavailable, the 2D map remains playable.
+
+Changing language briefly reloads the page. The lobby keeps the selected
+civilization, map options and seed; it does not start a game. Inside a match,
+your committed actions, current turn, production queues, camera and map style
+are retained. Close dialogs first: unconfirmed choices are not saved.
+The game uses browser storage and temporary tab storage, not an online
+translation service. If storage is blocked, switching may be unavailable.
+
+YOUR FIRST TURNS
+----------------
+• Pick a civilization and a map. “Online” describes the faster, 250-turn pace,
+  not network play. Standard speed has a 500-turn limit. A blank seed is random.
+• With a Settler start, select your Settler, then Found City. Click a city name
+  to choose production. Locked technologies, civics, districts and building
+  prerequisites hide new projects from this list, but not from the reference
+  guide. Available projects can still need suitable land, population or resources.
+• Science and Culture advance one technology and one civic in parallel. Press T
+  or V to open a tree. Click a later node to plan a path. Click the star on a
+  research card to see Eureka or Inspiration conditions, triggered discounts
+  and records. Meet the condition before completing the research. Reference-only
+  conditions do not trigger.
+• Open Policies (P). After Code of Laws, try Urban Planning in an economic slot
+  for +1 Production in each city. Government changes alter the available slots.
+• A district must fit an eligible tile in that city’s territory, 1–3 hexes
+  from its center. Specialty district capacity increases at population
+  1, 4, 7, 10 and 13. Compare the local bonus and the change in neighboring
+  districts before deciding. Press A for district rules and the building index.
+• Send units into the fog to meet rivals. You must see a city to learn about it.
+  The journal (J) records previous observations, not live information in fog.
+  Select Victory to check victory conditions.
+
+EXPLORATION AND RESOURCES
+-------------------------
+Hover or focus a tool for instant help. Click Resources & villages at the
+lower left. No shortcut is needed. Select a symbol and
+click a known location to center the map. This spends no movement. Counts are
+based on exploration; previously observed villages may already be gone.
+
+A gold tent marks a Tribal Village. Move a unit onto it before anyone else
+for a one-time gift of 22 Gold and 9 Science. This edition uses a fixed reward.
+
+The generation pool includes 7 strategic, 28 luxury and 11 bonus resources.
+Availability depends on map size, terrain and seed. Only explored deposits
+appear, and only after the right research. Known tiles update immediately.
+Citizens working Marble, Jade, Silk, Coffee or Amber gain +1 Culture even
+before improvement. A Builder can further improve these tiles. Matching
+improvements on your own land supply strategic and luxury resources without
+an assigned citizen. Bonus resources affect tiles, not stockpiles. In this
+simplified economy, one copy of a luxury every 4 turns gives up to four
+cities +1 Amenity each; duplicate copies do not stack.
+
+CITY POPULATION
+---------------
+A new Settler requires at least 2 population and consumes 1 on completion.
+Starting Settlers are exempt. A city at 1 population keeps previous work
+but must grow to resume. A specialty slot opens at each population threshold:
+1, 4, 7, 10 and 13. Completed, active and queued districts all count. Population
+loss does not remove commitments. The city panel shows the next free slot.
+
+CONTROLS
+--------
+Click to select a unit, then preview a destination; right-click to order.
+Drag to pan. Use the mouse wheel to zoom. Q / E rotate. R changes tilt.
+M cycles Natural, Ink, Diorama and Chart in 3D. Use the ▾ to choose a style.
+L toggles terrain labels. Y toggles tile yields. Esc skips a movement animation.
+Enter checks the next task. Shift+Enter opens the end-turn confirmation.
+H opens the guide. I opens the map key. T / V open technology and civic trees.
+A opens district rules. P opens policies. J opens the exploration journal.
+
+SAVES AND DEMOS
+---------------
+Use Saves to export a JSON backup before switching folders, browsers or computers.
+Import the JSON from the lobby. Importing or starting a new game replaces
+the current autosave. Keep a separate backup of your progress.
+
+Optional saves in examples/:
+• 中后期供电演示.json — an accelerated power scenario. Open Xi’an’s building
+  ledger, convert the oil plant to nuclear power and hurry the project.
+  Compare the fuel costs and regional yields before and after conversion.
+• 中国-三城覆盖-加速演示.json — an accelerated China scenario. Open Cities,
+  then compare the building ledgers of Xi’an, Luoyang and Yangzhou. Distance
+  and power affect regional bonuses. Multiple Factories do not stack.
+• 罗马-港口选址-T39.json — in Rome, preview a Harbor on 13 / 12. The Harbor
+  earns +4 Gold and the adjacent Commercial Hub improves from +2 to +5.
+  The Market and Lighthouse share one additional trade route in that city.
+
+SCOPE
+-----
+This is an independent, simplified 4X game with original code and art.
+12 civilizations, 77 technologies, 61 civics, 49 policy cards and 13 government
+types are represented. The guide includes 35 district and 85 building entries,
+some for reference only. There are 17 general district types to place and
+45 building entries with at least some active effects. Not all leaders, unit
+types, cards, unlocks or government effects have complete mechanics.
+Domination, Science and Score victories are playable. Culture, Religion and
+Diplomacy are reference conditions only. Faith accumulates; there is no full
+religious, climate, air force, governor, Great Person or city-state system.
+
+The technical reference notes in docs/ are mainly in Chinese.
+Optional developer checks only (players need none of these tools):
+  node tests/resources.cjs
+  node tests/economy.cjs
+  node tests/power.cjs
+  python tests/controls.py
+  python tests/power.py
+  node tests/names.cjs
+  python tests/language-switch.py
+  python tests/economy.py
+  python tests/boost.py
+The Python checks require Playwright and Chromium. Set CHROMIUM to point to
+an installed browser. They use fresh test contexts rather than player saves.

@@ -1,0 +1,20 @@
+/* 六角文明 · 诸国纪 */
+.v4face{display:inline-grid;place-items:center;vertical-align:middle;border:1.5px solid var(--a);box-shadow:0 0 0 2px var(--ink),0 2px 6px #0005;border-radius:50%;font:600 calc(var(--size)*.51) var(--serif);width:var(--size);height:var(--size);flex-shrink:0;background-color:var(--ink);background-repeat:no-repeat;color:var(--a)}
+.v4card{display:flex;align-items:center;gap:22px;border:1px solid var(--a);border-radius:11px;background:linear-gradient(112deg,var(--ink),#132738 73%);padding:16px 21px}
+.v4card>div{flex:1}.v4card small{color:#ffedc7}.v4card h2{color:#ffefb0;font-size:25px;padding:3px 0}
+.v4tier,.v4stage{display:grid;gap:6px;padding:10px 12px;border:1px solid #738e9b64;border-radius:9px;background:#10273d8a}
+.v4tier .selected:disabled{opacity:1;color:#ffe8b3}.v4tier button:not(:disabled){border-color:#e4cc94}
+.v4stage{margin:6px 0}.v4stage button{justify-self:start}
+.v4pacts{display:grid;gap:6px}.v4pacts>div{display:flex;gap:12px;padding:6px 8px;background:#132d43;border-radius:6px}
+.v4leader{display:inline-flex;align-items:center;gap:10px}.v4switch button{flex:auto}
+header .logo{cursor:pointer;gap:6px}.logo h1{font-size:19px;letter-spacing:1px}
+header #crest{padding:5px 11px;display:flex;gap:10px;align-items:center;line-height:1.25;color:#ffe5a0;background:linear-gradient(130deg,var(--crest),#0b263e 80%);border-color:#e9cf87b0}
+#crest span{display:grid;font-size:14px}#crest small{color:#effafe;font-size:11px}header #crest.ready{border-color:#fff1b3;box-shadow:0 0 12px #fff3a440;background:#664d2b}
+header{gap:16px;padding:0 15px}#stats{gap:15px}#stats>div:first-child{padding-left:0;border-left:none}
+.line:has(button[data-act^="deal:"]){flex-wrap:wrap}
+@media(min-width:761px) and (max-width:1410px){header .logo{display:none}}
+@media(min-width:961px) and (max-width:1170px){header{gap:6px;padding:0 9px}#stats{gap:9px}header .nav button{padding:5px 4px!important}header .nav button:before{display:none!important}}
+@media(max-width:960px){header #stats{width:auto;flex:1}header #crest{padding:4px 9px}#crest .v4face{--size:25px!important}}
+@media(max-width:760px){header #crest{gap:6px;padding:4px 6px}header{gap:5px;padding:5px 7px}#stats{gap:4px}#stats b{font-size:13px}.v4card{gap:12px;padding:10px}.v4card h2{font-size:20px}.v4card .v4face{--size:65px!important}.v4tier{padding:8px}.v4leader{gap:6px}#crest span{font-size:12px}}
+@media(max-width:540px){#stats>div:nth-child(6){display:none}.v4tier .grid{grid-template-columns:1fr}}
+@media(max-width:390px){#crest .v4face{display:none}header #crest{padding:4px 5px}#stats>div:nth-child(4) small:last-child{display:none}}

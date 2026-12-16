@@ -1,0 +1,86 @@
+/* Compact chart orders and inspectable forecast. No shared dialog restyling. */
+#chart{--t7-ink:#f3ead4;--t7-sub:#c3d6c6;--t7-surface:#182c31;--t7-border:#829a81;--t7-accent:#a8edde}
+.t7Order[hidden]{display:none!important}
+.t7Order{
+ position:absolute;z-index:9;left:50%;bottom:max(50px,calc(env(safe-area-inset-bottom) + 35px));
+ transform:translateX(-50%);width:max-content;max-width:min(660px,calc(100% - 24px));
+ min-width:min(310px,calc(100% - 28px));display:flex;align-items:center;gap:8px;
+ border:1px solid var(--t7-border);border-top:2px solid var(--t7-accent);border-radius:8px;
+ padding:8px 10px;background:var(--t7-surface);color:var(--t7-ink);
+ box-shadow:0 6px 24px #071013a0;text-align:left;
+}
+.t7OrderCopy{min-width:0;flex:1}
+.t7OrderTop{display:flex;align-items:baseline;gap:9px;white-space:nowrap;overflow:hidden}
+.t7OrderTop strong{color:var(--t7-accent);font-size:14px;letter-spacing:.045em}
+.t7OrderTop>span{font-size:11px;color:var(--t7-ink);overflow:hidden;text-overflow:ellipsis}
+.t7Order small{display:block;color:var(--t7-sub);line-height:1.55;white-space:normal;font-size:11px}
+.t7Order small i{font-style:normal;color:#e3ba80}
+.t7Order small b{color:#fff1b7}
+.t7Order[data-kind="future"]{--t7-accent:#d9ca9b}
+.t7Order[data-kind="ranged"],.t7Order[data-kind="melee"],.t7Order[data-kind="war"],.t7Order[data-kind="capture"]{
+ --t7-accent:#ffc393;--t7-border:#bd956f;--t7-surface:#352b28
+}
+.t7OrderDamage{color:#ffdcac}
+.t7Order .t7OrderGo,.t7Order .t7OrderX{flex:none;padding:6px 9px;min-height:32px;line-height:1.15;font-size:11px}
+.t7Order .t7OrderGo{background:#324b43;color:#f9f2d3;border:1px solid var(--t7-accent)}
+.t7Order .t7OrderGo:hover,.t7Order .t7OrderGo:focus-visible{background:#436757;color:#fff4c9}
+.t7Order .t7OrderX{width:24px;padding:3px;border:0;background:transparent;color:var(--t7-sub);font-weight:600}
+#map:focus{outline:none}
+#map:focus-visible{box-shadow:inset 0 0 0 2px #cbd9b78c}
+#chart[data-orders="commit"] #map{cursor:crosshair}
+
+.t7Battle,.t7War{display:grid;gap:12px;max-width:730px;margin:0 auto}
+.t7BattleHeading{display:flex;justify-content:space-between;align-items:center;gap:6px;color:#c7cdbc;font-size:12px;padding:0 1px}
+.t7BattleGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.t7BattleSide{
+ --edge:#88bda4;--strong:#b0f0c9;--soft:#537d6c;
+ background:#15282c;border:1px solid #536b63;border-top:3px solid var(--edge);
+ border-radius:8px;padding:12px;min-width:0;display:grid;gap:5px;align-content:start;
+}
+.t7BattleSide.defender{--edge:#bf8b6a;--strong:#f4ae88;--soft:#855b50;border-color:#745b51;border-top-color:var(--edge);background:#352c2c}
+.t7BattleCaption{font-size:11px;letter-spacing:.05em;color:var(--strong);display:flex;justify-content:space-between;gap:4px}
+.t7BattleCaption>span{color:#eedcc7;white-space:nowrap;opacity:.85}
+.t7BattleSide h3{margin:0 0 3px;color:#fcf1d5;font-size:19px;line-height:1.17}
+.t7BattleNumbers{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px;font-variant-numeric:tabular-nums;color:#c4c6b8}
+.t7BattleNumbers strong{color:var(--strong);font-size:23px}
+.t7BattleBar{height:8px;position:relative;background:#0a1a1e;border-radius:4px;overflow:hidden}
+.t7BattleBar i,.t7BattleBar b{display:block;position:absolute;inset:0 auto 0 0;background:var(--soft);border-radius:inherit}
+.t7BattleBar b{background:var(--strong)}
+.t7BattlePower{display:flex;justify-content:space-between;color:#f7ebd2;border-bottom:1px solid #dad4ad32;padding:6px 0 3px;font-size:12px}
+.t7BattlePower b{color:var(--strong);font-variant-numeric:tabular-nums}
+.t7BattleSide ul{list-style:none;padding:0;margin:0;font-size:12px}
+.t7BattleSide li{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:2px 0;color:#d4d7c6}
+.t7BattleSide .add{color:#b4edaf}
+.t7BattleSide .sub{color:#ffad98}
+.t7BattleOutcome{
+ display:grid;gap:4px;padding:9px 10px;border:1px solid #ae996e;border-radius:6px;background:#423b29;color:#f8e9c4
+}
+.t7BattleOutcome span,.t7BattleEffects,.t7War p{color:#e2d9bf;font-size:12px;line-height:1.55}
+.t7BattleEffects{padding:0 4px}
+.t7BattleButtons{display:flex;gap:8px;justify-content:flex-end;align-items:center}
+.t7BattleButtons button{min-width:75px}
+.t7War{max-width:540px;grid-template-columns:34px minmax(0,1fr);align-items:start}
+.t7War h3,.t7War p{margin:0}
+.t7War h3{color:#ffe0ad}
+.t7War>p,.t7War>.t7BattleButtons{grid-column:1/-1}
+.t7WarSign{display:grid;place-items:center;background:#683d27;border:1px solid #c2835a;border-radius:5px;height:34px;color:#ffdea3;font-size:24px}
+@media (max-width:620px){
+ .t7Order{bottom:max(72px,calc(env(safe-area-inset-bottom) + 60px));gap:4px;padding:6px 8px;max-width:calc(100% - 14px)}
+ .t7Order .t7OrderGo{font-size:11px;min-height:38px;white-space:normal;max-width:86px}
+ .t7OrderTop strong{font-size:12px}
+ .t7OrderTop>span{font-size:10px}
+ .t7Battle,.t7War{gap:8px}
+ .t7BattleGrid{gap:5px}
+ .t7BattleSide{padding:7px;gap:4px}
+ .t7BattleSide h3{font-size:17px}
+ .t7BattleNumbers strong{font-size:18px}
+ .t7BattleHeading,.t7BattleSide li{font-size:10px}
+}
+
+.t7Order[data-kind="march"]{--t7-accent:#a8edde}
+.t7Order[data-kind="paused"]{--t7-accent:#ffcc97;--t7-border:#bf946b}
+.t8OrderCommands{flex:none}
+.t8OrderCommands>small{font-size:11px}
+.t8OrderCommands .row{gap:4px}
+.t7Order .t8OrderCommands button{min-height:26px;font-size:10px;padding:4px 5px}
+@media (max-width:620px){.t7Order .t8OrderCommands button{min-height:30px}.t7Order .t8OrderCommands .row{max-width:78px}}

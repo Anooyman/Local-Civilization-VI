@@ -1,0 +1,114 @@
+.locale-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;color:#f4dba1;border:1px solid #b8955b;border-radius:7px;white-space:nowrap;background:#142b3a}
+#cabinet .locale-toggle{font:600 14px/20px "Segoe UI","Microsoft YaHei",sans-serif;padding:8px 12px}
+#cabinet .lvTools{flex-wrap:wrap;justify-content:end}
+#cabinet .lvTools .locale-toggle:hover{background:#284c52}
+body.hud7>header .nav #hudLanguage{color:#f0d499;border-color:#e1c27d40;flex:none}
+body.hud7>header .nav #hudLanguage svg{color:#f0d499}
+html:lang(en) .lvHead strong,html:lang(en) .lvHead small,html:lang(en) .lvFoot,html:lang(en) .lvLead h2,html:lang(en) .lvLead small,html:lang(en) #lvPlay{letter-spacing:1px}
+html:lang(en) .lvGroup button{line-height:1.2;padding:6px 3px;align-self:stretch;white-space:normal}
+html:lang(en) .lvCards button{gap:7px}
+html:lang(en) .lvCards b{letter-spacing:0}
+html:lang(en) .lvFeature h2{font-size:25px}
+html:lang(en) .lvWorld p{line-height:1.35}
+html:lang(en) body.hud7>header .nav button{padding-left:5px!important;padding-right:5px!important}
+@media (min-width:1111px) and (max-width:1350px){
+  html:lang(en) body.hud7>header .nav button{font-size:11px;padding-left:3px!important;padding-right:3px!important}
+  html:lang(en) body.hud7>header .nav {gap:2px}
+  html:lang(en) body.hud7>header #stats div>svg{display:none}
+  html:lang(en) body.hud7>header #stats>div{padding-left:0}
+}
+@media(max-width:900px){
+  body.hud7>header .nav button{flex-direction:column;gap:3px;font-size:11px;padding:3px 2px!important}
+  html:lang(en) body.hud7>header .nav button{padding:3px 2px!important}
+}
+@media(max-width:640px){
+  body.hud7>header .nav{grid-template-columns:repeat(6,1fr)}
+  body.hud7>header .nav button{flex-direction:row;padding:3px 1px!important}
+  body.hud7>header .nav button svg{display:none}
+  #cabinet .lvTools{justify-content:start}
+}
+/* Exploration key: the same marker families as the 2D and WebGL overlays. */
+body.hud7 #tools #mapPreferences #mapLegend{display:flex;gap:5px;align-items:center;justify-content:center;grid-column:1/-1;background:#254849;color:#ffebb7}
+#mapLegend svg{width:17px;height:17px}
+body.hud7 #tools #mapPreferences #mapLegend:hover{background:#345e5a}
+dialog:has(.map-key){width:min(786px,96vw);background:linear-gradient(120deg,#173b42,#0c232e)}
+dialog:has(.map-key) #modalTitle{background:#13333d}
+.map-key{display:grid;gap:14px;color:#e6f0dd;line-height:1.55}
+.map-key p{font-size:14px;margin:0}
+.mk-grid{display:grid;grid-template-columns:minmax(186px,32%) minmax(0,1fr);gap:12px}
+.mk-grid nav,.mk-spots{display:grid;gap:5px;align-content:start}
+.mk-grid nav>button,.mk-spots button{display:grid;align-items:center;grid-template-columns:30px 1fr auto;gap:9px;padding:9px 11px;background:#102b34;text-align:left;color:#e8e7d5;border-color:#476464;line-height:1.4;min-width:0;font-size:14px;white-space:normal}
+.mk-grid nav button[aria-pressed=true]{border-color:#e1c387;background:#2b5554;color:#ffefa6}
+.mk-grid nav button strong{font:600 17px Georgia,serif;color:#f7d387}
+.mk-grid small{display:block;color:#b8d4d7;font-size:12px;line-height:1.4}
+.mk-desc{border:1px solid #695e41;border-radius:6px;background:linear-gradient(145deg,#264842,#203737);padding:13px}
+.mk-desc h3{display:flex;align-items:center;gap:7px;font-size:17px;flex-wrap:wrap}
+.mk-desc p{margin:8px 0 0;color:#f8f0d9}
+.mk-spots{margin-top:10px;max-height:clamp(120px,35vh,260px);overflow-y:auto;scrollbar-width:thin}
+.mk-spots button{grid-template-columns:56px 1fr auto;font-size:13px;color:#a6eed9}
+.mk-spots button.mk-memory,.map-key .mk-none{color:#b1c5ca}
+.map-key .mk-none{padding:20px 10px}
+.mk-grid button:enabled:hover{background:#345758;color:#fff}
+@media(max-width:600px){
+ .mk-grid{grid-template-columns:minmax(0,1fr)}.mk-grid nav{grid-template-columns:repeat(2,1fr)}
+ .mk-grid nav>button{grid-template-columns:20px 1fr auto;padding:6px;gap:5px;font-size:12px}
+ .mk-grid nav svg{width:19px}.mk-grid nav small{display:none}
+ body.hud7 #tools #mapPreferences #mapLegend {font-size:10px}
+}
+html:lang(en) #cabinet .lvGroup button{white-space:normal;min-width:0;overflow-wrap:normal;line-height:1.22;padding-inline:2px}
+html:lang(en) #cabinet #lv-type button{flex:1 1 auto}
+html:lang(en) #cabinet #lv-size button{flex:1 1 20%;font-size:12px}
+html:lang(en) body.hud7 .h7Tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+html:lang(en) body.hud7 .h7Prod,html:lang(en) body.hud7 .h7List{grid-template-columns:minmax(0,1fr)}
+html:lang(en) body.hud7 .h7ProdTitle{white-space:normal;gap:7px;justify-content:space-between;line-height:1.3}
+html:lang(en) body.hud7 .h7ProdTitle h2{font-size:18px;overflow-wrap:anywhere;letter-spacing:.1px}
+html:lang(en) body.hud7 .h7ProdTitle small{font-size:10px;letter-spacing:.6px}
+html:lang(en) body.hud7 .h7ProdTitle .h7Tiny{flex:none}
+html:lang(en) body.hud7 .h7Stats>span{min-width:0}
+html:lang(en) body.hud7 .h7Stats small{font-size:10.5px}
+@media(max-width:1200px){
+ html:lang(en) #cabinet .lvGroup button{font-size:12px}
+ html:lang(en) #cabinet #lv-type{flex-wrap:wrap}
+ html:lang(en) #cabinet #lv-type button{min-width:fit-content;padding-inline:4px}
+}
+@media(max-width:650px){
+ html:lang(en) #cabinet .lvTools{justify-content:start}
+ html:lang(en) #cabinet .lvHead strong,html:lang(en) #cabinet .lvHead em{font-size:20px}
+ html:lang(en) #cabinet .lvHead small{font-size:9px}
+ html:lang(en) #cabinet .lvMark{gap:6px}
+ html:lang(en) #cabinet .lvHead strong{white-space:normal}
+ html:lang(en) #cabinet .lvFeature .lvLead h2{font-size:19px}
+}
+body.hud7 #detail .h7ProdTitle h2{color:#272d27;text-shadow:none}
+body.hud7 #detail .h7ProdTitle{display:flex;justify-content:space-between;align-items:center}
+body.hud7 #detail .h7ProdTitle small{color:#4d442e}
+/* Browse the full collection while the selected resource stays visible. */
+dialog:has(.map-key){width:min(824px,96vw)}
+.map-key .mk-filters{display:flex;gap:5px;flex-wrap:wrap}
+.map-key .mk-filters button{padding:6px 12px;background:#102c37;border-color:#517076;color:#c3deda;font-size:13px;line-height:1.3}
+.map-key .mk-filters button[aria-pressed=true]{background:#30605c;border-color:#c7b780;color:#ffedb2}
+.mk-grid nav{overflow:auto;max-height:clamp(176px,55vh,456px);scrollbar-width:thin;scrollbar-color:#628985 #0d2830;overscroll-behavior:contain;padding-right:4px}
+.mk-grid nav>button[hidden]{display:none}
+.mk-grid nav>button{padding:6px 10px}
+.mk-grid nav>button svg{flex:none}
+.mk-grid nav>button strong{font-variant-numeric:tabular-nums}
+.mk-grid nav>button[data-family=luxury] small{color:#eabfde}
+.mk-grid nav>button[data-family=bonus] small{color:#b3e8b9}
+.mk-grid nav>button[data-family=strategic] small{color:#ffc99b}
+.mk-desc .mk-yield{font-size:14px;color:#b6f0c2;font-weight:600;margin-top:7px}
+#mapHover14{position:absolute;pointer-events:none;z-index:20;max-width:min(310px,calc(100% - 12px));box-shadow:0 5px 25px #03182061;background:linear-gradient(125deg,#112f38fa,#0f262efe);color:#e5ecdd;border:1px solid #c1a166;border-radius:7px;padding:8px 13px;font:13px/1.5 "Segoe UI","Microsoft Yahei",sans-serif}
+#mapHover14[hidden]{display:none}
+#mapHover14 strong{font-weight:700;display:flex;align-items:center;gap:6px;color:#ffe6ae;font-size:14px}
+#mapHover14 span{display:block;margin-top:2px}
+#mapHover14 svg{width:24px;height:24px;margin-left:-3px}
+#mapHover14 strong+span{color:#c2efcf}
+@media(max-width:600px){
+ .mk-grid nav{max-height:24vh}
+ .map-key{gap:8px}
+ .map-key .mk-filters button{font-size:12px;padding:5px 7px}
+ .mk-grid nav>button{padding:4px 6px}
+ .mk-grid nav>button b{overflow-wrap:anywhere}
+ .mk-grid nav>button strong{font-size:13px}
+ .mk-desc{padding:9px}
+ .mk-grid .mk-spots button{grid-template-columns:48px 1fr auto;font-size:12px;padding:8px;gap:4px}
+}
