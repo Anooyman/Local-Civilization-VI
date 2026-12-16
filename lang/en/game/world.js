@@ -90,7 +90,7 @@ function valid(s){
  if(!s||s.version!==14||!Array.isArray(s.ps)||!Array.isArray(s.starts)||!CIV.valid(s))return false;
  if(!Object.hasOwn(WORLD_SIZES,s.size)||!["quick","epic"].includes(s.speed)||!Object.hasOwn(REALMS,s.type)||typeof s.type!=="string")return false;
  const a=s.ps.length-1,[sw,sh,lo,hi]=gridSpec(s.size),sz=sw*sh;
- // 新地图的石料只在非资源陆地上生成；旧存档允许完全没有石料、泛滥平原标识。
+ // 新地图的石料只在非资源陆地上生成；导入存档允许完全没有石料、泛滥平原标识。
  if(!Array.isArray(s.map)||s.map.length!==sz||s.map.some(t=>!t||
     (t.stone!==undefined&&typeof t.stone!=="boolean")||
     (t.floodplain!==undefined&&typeof t.floodplain!=="boolean")||

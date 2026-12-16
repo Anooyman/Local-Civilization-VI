@@ -17,7 +17,7 @@ const TIDAL_MAP=(()=>{
     };
   }
   // 河流以格心线表示：平坦草地/沙漠上的河道为泛滥平原。是否穿越两边另行检查。
-  // 读入旧存档时只派生这一标记，不增删资源、地形或城市。
+  // 读入存档时只派生这一标记，不增删资源、地形或城市。
   function markFloodplains(tiles){
     for(const t of tiles)if(t.river&&!t.feature&&(t.type==="grass"||t.type==="sand"))t.floodplain=true;
     return tiles;
@@ -399,7 +399,7 @@ const TIDAL_MAP=(()=>{
       }
     }
     markFloodplains(tiles);
-    // 独立种子、仅新开局；保留所有起点的开局拓展走廊及旧版本的地形序列。
+    // 独立种子、仅新开局；保留所有起点的开局拓展走廊及原有地形序列。
     const deposits=stream((seed^0x1c41c60d)>>>0);
     for(const i of land){
       const t=tiles[i];

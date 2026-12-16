@@ -648,7 +648,7 @@ function valid(s){
  }
  return true
 }
-// 规则切换后不接收旧版模拟状态。
+// 规则切换后不接收不兼容的模拟状态。
 const migrate=()=>null;
 const tabText={tech:"Tech Tree",civic:"Civics Tree"};
 const poolText={tech:"Science",civic:"Culture"};

@@ -1,5 +1,5 @@
 
-// ── 群岛宪章 v2 · 玩家决策 ──
+// ── 群岛宪章 · 玩家决策 ──
 let survey=null,draft=[];
 const sg=n=>n>0?"+"+n:String(n);
 const deltaText=d=>keys(YIELDS).filter(k=>d[k]).map(k=>`<span class="${d[k]>0?"mint":"pink"}">${YIELDS[k]} ${sg(d[k])}</span>`).join("　")||"暂无变化";

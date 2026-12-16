@@ -28,7 +28,7 @@ function backup(){try{localStorage.setItem(DATA,JSON.stringify(G));saved=true}ca
 function decode(s){
  let obj=JSON.parse(s);
  if(obj?.version===10){
-   // 只迁移导入文件的解析副本，不读写旧版自动存档，也不重新生成地图或重放回合。
+   // 只迁移导入文件的解析副本，不读写本地自动存档，也不重新生成地图或重放回合。
    if(!Array.isArray(obj.map)||obj.map.length>2223)throw Error("bad save");
    TIDAL_MAP.markFloodplains?.(obj.map);
    obj.version=12;
