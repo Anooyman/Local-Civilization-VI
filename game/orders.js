@@ -36,7 +36,7 @@
    const tile=G.map[i],terrainName=landName(tile);
    const p={i,unit:u.id,terrainName,coords:point(i),target:terrainName};
    if(!visible.has(i))return {...p,kind:"blocked",note:"当前视野外。不会按未知地块规划路线。",terrainName:G.seen[i]?terrainName:"迷雾",target:G.seen[i]?terrainName:"迷雾"};
-   if(Intel.site(i)?.s==="ruin")p.target="部落村庄 · +22 金币 / +9 科技值";
+   if(Intel.site(i)?.s==="ruin")p.target="部落村庄 · 随机赠礼（一次）";
    const target=at(i)||city(i);
    if(target&&target.f!==u.f){
      const foe=target.f,descriptor=target.type?unitName(target):target.name,party=getname(foe),enemy={...p,foe,target:party+" · "+descriptor};
@@ -227,7 +227,7 @@
    if(!t||!canAttack(u,i))return false;
    pending={g:G,turn:G.turn,actor:u.id,from:u.i,i,defender:a?"u:"+t.id:"c:"+t.i,track:t.hp,hp:u.hp,hit:d.hit,loss:d.loss};
    const east=combatSide("attacker",unitName(u),getname(u.f),u.hp,maxhp(u),d.attackerAfter,d.attack,d.attacker),
-         west=combatSide("defender",a?unitName(a):t.name,getname(t.f)+" · "+(a?"耐久":"城防"),t.hp,a?maxhp(a):maxcity(t),d.defenderAfter,d.defense,d.defender);
+         west=combatSide("defender",a?unitName(a):t.name,getname(t.f)+" · "+(a?"生命值":"城防"),t.hp,a?maxhp(a):maxcity(t),d.defenderAfter,d.defense,d.defender);
    const detail=d.effects.length?"<div class='t7BattleEffects'>伤害修正："+d.effects.map(k=>safe(k.name)+" "+brief(k.value)).join(" · ")+"</div>":"";
    const siegeInfo=!a&&adj[i].every(j=>visible.has(j))?Tactics.siege(t):null;
    const supply=siegeInfo?`<span>${siegeInfo.besieged?"城防补给中断":"城防恢复通路 "+siegeInfo.open+" / "+siegeInfo.total}</span>`:"";
@@ -238,7 +238,7 @@
     <div class="t7BattleHeading"><span>地块 ${point(i)} · ${safe(p.terrainName)}</span><span>${d.ranged?"射程":"近战距离"} ${firingRange(u)} · 消耗剩余行动</span></div>
     <div class="t7BattleGrid">${east}${west}</div>
    ${supply?'<div class="t7BattleEffects">'+supply+'</div>':""}
-    <div class="t7BattleOutcome"><b>预计耐久变化 · 对方 −${t.hp-d.defenderAfter} / 我方 −${u.hp-d.attackerAfter}</b>
+    <div class="t7BattleOutcome"><b>预计伤害 · 对方 −${t.hp-d.defenderAfter} / 我方 −${u.hp-d.attackerAfter}</b>
       <span>${d.retaliates?"守方会反击。":d.ranged?"远程不会触发即时反击；对方可在其行动时反攻。":"守方无法反击。"}${status}${consequence}</span></div>${detail}
     <div class="t7BattleButtons">${button("close","取消","plain")}${button("attack:"+i,d.capture?"确认占领":d.ranged?"确认射击":"确认进攻","hot")}</div></div>`);
    if(panel)panel.hidden=true;

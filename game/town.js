@@ -134,6 +134,7 @@ function workPanel(c){
  <div class="box"><div class="line"><span>净粮 ${sg(t.food)}</span><b>产能 +${rate}</b><span>科技值 +${t.sci}</span></div>
  <small>金币 +${t.gold}　文化 +${t.culture}${t.faith?"　信仰值 +"+t.faith:""}　宜居度 ${sg(mood(c))}</small>${bar(c.food,need(c),"#d0d982")}
  <small>${c.pop>=13?"已达人口上限":g?left(need(c),c.food,g)+" 回合后人口增长":"增长停滞"}　·　${workers(c).length} 人工作${c.hunger?" · 缺粮 "+c.hunger+"/3":""}</small></div>
+ ${c.villageRelic?`<p class="gold">宫殿遗物 · 每回合 +${VILLAGE_RELIC_FAITH} 信仰值</p>`:""}
  <div class="row grow">${button("labour:"+c.i,"市民管理","small")}</div>
  ${button("districts:"+c.i,"规划区划　"+usedZones(c)+" / "+capZ(c)+"　›","hot")}
  <div class="box stack"><div class="line"><b class="gold">${CIV.name(c.f,c.q)}</b><small>${idle?"选择项目后投入生产":wait}</small></div>

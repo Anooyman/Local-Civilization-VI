@@ -38,7 +38,7 @@ function guideSheet(tabKey){
  if(Buildings12.alternatives(q).length)details+=row("Excludes",Buildings12.alternatives(q).map(buildLink).join(" / "));
  if(Buildings12.conversions[q])details+="<div>Requires a different power plant here</div>";
  if(w)details+=row("Era",ERAS[w.stage][0])+`<div>Site: ${w.site}. Unique worldwide. The first city to finish it wins the race.</div>`;
- if(entry[4])details+=`<div class="ta-current">Movement ${entry[4]} · Strength ${entry[5]} · HP ${entry[6]}</div>`;
+ if(entry[4])details+=`<div class="ta-current">Movement ${entry[4]} · Strength ${entry[5]} · Health ${entry[6]}</div>`;
  if(group==="goal")details+=row("Local district",buildLink("spaceport"))+(SpaceFlight.sequence.indexOf(q)>0?row("Finish first",buildLink(SpaceFlight.sequence[SpaceFlight.sequence.indexOf(q)-1])):"")+open("goals","","Victory conditions ›");
  if(nation()?.key===q)details+=open("nations",nation().id,"Unique to · "+nation().name+" ›");
  let description=desc(q);

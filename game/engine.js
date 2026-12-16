@@ -6,7 +6,7 @@ const featureLabel=t=>({rainforest:"雨林",reef:"礁石",geothermal:"地热裂�
 const terrainLabel=t=>featureLabel(t)||LAND[t.type][0];
 const TECH={};
 const ITEMS={
- settler:["开拓者",22,null,"在距各城 3 格以上的空地建城。需要至少 2 人口，完工时消耗 1 人口。",2,1,7],
+ settler:["开拓者",22,null,"在距各城至少 3 格的空地建城，消耗 2 点移动力。生产需要至少 2 人口，完工时消耗 1 人口。",2,1,7],
  scout:["侦察兵",16,null,"移动快，林丘不减速，视野更远。",3,4,10],
  guard:["勇士",22,null,"适合防守和近战进攻。",2,6,14],
  heavy:["剑士",35,"iron","坚韧的主力，攻城伤害 +2。",2,8,18],
@@ -150,8 +150,13 @@ function settlementSummary(i){
  const [food,prod]=earns(i);
  return (t.river?"河畔":coast?"临海":"内陆")+" · 初始住房 "+base+" · 地块 "+food+" 粮 / "+prod+" 产能";
 }
+const SETTLE_MP=2;
+function canSettle(u){
+ return !!u&&u.type==="settler"&&u.mp>=SETTLE_MP&&G&&!G.end&&G.units.includes(u)&&legal(u.i,u.f)
+}
 function settle(u){
- if(!u||u.type!=="settler"||!legal(u.i,u.f))return false;
+ if(!canSettle(u))return false;
+ u.mp-=SETTLE_MP;
  G.units.splice(G.units.indexOf(u),1);found(u.f,u.i);researchEvent(u.f,"settle");if(!u.f)vision();return true
 }
 function place(c,q=c.q){
@@ -183,11 +188,34 @@ function acquire(u,i){
    c.ds=c.ds.filter(d=>d.k!=="plaza");DEAL.capture(c,prev);
    if(report){Intel.recordCity(c);if(Intel.met(f)&&Intel.met(prev))note(getname(f)+"攻占了"+getname(prev)+"的"+c.name+"。")}alive()
  }
- if(t.s==="ruin"){
-   t.s="";G.ps[f].gold+=22;G.ps[f].rp+=9;
-   if(!f)note("部落村庄赠礼：+22 金币，+9 科技值。")
-
+ if(t.s==="ruin")claimVillage(u,i);
+}
+const VILLAGE_RELIC_FAITH=4;
+function claimVillage(u,i){
+ const t=G.map[i],f=u.f,p=G.ps[f];
+ if(t?.s!=="ruin"||G.end)return false;
+ t.s=""; // Claim before awarding; all manual moves, queued marches and AI share this path.
+ const rand=rng((G.seed^Math.imul(i+1,0x9e3779b9)^0x4c3c7389)>>>0);
+ const boost=typeof RESEARCH==="undefined"?null:RESEARCH;
+ const tech=boost?.villageOptions(f,"tech")||[],civic=boost?.villageOptions(f,"civic")||[];
+ const palace=city(G.capitals[f]);
+ const options=[["gold",42],...(tech.length?[["tech",24]]:[]),...(civic.length?[["civic",20]]:[]),...(palace?.f===f&&!palace.villageRelic?[["relic",14]]:[])];
+ let draw=rand()*options.reduce((n,[,w])=>n+w,0);
+ const [kind]=options.find(([,w])=>(draw-=w)<0);
+ let line="";
+ if(kind==="relic"){
+   palace.villageRelic=true;
+   line="遗物入藏"+palace.name+"宫殿 · 每回合 +"+VILLAGE_RELIC_FAITH+" 信仰值";
+ }else if(kind==="tech"||kind==="civic"){
+   const list=kind==="tech"?tech:civic,id=list[Math.floor(rand()*list.length)];
+   const reward=boost.villageBoost(f,kind,id);
+   line=(kind==="tech"?"尤里卡":"鼓舞")+" · "+reward.name+"（节省 "+reward.saved+" "+(kind==="tech"?"科技值":"文化值")+"）";
+ }else{
+   const gain=[25,40,60][Math.floor(rand()*3)];
+   p.gold+=gain;line="+"+gain+" 金币"
  }
+ if(!f)note("部落村庄赠礼（"+(X(i)+1)+" / "+(Y(i)+1)+"）："+line+"。");
+ return kind
 }
 function damage(u,i){
  if(typeof Tactics!=="undefined")return Tactics.report(u,i);
@@ -325,7 +353,7 @@ function aiAction(u){
  if(u.type==="caravan"){aiWagon(u);return}
  const i=u.i,f=u.f,peace=u.type==="settler";
  let targets=peace?[]:near(i,firingRange(u)).filter(j=>canAttack(u,j,false));
- if(peace&&legal(i,f)){settle(u);return}
+ if(peace&&legal(i,f)){settle(u);return} // Wait for full movement rather than leave a valid site.
  if(!peace&&targets.length){
    targets.sort((a,b)=>(at(a)||city(a)).hp-(at(b)||city(b)).hp);
    combat(u,targets[0]);return
@@ -350,7 +378,7 @@ function aiAction(u){
  }
  if(best<0||best===i)return;
  while(path.costs[best]>u.mp)best=path.prev[best];
- move(u,best,path);if(peace&&legal(u.i,f))settle(u);
+ move(u,best,path);if(peace)settle(u);
  else if(!peace&&u.mp){let j=near(u.i,firingRange(u)).find(k=>canAttack(u,k,false));if(j!==undefined)combat(u,j)}
 }
 function tick(){
@@ -395,7 +423,7 @@ function validBody(s){
  arr(s.map,SZ)&&s.map.length===SZ&&s.map.every((t,i)=>name(LAND,t.type)&&["","ruin"].includes(t.s)&&t.owner===-1&&typeof t.river==="boolean"&&(t.up===-1||adj[i].includes(t.up))&&(t.out===-1||adj[i].includes(t.out))&&(!t.s||t.type!=="sea"))&&
  arr(s.seen,SZ)&&s.seen.length===SZ&&s.seen.every(x=>typeof x==="boolean")&&
  arr(s.ps,8)&&s.ps.length===FA.length&&s.ps.every(p=>num(p.gold)&&num(p.rp)&&num(p.n)&&arr(p.tech,keys(TECH).length)&&uniq(p.tech)&&p.tech.every(t=>name(TECH,t))&&(p.target===""||name(TECH,p.target)))&&
- arr(s.cities,SZ)&&uniq(s.cities.map(c=>c.i))&&s.cities.every(c=>fac(c.f)&&idx(c.i)&&s.map[c.i].type!=="sea"&&typeof c.name==="string"&&/^[\u4e00-\u9fff0-9·]{1,18}$/.test(c.name)&&num(c.pop,1,13)&&num(c.hp,1,maxcity(c))&&num(c.food)&&(!c.tradeFocus)&&(c.hunger===undefined||num(c.hunger,0,2))&&num(c.work)&&(c.invested===undefined||c.invested&&typeof c.invested==="object"&&!Array.isArray(c.invested)&&Object.keys(c.invested).every(k=>k!==c.q&&k!=="trade"&&name(ITEMS,k)&&num(c.invested[k],1,100000)))&&c.legacyPermit===undefined&&arr(c.b,keys(ITEMS).length)&&c.b.every(k=>name(ITEMS,k))&&name(ITEMS,c.q))&&
+ arr(s.cities,SZ)&&uniq(s.cities.map(c=>c.i))&&s.cities.every(c=>fac(c.f)&&idx(c.i)&&(c.villageRelic===undefined||c.villageRelic===true&&s.capitals.includes(c.i))&&s.map[c.i].type!=="sea"&&typeof c.name==="string"&&/^[\u4e00-\u9fff0-9·]{1,18}$/.test(c.name)&&num(c.pop,1,13)&&num(c.hp,1,maxcity(c))&&num(c.food)&&(!c.tradeFocus)&&(c.hunger===undefined||num(c.hunger,0,2))&&num(c.work)&&(c.invested===undefined||c.invested&&typeof c.invested==="object"&&!Array.isArray(c.invested)&&Object.keys(c.invested).every(k=>k!==c.q&&k!=="trade"&&name(ITEMS,k)&&num(c.invested[k],1,100000)))&&c.legacyPermit===undefined&&arr(c.b,keys(ITEMS).length)&&c.b.every(k=>name(ITEMS,k))&&name(ITEMS,c.q))&&
  arr(s.units,SZ)&&uniq(s.units.map(u=>u.i))&&uniq(s.units.map(u=>u.id))&&s.units.every(u=>idx(u.i)&&canNavigate(u,u.i,s)&&num(u.id,1,s.next-1)&&fac(u.f)&&name(ITEMS,u.type)&&!!ITEMS[u.type][4]&&num(u.mp,0,12)&&(u.ordu===undefined||u.ordu===true&&u.type==="horse"&&s.ps[u.f].civ==="mongolia")&&num(u.hp,1,maxhp(u))&&(typeof Tactics==="undefined"||Tactics.validUnit(u,s))&&(u.grade===undefined||u.grade===1&&Object.hasOwn(ARMY_GRADE,u.type)))&&
  arr(s.log,65)&&s.log.every(l=>num(l.turn,1,MAX)&&typeof l.msg==="string"&&l.msg.length<260)&&
  (s.end===null||num(s.end.f,-1,FA.length-1)&&name(ROUTES,s.end.route))
@@ -795,7 +823,7 @@ function cityIncome(c,ds=c.ds,pol=G.ps[c.f].pol){
  const ledger=Buildings12.report(c,ds,pol),worked=workers(c,ds),list=worked.map(i=>harvest(i,undefined,ds,c,c.f));
  const [food,prod,sci,gold,culture,faith]=keys(YIELDS).map((_,k)=>list.reduce((a,t)=>a+(t[k]||0),0));
  const morale=moodBonus(mood(c,ds,pol,ledger));
- let a=bonus(c,{faith,culture:1+Math.floor(c.pop/5)+culture,
+ let a=bonus(c,{faith:faith+(c.villageRelic?VILLAGE_RELIC_FAITH:0),culture:1+Math.floor(c.pop/5)+culture,
  food:3+food-c.pop,prod:2+prod+morale,sci:1+Math.ceil(c.pop/2)+sci+morale,gold:1+gold},ds,pol);
  for(const k of keys(YIELDS))a[k]+=ledger.totals[k];
  Wonders.bonus(c,a,ds);CIV.income(c,a,ds,pol);if(typeof RESEARCH!=="undefined")RESEARCH.govYields(c,a,pol,ds);

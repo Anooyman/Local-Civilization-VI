@@ -66,6 +66,6 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as folder:
         assert p.evaluate("G.turn===2&&localStorage.getItem('test-unrelated-save')==='keep-old'")
         p.reload();ck('#lvResume');audit()
         assert p.evaluate("G.turn===2&&G.ps[0].target==='pottery'&&G.seed===1")
-        print('entry: policy detail, 77/61, six conditions, capital, turn, export, reject incompatible save, import, reload; no network or errors')
+        print('entry: policy detail, 77/61, six conditions, capital, turn, export, reject v9, import, reload; no network or errors')
     finally:
         b.close()

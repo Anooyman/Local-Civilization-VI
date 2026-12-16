@@ -148,7 +148,7 @@ const ResourceUI14=(()=>{
        const improvement=site?.imp?(matches(k,site)?"✓ ":"")+IMP[site.imp]+" · ":"";
        return '<button type="button" data-locate="'+i+'" class="'+(live?"":"mk-memory")+'"><b>'+(X(i)+1)+' / '+(Y(i)+1)+'</b><span>'+improvement+stamp+'</span><small>'+t("距此 "+dist(origin,i)+" 格","Distance: "+dist(origin,i))+'　›</small></button>'
      };
-     const desc=k==="village"?'<p>'+t("让部队走进村庄。最先到达的一方立即获得 22 金币和 9 科技值，每处只能领取一次。离开视野后，村庄可能已被访问。","Move a unit into the village. The first to arrive gets 22 Gold and 9 Science, once only. A village outside your sight may already have been visited.")+'</p>':
+     const desc=k==="village"?'<p>'+t("让部队实际走进村庄。最先进入的一方获得金币、尤里卡、鼓舞或遗物中的一种，每处只能领一次。只有自有首都的宫殿有空位时才可能获得遗物。获奖会弹出提示并记入世界纪事。离开视野后，村庄可能已被访问。","Move a unit into the village. The first civilization to arrive receives one of Gold, a Eureka, an Inspiration or a Relic. A Relic needs an empty Palace slot in your own capital. Rewards appear on the map and in the Journal. A village outside your sight may already have been visited.")+'</p>':
          '<div class="mk-yield">'+t("地块加成：","Tile bonus: ")+yieldLine(k)+'</div><p>'+improveText(k)+'</p><p>'+effect(k)+'</p>';
      buttons.forEach(el=>el.setAttribute("aria-pressed",String(el.dataset.symbol===k)));
      $("mk-info").innerHTML='<div class="mk-desc"><h3>'+pin(k)+name(k)+'　<small>'+col(k)+'</small></h3>'+desc+'</div>'+

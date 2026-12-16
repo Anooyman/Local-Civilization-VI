@@ -5,7 +5,7 @@ function empire(){
  show(getname(0)+" · Empire",`<div class="stack"><h3>Cities · Select to locate</h3><div class="grid">
  ${towns(0).map(c=>button("town:"+c.i,`<b>${(globalThis.HexNames?.city?.(c.name)??c.name)} · Population ${c.pop}</b><br><span class="gold">Specialty districts ${usedZones(c)} / ${capZ(c)}</span><br><small>${CIV.name(c.f,c.q)} Production +${projectRate(c)}</small>`)).join("")}
  </div><h3>Units · Select to locate</h3><div class="grid">
- ${army(0).map(u=>button("unit:"+u.i,`<b>${unitName(u)} ${u.mp} MP</b><br><small>HP ${u.hp} / ${maxhp(u)}</small>`)).join("")}</div></div>`)
+ ${army(0).map(u=>button("unit:"+u.i,`<b>${unitName(u)} ${u.mp} MP</b><br><small>Health ${u.hp} / ${maxhp(u)}</small>`)).join("")}</div></div>`)
 }
 function victory(){
  const e=G.end;
@@ -14,10 +14,10 @@ function victory(){
 }
 const guide=()=>`<div class="stack"><div class="eyebrow">Civilization VI Offline v1.0 · Unofficial strategy project</div>
 <div class="row grow">${button("nation",getname(0)+" · Leader","primary")}${button("atlas:guide","Build Guide")}${button("victory","Victory Conditions")}</div>
-<h3>Getting started</h3><p>Select your Settler, found a capital, then select the city name to choose production. Select a unit and a destination to preview its route. Right-click to issue orders. Scroll to zoom, drag to pan, press Q / E to rotate and R to change the camera angle. You must meet other civilizations and spot their cities before they appear on the map.</p>
+<h3>Getting started</h3><p>Founding costs 2 movement points. Health does not pay for actions. Select your Settler, found a capital, then select the city name to choose production. Select a unit and a destination to preview its route. Right-click to issue orders. Scroll to zoom, drag to pan, press Q / E to rotate and R to change the camera angle. You must meet other civilizations and spot their cities before they appear on the map.</p>
 <h3>Language & saves</h3><p>Use the globe in the lobby or the top bar to switch between English and Simplified Chinese. Your current game carries over in this browser tab. Keep a JSON backup if you move the game or clear browser data.</p>
 <div class="row grow">${button("switchLanguage","简体中文")}${button("file","Saves")}</div>
-<h3>Resources & villages</h3><p>A gold tent marks a Tribal Village. Move any unit onto it first to claim 22 Gold and 9 Science. A gray tent marks a past sighting. Other resources are not collected by walking over them. Click Resources &amp; villages above the minimap, choose a symbol, then click a location to center the camera. The I key is optional. Strategic resources appear only after research.</p>
+<h3>Resources & villages</h3><p>A gold tent marks a Tribal Village. The first unit to enter claims a random gift for its civilization: Gold, a Eureka, an Inspiration or a Relic. The map shows a reward card and the journal keeps the entry. A gray tent marks a past sighting. Other resources are not collected by walking over them. Click Resources &amp; villages above the minimap, choose a symbol, then click a location to center the camera. The I key is optional. Strategic resources appear only after research.</p>
 <div class="row grow">${button("mapGuide","Resources & villages")}</div>
 <h3>Research & policies</h3><p>Science advances technologies (T), while Culture advances civics (V). Select a node to check its prerequisites, unlocks and Eureka or Inspiration objective. Complete the objective to gain a research boost. City production lists only unlocked projects. If a project still needs land, population or resources, its card explains why. The guide also lists reference-only entries. Completing civics unlocks policies. Select a card to see its effects and slot requirements.</p>
 <div class="row grow">${button("research","Technology Tree · T")}${button("civics","Civics Tree · V")}${button("civ","Policies · P")}</div>
@@ -64,6 +64,7 @@ $("importer").onchange=async e=>{
 };
 function act(action){
  if(action==="close"){modal.close();return}
+ if(action==="dismissVillageGifts"){dismissVillageGifts();return}
  if(action==="load"&&queued){G=queued;queued=undefined;configure(G);modal.close();if(inLobby){inLobby=false;closeLauncher()}boot();toast("Loaded turn "+G.turn);return}
  if(inLobby||!G)return;
  if(action==="switchLanguage")return window.HexLocale?.change();
@@ -139,7 +140,7 @@ function act(action){
    close();combat(u,j);toast(G.log[0].msg);
    if(picked())selected=u.i;else {selId=-1;selected=j}
  }
- if(a==="settle"&&u){const first=beforeCapital(0);if(settle(u)){selId=-1;toast(G.log[0].msg);update();if(first)return;return projects(city(selected))}}
+ if(a==="settle"&&u){const first=beforeCapital(0);if(settle(u)){selId=-1;toast(G.log[0].msg);update();if(first)return;return projects(city(selected))}toast(u.mp<SETTLE_MP?"Founding costs "+SETTLE_MP+" movement points.":settlementWhy(u.i));return}
  if(a==="end"||a==="forceEndConfirm"){
    if(modal.open)modal.close();
    if(typeof movingOnChart==="function"&&movingOnChart())stopChartMotion();

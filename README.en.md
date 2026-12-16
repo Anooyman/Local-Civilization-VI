@@ -1,6 +1,6 @@
 # Civilization VI Offline
 
-[简体中文](README.md)　|　**English**　·　[Download ZIP](https://github.com/Anooyman/Local-Civilization-VI/archive/refs/heads/main.zip)　·　[Play](#play)　·　[Architecture](#architecture)　·　[60-game benchmark](#benchmark)
+[简体中文](README.md)　|　**English**　·　[Download ZIP](https://github.com/Anooyman/Local-Civilization-VI/archive/refs/heads/main.zip)　·　[Play](#play)　·　[Architecture](#architecture)
 
 First release v1.0 · Single-player, turn-based 4X strategy · Unofficial fan project
 
@@ -17,7 +17,7 @@ Can you build a strategy game worth playing for one more turn by describing what
 1. [Download the ZIP](https://github.com/Anooyman/Local-Civilization-VI/archive/refs/heads/main.zip) and extract the **whole folder**, or clone the repository with the commands below.
 2. Open **[index.html](index.html)** locally in desktop Chrome or Edge. Keep the neighboring folders in place. You do not need Node.js, Python, a server, or an account.
 3. Click **English** beside the globe in the top right. Switching languages reloads the page, so confirm pending selections first.
-4. Try **Rome / Heartland / Small / Capital founded / two opponents**. Pick seed 1, Easy difficulty and Online speed for the first benchmark setup. Online sets the pace of a single-player match.
+4. Try **Rome / Heartland / Small / Capital founded / two opponents**. Leave the seed blank for a random world or enter a number to share a starting map with friends. Online sets the pace of a single-player match.
 5. Click the city name to choose production. Use **T** for technology and **V** for civics. **Enter** steps through pending tasks and **Shift + Enter** ends the turn. Choose Settler at setup if you want to place the capital yourself.
 
 ```sh
@@ -27,6 +27,10 @@ cd Local-Civilization-VI
 
 ![Language and world setup in the English lobby](docs/screenshots/lobby-en.png)
 
+### Your first expedition
+
+Starting with a Settler? Founding a city costs **2 movement points**. Look for a gold tent on the map. The first unit to enter or pass through an unclaimed Tribal Village receives Gold, a Eureka, an Inspiration or a Relic if eligible. Previewing the route leaves the village untouched. The gift appears separately on the map and in the Journal (**J**).
+
 ### Three decisions to try
 
 | Goal | Try this | Watch for |
@@ -35,7 +39,7 @@ cd Local-Civilization-VI
 | Pick a Harbor site | Press A for adjacency rules and preview a coastal site from the city menu | The Harbor's own yield, the neighboring Commercial Hub and the city's net change can all differ |
 | Share a Factory | Put an Industrial Zone between cities and open the building ledger | A city six tiles from a Factory can benefit while one seven tiles away misses out. Overlapping bonuses do not simply add up |
 
-## What works in the first release
+## Explore the first release
 
 | System | Playable scope | Limits |
 | --- | --- | --- |
@@ -74,29 +78,6 @@ The browser loads plain HTML, CSS and JavaScript. No bundler, backend database o
 
 **What happens when a turn ends?** `tick()` runs the opposing planners and unit actions, processes trade, then settles each civilization's economy and checks for a winner. The turn limit triggers a score decision. Otherwise, the game advances the turn and updates politics, movement points and visibility.
 
-**Why test both languages?** Some English scripts contain their own copies of game logic. A change in one language can leave the other behind. A useful next step would be to share one set of rules and separate the interface strings.
-
-<a id="benchmark"></a>
-
-## 60 automated matches
-
-The built-in planner played Rome against two rivals on small maps at Online speed, starting with a capital. Each map type used seeds 1–6 on Easy and Standard. The script validated the game state after each turn, without skipping turns or granting technologies. The Easy table counts the **ending of the match** regardless of which side won.
-
-| Map | Science | Domination | Rome eliminated | Final turn range |
-| --- | ---: | ---: | ---: | ---: |
-| Fertile Heartland | 5 | 1 | 0 | 115–138 |
-| Winding Coast | 6 | 0 | 0 | 130–170 |
-| Rift Highlands | 6 | 0 | 0 | 126–133 |
-| Four Continents | 6 | 0 | 0 | 131–165 |
-| Distant Isles | 5 | 0 | 1 | 104–181 |
-| Total | **28** | **1** | **1** | **104–181** |
-
-Rome took 25 of the 28 Science wins. Rivals took the other three. On Easy, opponents have a 0.78 multiplier for production and research, while Rome has 1.
-
-**On Standard**, every side has a multiplier of 1. Repeating the same 30 setups produced 30 Science wins, with 19 for Rome and 11 for its rivals, ending on turns 114–184. Overall, 58 of 60 games ended in Science. These results cover a single player civilization on small maps using the built-in planner. They do not predict human win rates.
-
-[Easy CSV](tests/benchmarks/results.csv) · [Standard CSV](tests/benchmarks/standard.csv) · [Benchmark script](tests/benchmarks/maps.cjs) · [Space project planner](game/space.js)
-
 ## Development and testing
 
 Run from the repository root. Players can skip these steps.
@@ -104,8 +85,6 @@ Run from the repository root. Players can skip these steps.
 ```sh
 # Node.js, no npm install needed
 node tests/run.cjs
-node tests/benchmarks/maps.cjs
-node tests/benchmarks/maps.cjs standard
 
 # Python + Playwright for isolated offline browser checks
 python -m pip install playwright
@@ -114,6 +93,6 @@ python tests/language-switch.py
 python tests/release.py
 ```
 
-The first command runs 14 rule suites. The next two print CSV for Easy and Standard respectively. A `winner_index` of 0 indicates Rome, a positive number denotes a rival and −1 indicates Rome's elimination. Set `CHROMIUM` to an installed Chromium executable if desired. See [tests](tests/) for additional checks.
+Set `CHROMIUM` to an installed Chromium executable if desired. See [tests](tests/) for additional checks.
 
 When [reporting a problem](https://github.com/Anooyman/Local-Civilization-VI/issues), include your browser, language, civilization, map type, size, seed, turn number, expected result and actual result. Leave out personal information.

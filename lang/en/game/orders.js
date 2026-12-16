@@ -36,7 +36,7 @@
    const tile=G.map[i],terrainName=landName(tile);
    const p={i,unit:u.id,terrainName,coords:point(i),target:terrainName};
    if(!visible.has(i))return {...p,kind:"blocked",note:"Out of sight. Routes cannot cross unknown tiles.",terrainName:G.seen[i]?terrainName:"Fog",target:G.seen[i]?terrainName:"Fog"};
-   if(Intel.site(i)?.s==="ruin")p.target="Tribal Village · +22 Gold / +9 Science";
+   if(Intel.site(i)?.s==="ruin")p.target="Tribal Village · Random gift (once)";
    const target=at(i)||city(i);
    if(target&&target.f!==u.f){
      const foe=target.f,descriptor=target.type?unitName(target):(globalThis.HexNames?.city?.(target.name)??target.name),party=getname(foe),enemy={...p,foe,target:party+" · "+descriptor};
@@ -227,7 +227,7 @@
    if(!t||!canAttack(u,i))return false;
    pending={g:G,turn:G.turn,actor:u.id,from:u.i,i,defender:a?"u:"+t.id:"c:"+t.i,track:t.hp,hp:u.hp,hit:d.hit,loss:d.loss};
    const east=combatSide("attacker",unitName(u),getname(u.f),u.hp,maxhp(u),d.attackerAfter,d.attack,d.attacker),
-         west=combatSide("defender",a?unitName(a):(globalThis.HexNames?.city?.(t.name)??t.name),getname(t.f)+" · "+(a?"HP":"City HP"),t.hp,a?maxhp(a):maxcity(t),d.defenderAfter,d.defense,d.defender);
+         west=combatSide("defender",a?unitName(a):(globalThis.HexNames?.city?.(t.name)??t.name),getname(t.f)+" · "+(a?"Health":"City HP"),t.hp,a?maxhp(a):maxcity(t),d.defenderAfter,d.defense,d.defender);
    const detail=d.effects.length?"<div class='t7BattleEffects'>Damage modifiers: "+d.effects.map(k=>safe(k.name)+" "+brief(k.value)).join(" · ")+"</div>":"";
    const siegeInfo=!a&&adj[i].every(j=>visible.has(j))?Tactics.siege(t):null;
    const supply=siegeInfo?`<span>${siegeInfo.besieged?"City supply cut":"Open supply routes "+siegeInfo.open+" / "+siegeInfo.total}</span>`:"";
@@ -238,7 +238,7 @@
     <div class="t7BattleHeading"><span>Tile ${point(i)} · ${safe(p.terrainName)}</span><span>${d.ranged?"Range":"Melee reach"} ${firingRange(u)} · Uses remaining movement</span></div>
     <div class="t7BattleGrid">${east}${west}</div>
    ${supply?'<div class="t7BattleEffects">'+supply+'</div>':""}
-    <div class="t7BattleOutcome"><b>Estimated HP change · Enemy −${t.hp-d.defenderAfter} / You −${u.hp-d.attackerAfter}</b>
+    <div class="t7BattleOutcome"><b>Estimated damage · Enemy −${t.hp-d.defenderAfter} / You −${u.hp-d.attackerAfter}</b>
       <span>${d.retaliates?"The defender will retaliate. ":d.ranged?"No immediate retaliation. The defender can strike back on its turn. ":"The defender cannot retaliate. "}${status}${consequence}</span></div>${detail}
     <div class="t7BattleButtons">${button("close","Cancel","plain")}${button("attack:"+i,d.capture?"Capture":d.ranged?"Fire":"Attack","hot")}</div></div>`);
    if(panel)panel.hidden=true;

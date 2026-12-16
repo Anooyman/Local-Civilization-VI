@@ -484,12 +484,23 @@ function announceBoost(k,t){
  if(!q.timer&&!q.el)q.timer=setTimeout(()=>{q.timer=0;showNextBoost()},0)
 }
 
-function applyBoost(f,k,t){
+function applyBoost(f,k,t,announce=true){
  const p=G.ps[f],record=p.inspired[k];
  if(record.includes(t)||learned(f,k,t))return false;
  record.push(t);
- if(!f)announceBoost(k,t);
+ if(!f&&announce)announceBoost(k,t);
  return true
+}
+function villageOptions(f,k){
+ if(!tabKinds.includes(k))return [];
+ const p=G.ps[f];
+ return Object.keys(toKind(k)).filter(id=>available(f,k,id)&&!p.inspired[k].includes(id)&&basePrice(k,id)>discount(f,k,id));
+}
+function villageBoost(f,k,id){
+ // The acquisition journal and its own in-map card identify the village as
+ // the actual source. Do not show the unrelated normal Eureka condition.
+ if(!villageOptions(f,k).includes(id)||!applyBoost(f,k,id,false))return null;
+ return {name:title(k,id),saved:basePrice(k,id)-discount(f,k,id)}
 }
 function markContact(f,other){
  const r=G.ps[f]?.researchEvents;
@@ -915,7 +926,7 @@ function handbook(key=""){
  add("city","入门","人口与住房","城市成长","每个市民工作一格，同时消耗一份粮食。缺粮会造成饥荒。住房只剩一间时，盈余粮转化为成长的效率降到一半；住房用尽时只剩四分之一。水渠和粮仓可改善住房。","empire","查看我的城市","城市 宜居 市民 生活 粮食");
  add("harvest","入门","库存与资源","资源与村庄","点左下角「资源与村庄」，选择图标，再点坐标定位。只有部落村庄能走过去领取奖励。资源地块需要市民工作才能提供地块产出；本城正确改良的奢侈品与战略资源会自动入库。战略资源要等对应科技完成后才能识别。","mapGuide","查看已探索的位置","改良 资源 市民 物资 供给 查询");
  add("accord","入门","通商与边境","外交","先接触邻邦，研究「对外贸易」后再到外交界面洽谈通商。通商不等于全面开放边境。市场或灯塔增加商路容量，同城不重复计算。","tree:civic:trade","查看对外贸易","贸易 交易 关系 金币 条约");
- add("walk","入门","行军与布防","地图指令","选中单位后，指向目标看路径，右键下令。进入敌方近战控制区会结束本轮移动，骑兵例外。战前可预览双方耐久；远程攻击不能直接夺城，须由近战单位攻占。","empire","定位我的部队","移动 路线 战斗 战争 围城 弓箭手 控制区");
+ add("walk","入门","行军与布防","地图指令","选中单位后，指向目标看路径，右键下令。进入敌方近战控制区会结束本轮移动，骑兵例外。战前可预览双方生命值；远程攻击不能直接夺城，须由近战单位攻占。","empire","定位我的部队","移动 路线 战斗 战争 围城 弓箭手 控制区");
  add("victory","入门","胜利条件","获胜方式","查看本局开放的胜利路线与达成条件。","victory","查看胜局条件","科技胜利 征服胜利 分数胜利");
  for(const k of tabKinds){
   const s=status(0,k);
@@ -930,7 +941,7 @@ function handbook(key=""){
   if(q==="trade")continue;
   const [base,price,,desc,mp,pow,hp]=ITEMS[q],metal=stockCost(q),gate=gateData(q),req=needs(q);
   const priceText=(price?price+" 产能":"持续执行")+(metal?" · "+metal+" "+(learned(0,"tech",Resource14.defs[stockKind(q)].tech)?GOODS[stockKind(q)]:"战略资源"):"");
-  const baseInfo=mp?`基础移动 ${mp}、战力 ${pow}、耐久 ${hp}。`:zoned(q)&&ZONES[q][2]&&YIELDS[ZONES[q][1]]?`基础${YIELDS[ZONES[q][1]]} +${ZONES[q][2]}。`:"";
+  const baseInfo=mp?`基础移动 ${mp}、战力 ${pow}、生命值 ${hp}。`:zoned(q)&&ZONES[q][2]&&YIELDS[ZONES[q][1]]?`基础${YIELDS[ZONES[q][1]]} +${ZONES[q][2]}。`:"";
   const blocked=tabKinds.some(k=>gate[k]&&!learned(0,k,gate[k]));
   const descText=CIV.describe(0,q).replaceAll("引水区","水渠")+(q==="guard"?" 完成炼铁术后，在己方领土上消耗 32 金币和 2 铁可升级为"+ownName("heavy")+"。":"");
   add("item"+q,group(q),ownName(q),priceText,baseInfo+descText+(req.length?" "+(blocked?"研究未齐 · ":"")+"要求："+req.join("、")+"。":""),"atlas:guide:"+q,"查看详情",base);
@@ -942,7 +953,7 @@ function handbook(key=""){
   add("land"+id,"改良",name,gate?"需"+title("tech",gate):"无需科技",improvements[id]+"需建造者施工。市民获取地块产出；匹配的奢侈品或战略资源会自动入库。",gate?"tree:tech:"+gate:"atlas:guide:builder",gate?"查看前置":"查看建造者")
  }
  for(const [id,[name,gate,gold,iron]] of Object.entries(ARMY_GRADE)){
-  add("grade"+id,"升级",name,gold+" 金币"+(iron?" · "+iron+" 铁":""),ownName(id)+"的升级。研究「"+title("tech",gate)+"」后，在己方领土上保有移动力时升级，增加 1 战力、2 耐久上限。","tree:tech:"+gate,"查看前置","兵种 单位")
+  add("grade"+id,"升级",name,gold+" 金币"+(iron?" · "+iron+" 铁":""),ownName(id)+"的升级。研究「"+title("tech",gate)+"」后，在己方领土上保有移动力时升级，增加 1 战力、2 生命值上限。","tree:tech:"+gate,"查看前置","兵种 单位")
  }
  for(const [id,[name,,desc]] of Object.entries(CARDS)){
   const gate=cards[id];
@@ -1006,5 +1017,5 @@ function act(action){
  return false
 }
 
-return {localText,configureFuture,grantRandom,eraBand,pathOrder,planTo,tracker,init,migrate,valid,step,available,cost,start,status,reason,requirements,policyGate,improvementReason,tradeUnlocked,slots,event,survey,open:render,act,ai,learned,govName,setGovernment,govYields,civic,tech,gates:gateData,cards,governments};
+return {localText,configureFuture,grantRandom,villageOptions,villageBoost,eraBand,pathOrder,planTo,tracker,init,migrate,valid,step,available,cost,start,status,reason,requirements,policyGate,improvementReason,tradeUnlocked,slots,event,survey,open:render,act,ai,learned,govName,setGovernment,govYields,civic,tech,gates:gateData,cards,governments};
 })();

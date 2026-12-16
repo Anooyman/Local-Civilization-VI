@@ -157,6 +157,11 @@ const Tactics=(()=>{
    if(!G.map[j]||(!u.f&&!visible?.has(j))||!canNavigate(u,j)||slotBlock(u,j,bag)||foreignCity(u,j)||blocked(u.f,j))return false;
    return !territoryBlock(u.f,j)||tradeAccess(u,holding(j)?.f)
  }
+ // A multi-step route can start only if at least one adjacent tile is legal
+ // and affordable now. The movement graph uses these exact same predicates.
+ function canMoveNow(u){
+   return !!u&&u.mp>0&&!!adj[u.i]?.some(j=>permit(u,j)&&terrainCost(u,j,u.i)<=u.mp)
+ }
  function zone(u,j,bag){
    if(!u||navy(u)||!G.map[j]||u.type==="horse"||G.map[j].type==="sea")return false;
    for(const a of adj[j]){
@@ -217,7 +222,6 @@ const Tactics=(()=>{
    if(slotBlock(u,j)||foreignCity(u,j))return "occupied";
    if(!permit(u,j))return "borders";
    const t=G.map[j],holder=heldBy(j);
-   if(t.s==="ruin")return "objective";
    if(holder&&war(u.f,holder.f))return "enemy";
    const bag=occupancy();
    if(zone(u,j,bag))return "enemy";
@@ -344,6 +348,6 @@ const Tactics=(()=>{
    return o.path.every((i,k)=>Number.isInteger(i)&&i>=0&&i<SZ&&adj[k?o.path[k-1]:u.i]?.includes(i))
  }
 
- return Object.freeze({report,physical,travelStep,terrainCost,crosses,path,itinerary,flood,commit,zone,permit,slotBlock,issue,
+ return Object.freeze({report,physical,travelStep,terrainCost,crosses,path,itinerary,flood,commit,zone,permit,canMoveNow,slotBlock,issue,
    afterTurn,drop,ordered,validUnit,pause,interrupted,resume,cancel,fortify,fortifiable,awake,siege,reasonsForStop})
 })();

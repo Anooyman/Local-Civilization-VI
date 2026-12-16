@@ -117,7 +117,7 @@ function villageTitle(site,live){
  return live?"Tribal Village":"Village · T"+site.turn
 }
 function villageAction(site,live){
- return !live?"Last seen on turn "+site.turn+". Scout again to check.":G.end?"Unvisited village":"Move here for +22 Gold / +9 Science"
+ return !live?"Last seen on turn "+site.turn+". Scout again to check.":G.end?"Unvisited village":"Enter for a random reward (once)"
 }
 function villageTooltip(c,x,y,i){
  const site=Intel.site(i);if(site?.s!=="ruin")return;

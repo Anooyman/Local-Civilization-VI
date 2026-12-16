@@ -134,6 +134,7 @@ function workPanel(c){
  <div class="box"><div class="line"><span>Net Food ${sg(t.food)}</span><b>Production +${rate}</b><span>Science +${t.sci}</span></div>
  <small>Gold +${t.gold} · Culture +${t.culture}${t.faith?" · Faith +"+t.faith:""} · Amenities ${sg(mood(c))}</small>${bar(c.food,need(c),"#d0d982")}
  <small>${c.pop>=13?"Population limit reached":g?left(need(c),c.food,g)+" turns until growth":"Growth stalled"} · ${workers(c).length} working${c.hunger?" · Shortage "+c.hunger+"/3":""}</small></div>
+ ${c.villageRelic?`<p class="gold">Palace Relic · +${VILLAGE_RELIC_FAITH} Faith per turn</p>`:""}
  <div class="row grow">${button("labour:"+c.i,"Manage citizens","small")}</div>
  ${button("districts:"+c.i,"Plan districts · "+usedZones(c)+" / "+capZ(c)+" ›","hot")}
  <div class="box stack"><div class="line"><b class="gold">${CIV.name(c.f,c.q)}</b><small>${idle?"Choose a project to start production":wait}</small></div>

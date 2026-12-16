@@ -32,7 +32,7 @@ function clickTile(i){
      if(civilian(u)||inBoat(u)){toast(inBoat(u)?"Disembark before attacking.":"Civilian units cannot attack.");return}
      if(!canAttack(u,i)){toast("This unit cannot reach that target.");return}
      const v=at(i),t=v||city(i),d=damage(u,i);
-     show("Combat preview",`<div class="stack"><div class="box">${unitName(u)} HP ${u.hp} → <b class="pink">${Math.max(0,u.hp-d.loss)}</b><hr>${getname(t.f)} · ${v?unitName(v):(globalThis.HexNames?.city?.(t.name)??t.name)} ${v?"HP":"City HP"} ${t.hp} → <b class="pink">${(d.defenderAfter??Math.max(v?0:d.ranged||u.hp<=d.loss?1:0,t.hp-d.hit))}</b></div>
+     show("Combat preview",`<div class="stack"><div class="box">${unitName(u)} Health ${u.hp} → <b class="pink">${Math.max(0,u.hp-d.loss)}</b><hr>${getname(t.f)} · ${v?unitName(v):(globalThis.HexNames?.city?.(t.name)??t.name)} ${v?"Health":"City HP"} ${t.hp} → <b class="pink">${(d.defenderAfter??Math.max(v?0:d.ranged||u.hp<=d.loss?1:0,t.hp-d.hit))}</b></div>
      <p>${u.hp<=d.loss?"Your unit will fall to the counterattack.":v&&city(i)?"Fight the garrison first. You will still need to breach the city defenses.":d.ranged?"A ranged attack spends all remaining movement and cannot capture the target.":"Attacking spends all remaining movement."}</p>
      ${button("attack:"+i,"Attack","hot")}${button("close","Cancel")}</div>`);return
    }
@@ -43,7 +43,7 @@ function clickTile(i){
  if(i===selected&&city(i)&&u)flip(i,false);else flip(i)
 }
 function chooseNext(){
- let a=army(0).filter(u=>u.mp>0);
+ let a=army(0).filter(TidalFlow.needsOrders);
  if(!a.length){toast("All units have acted. You can end the turn.");return}
  let u=a[(a.indexOf(picked())+1)%a.length];flip(u.i,true,true)
 }
@@ -57,14 +57,16 @@ function landText(i){
  if(G.seen[i]||G.end)out+=tileInfo(i);
  return out
 }
+function noOrdersHint(u){return u.mp>0&&!Tactics.ordered(u)&&!TidalFlow.needsOrders(u)?"<small>No legal action this turn. You can end the turn once other units are ready.</small>":""}
 function localUnit(u){
  const t=ITEMS[u.type],s=u.type==="settler",own=!u.f,ct=city(u.i),upgrade=upgradeTerms(u);
  return `<div class="line"><span class="eyebrow" style="color:${FA[u.f].light}">${getname(u.f)} · ${own?"Your unit":relationName[rel(0,u.f).state]+" · Unit"}</span><small>${X(u.i)+1} / ${Y(u.i)+1}</small></div>
- <div class="line"><h2>${unitName(u)}</h2><span class="tag">${own?"Moves "+u.mp+" / "+speed(u):relationName[rel(0,u.f).state]}</span></div>
- <div class="box"><div class="line"><span>HP ${u.hp} / ${maxhp(u)}</span><b>Strength ${power(u)}${civilian(u)?"":" · Range "+firingRange(u)}</b></div>${bar(u.hp,maxhp(u))}</div>
- ${own&&!G.end?`${u.type==="builder"?builderUI(u):""}<div class="dim">${u.type==="builder"?"Each improvement costs 1 charge and all remaining movement. Builders cannot attack.":s?legal(u.i)?settlementSummary(u.i)+". Founding a city consumes the Settler.":settlementWhy(u.i)+".":u.mp?(civilian(u)?CIV.describe(u.f,u.type):"Hover to preview a route. Right-click to issue orders, or tap a tile and use the action button. Review and confirm attacks."+(inBoat(u)?" Embarked.":"")):"Already acted this turn. Select the next unit."}</div>
+ <div class="line"><h2>${unitName(u)}</h2><span class="tag">${own?"Movement "+u.mp+" / "+speed(u):relationName[rel(0,u.f).state]}</span></div>
+ <div class="box"><div class="line"><span>Health ${u.hp} / ${maxhp(u)}</span><b>Strength ${power(u)}${civilian(u)?"":" · Range "+firingRange(u)}</b></div>${bar(u.hp,maxhp(u))}</div>
+ ${own&&!G.end?`${u.type==="builder"?builderUI(u):""}<div class="dim">${u.type==="builder"?"Each improvement costs 1 charge and all remaining movement. Builders cannot attack.":s?legal(u.i)?settlementSummary(u.i)+". Founding a city consumes the Settler.":settlementWhy(u.i)+".":u.mp?(civilian(u)?CIV.describe(u.f,u.type):"Hover to preview a route. Right-click to issue orders, or tap a tile and use the action button. Review and confirm attacks."+(inBoat(u)?" Embarked.":"")):"No movement points left. You can end the turn once other tasks are handled."}</div>
+ ${noOrdersHint(u)}
  ${window.TidalOrders?.unitControls(u)||""}
- ${s?button("settle","Found City","hot",!legal(u.i))+"<small>Houses mark possible city sites. Check eligibility on arrival.</small>":""}
+ ${s?button("settle","Found City","hot",!canSettle(u))+"<small>Founding costs "+SETTLE_MP+" movement points. "+(u.mp<SETTLE_MP?"Only "+u.mp+" left; wait for the next turn.":"")+"</small>":""}
  ${wagonTargets(u).map(c=>button("deliver:"+c.i,"Deliver goods to "+(globalThis.HexNames?.city?.(c.name)??c.name) ,"hot")).join("")}
  ${upgrade?button("upgrade","Upgrade to "+upgrade.name+" · "+upgrade.gold+" Gold"+(upgrade.amount?" / "+upgrade.amount+" "+GOODS[upgrade.kind]:""),"small",!!upgradeWhy(u)):""}
  ${upgrade&&upgradeWhy(u)?"<small>"+upgradeWhy(u)+"</small>":""}
@@ -79,7 +81,7 @@ function townText(c){
   return '<div class="line"><span class="eyebrow">'+getname(c.f)+(G.capitals.includes(c.i)?' · Original capital':' · City')+'</span>'+button('h7Close','×','h7Tiny')+'</div>'+
    '<h2>'+(globalThis.HexNames?.city?.(c.name)??c.name)+'</h2><div class="box"><div class="line"><b>Population '+c.pop+'</b><span>City HP '+c.hp+' / '+maxcity(c)+'</span></div>'+bar(c.hp,maxcity(c))+'</div>'+
    '<small>Visible districts: '+(districts.join(", ")||"None seen")+'</small>'+
-   (g?'<div>Garrison · '+unitName(g)+' HP '+g.hp+' / '+maxhp(g)+'</div>':'')+
+   (g?'<div>Garrison · '+unitName(g)+' Health '+g.hp+' / '+maxhp(g)+'</div>':'')+
    '<div class="row grow">'+button('nation:'+c.f,'Profile','small')+button('diplomacy','Diplomacy','primary small')+'</div>'
  }
  const own=!c.f,t=income(c),q=ITEMS[c.q],idle=c.q==="trade",cost=hurry(c);
@@ -107,6 +109,26 @@ function hint(){
  if(!p.target&&p.tech.length<keys(TECH).length)return ["No active research","Choose a technology under Tech. Unspent Science carries over."];
  return [ERAS[era(0)][0]+" · "+getname(0),"Select a location on the minimap to go there, or open Cities to view production and units. Press P to review policies."]
 }
+// Dedicated receipt: ordinary movement toasts are deliberately hidden when
+// the order panel is up. The saved journal remains available after dismissal.
+const villageDismissed=new WeakSet();
+let villageShown=[];
+function villageGiftEntries(){return !G||inLobby?[]:G.log.filter(l=>l.turn===G.turn&&/^(部落村庄赠礼[（：]|Tribal Village gift[: (])/.test(l.msg))}
+function dismissVillageGifts(){
+ for(const l of villageGiftEntries())villageDismissed.add(l);
+ villageGiftUI()
+}
+function villageGiftUI(){
+ const host=$("villageGift");
+ if(!host)return;
+ const shown=villageGiftEntries().filter(l=>!villageDismissed.has(l));
+ if(shown.length===villageShown.length&&shown.every((l,i)=>l===villageShown[i]))return;
+ villageShown=shown;host.hidden=!shown.length;
+ host.innerHTML=shown.length?`<strong>✧ Tribal Village · Gift claimed</strong><ul role="status">`+shown.slice().reverse().map(l=>{
+   const msg=globalThis.HexNames?.log?.(l.msg)??l.msg;
+   return "<li>"+safe(msg.replace(/^(?:部落村庄赠礼|Tribal Village gift)\s*/, ""))+"</li>"
+ }).join("")+"</ul><div>"+button("log","Journal","small")+button("dismissVillageGifts","Dismiss","small plain")+"</div>":""
+}
 function update(){
  vision();let i=selected,u=picked(),p=G.ps[0],sum=total(0),v=visible.has(i)||G.end;
  if(i<0){selected=towns(0)[0]?.i??cap[0];i=selected;v=Intel.visible(i)}
@@ -118,7 +140,7 @@ function update(){
  $("lower").innerHTML=`<div class="row grow">${button("supplies","Stockpiles","small")}${button("overview","Overview","small")}</div><div class="dim">${ERAS[era(0)][0]} · Policies ${p.pol.length}/${slots(0)} Routes ${routeNum(0)}/${routeLimit(0)} ${Intel.others().filter(f=>war(0,f)&&towns(f).length).map(f=>"<span class=pink>At war with "+FA[f].flag+"</span>").join(" ")}</div><button data-act="research"><div class="line"><b>${t?"Research · "+t[0]:p.tech.length===keys(TECH).length?"All technologies researched":"Choose a technology"}</b><small>${t?(st?.turns??left(costResearch,p.rp,sum.sci))+" turns":"Browse ›"}</small></div>${t?bar(st?.have??p.rp,costResearch,"#81c6da"):""}</button>
  <div><div class="line"><h3>World History</h3>${button("log","All ›","plain small")}</div>
  ${G.log.slice(0,3).map(l=>`<div class="feed"><small>${l.turn}</small>${safe(globalThis.HexNames?.log?.(l.msg)??l.msg)}</div>`).join("")}</div>`;
- $("bottom").innerHTML=survey?button("cancelSite","Cancel placement","wide hot"):`<div><div class="row grow">${button("next","Units ready "+army(0).filter(u=>u.mp).length+" ›","small",!!G.end)}${button("idle","Idle cities "+towns(0).filter(c=>c.q==="trade").length,"small",!!G.end)}</div>
+ $("bottom").innerHTML=survey?button("cancelSite","Cancel placement","wide hot"):`<div><div class="row grow">${button("next","Units ready "+army(0).filter(TidalFlow.needsOrders).length+" ›","small",!!G.end)}${button("idle","Idle cities "+towns(0).filter(c=>c.q==="trade").length,"small",!!G.end)}</div>
  <button id="end" class="wide hot" style="margin-top:10px" data-act="${G.end?"victory":"end"}">${G.end?"View results":"End turn › <small>Enter</small>"}</button></div>`;
- if(window.TidalHUD7)TidalFlow.refresh();else window.TidalHUD?.refresh();frame();backup();window.Chartroom?.refresh()
+ if(window.TidalHUD7)TidalFlow.refresh();else window.TidalHUD?.refresh();frame();backup();window.Chartroom?.refresh();villageGiftUI()
 }

@@ -1,6 +1,6 @@
 # 离线版《文明 VI》
 
-**简体中文**　|　[English](README.en.md)　·　[下载 ZIP](https://github.com/Anooyman/Local-Civilization-VI/archive/refs/heads/main.zip)　·　[上手](#play)　·　[技术架构](#architecture)　·　[60 局实测](#benchmark)
+**简体中文**　|　[English](README.en.md)　·　[下载 ZIP](https://github.com/Anooyman/Local-Civilization-VI/archive/refs/heads/main.zip)　·　[上手](#play)　·　[技术架构](#architecture)
 
 首版 v1.0 · 单人回合制 4X 策略游戏 · 非官方项目
 
@@ -16,7 +16,7 @@
 
 1. [下载完整项目](https://github.com/Anooyman/Local-Civilization-VI/archive/refs/heads/main.zip)，解压到本地，也可以用下方命令克隆。
 2. 在根目录双击 **[index.html](index.html)**，用桌面版 Chrome 或 Edge 打开。保留同目录下的文件夹。无需安装 Node.js、Python 或启动服务器。
-3. 初次体验建议选 **罗马 / 丰饶大陆 / 小图 / 已有首都 / 两位对手**。想复现本文测试的地形，可填种子 1，难度选简单，速度选「联机速度」。这只是节奏选项，游戏仍然是单人模式。
+3. 初次体验建议选 **罗马 / 丰饶大陆 / 小图 / 已有首都 / 两位对手**。想自己探索新地图就把种子留空。若想加快节奏，速度选「联机速度」。这只是节奏选项，游戏仍然是单人模式。
 4. 点城市名选择生产，按 **T** 安排科技，按 **V** 安排市政。按 **Enter** 逐项处理待办，再用 **Shift + Enter** 结束回合。想自己选首都位置，开局改选「远古开拓」。
 5. 右上角地球按钮可以切换中英文。语言切换会重载页面，请先确认正在编辑的选择。
 
@@ -24,6 +24,10 @@
 git clone https://github.com/Anooyman/Local-Civilization-VI.git
 cd Local-Civilization-VI
 ```
+
+### 第一趟探索
+
+从「远古开拓」起步时，建城需要 **2 点移动力**。地图上的金色帐篷代表部落村庄。让单位率先走入或路过，可能获得金币、尤里卡、鼓舞或遗物。选中地块只会预览，奖励会单独显示，也可以按 **J** 回看「世界纪事」。[村庄规则与奖励条件](docs/VILLAGES.md)
 
 ### 三个值得试的决定
 
@@ -74,29 +78,6 @@ cd Local-Civilization-VI
 
 **点一次「下一回合」会发生什么？** `tick()` 先安排电脑对手的城市计划与单位行动，再推进交易，逐个文明结算经济并检查胜负。到达回合上限时按分数判定。否则进入下一回合，更新政治状态、行动力与视野。
 
-**为什么改规则要检查两种语言？** 部分英文脚本包含独立的规则实现。两边可能出现不同的计算结果。后续值得把规则合并为一份，只让界面查翻译表。
-
-<a id="benchmark"></a>
-
-## 60 局自动对战
-
-用内置决策接管罗马，固定小图、已有首都、联机速度和两位对手。简单、标准两档难度分别在每类地图跑种子 1–6。每回合检查局面能否通过校验，不跳回合，也不赠送科技。下表列出简单难度，按**全局结束原因**统计，任一方赢得科技胜利都计入科技列。
-
-| 地图 | 科技 | 征服 | 罗马提前出局 | 结束回合 |
-| --- | ---: | ---: | ---: | ---: |
-| 丰饶大陆 | 5 | 1 | 0 | 115–138 |
-| 曲折海岸 | 6 | 0 | 0 | 130–170 |
-| 裂谷高地 | 6 | 0 | 0 | 126–133 |
-| 四海大陆 | 6 | 0 | 0 | 131–165 |
-| 远海群岛 | 5 | 0 | 1 | 104–181 |
-| 合计 | **28** | **1** | **1** | **104–181** |
-
-科技胜利的 28 局中，罗马赢了 25 局，对手赢了 3 局。简单难度下，对手的产能和科研系数为 0.78，罗马为 1。
-
-**换到标准难度**，各方系数都为 1。相同地图和种子下，30 局全部以科技胜利结束，罗马赢 19 局，对手赢 11 局，结束回合在 114–184 之间。合计 60 局有 58 局科技胜利。样本只覆盖罗马、小图和内置决策，无法据此推断真人胜率。
-
-[简单难度 CSV](tests/benchmarks/results.csv) · [标准难度 CSV](tests/benchmarks/standard.csv) · [复现实验的脚本](tests/benchmarks/maps.cjs) · [电脑如何安排太空工程](game/space.js)
-
 ## 开发和验证
 
 在仓库根目录执行。只玩游戏可以跳过本节。
@@ -104,8 +85,6 @@ cd Local-Civilization-VI
 ```sh
 # Node.js，无需 npm install
 node tests/run.cjs
-node tests/benchmarks/maps.cjs
-node tests/benchmarks/maps.cjs standard
 
 # Python + Playwright，在独立浏览器环境中验证界面
 python -m pip install playwright
@@ -114,6 +93,6 @@ python tests/language-switch.py
 python tests/release.py
 ```
 
-第一条脚本执行 14 组规则测试。后两条 Node.js 命令分别输出简单和标准难度的 CSV，`winner_index` 为 0 表示罗马，正数表示对手，−1 表示罗马提前出局。界面测试可以通过环境变量 `CHROMIUM` 指定现有浏览器。更多专项测试见 [tests](tests/)。
+界面测试可以通过环境变量 `CHROMIUM` 指定现有浏览器。更多专项测试见 [tests](tests/)。
 
 遇到问题时，请在 [Issues](https://github.com/Anooyman/Local-Civilization-VI/issues) 附上浏览器、语言、文明、地图类型、尺寸、种子、回合数，以及预期和实际结果。请勿上传个人信息。

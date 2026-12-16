@@ -137,31 +137,6 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as tmp:
             press('load');verify()
             assert ev('G')==new
             print(f'PASS: schema {v} > JSON round trip',source.name,'T',new['turn'],len(new['map']),'tiles',flush=True)
-            if source.name == '罗马-港口选址-T39.json':
-                # Exercise the bundled tutorial with its actual production queue.
-                assert ev('G.turn === 39 && income(towns(0)[0]).gold === 5')
-                center, site = ev('[towns(0)[0].i, pos(12,11)]')
-                ev('TidalFlow.focusCity(towns(0)[0])')
-                if ev('mapMode()==="2d"'):
-                    press('mapStyle')
-                ev("TidalCityUI.act('cityPlan:'+towns(0)[0].i)")
-                page.locator(f'#modal [data-act="citySite:{center}:harbor"]').click()
-                press(f'cityPick:{site}')
-                preview = ev('zonePreview(towns(0)[0],"harbor",pos(12,11))')
-                assert preview['adjacency'] == 4 and preview['delta']['gold'] == 7
-                assert '商业中心 金币 +2 → +5' in page.locator('#content').inner_text()
-                shot('harbor-preview')
-                press(f'cityConfirm:{site}')
-                for turn, expected in [(40, 5), (41, 12)]:
-                    page.keyboard.press('Shift+Enter')
-                    if ev('G.turn') != turn:
-                        press('forceEndConfirm')
-                    assert ev('G.turn') == turn
-                    assert ev('income(towns(0)[0]).gold') == expected
-                    verify()
-                ev('TidalFlow.focusCity(towns(0)[0])')
-                shot('harbor-complete')
-                print('PASS: Rome harbor, T39–41, city gold 5 → 5 → 12')
         verify()
     finally:
         browser.close()

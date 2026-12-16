@@ -96,12 +96,12 @@ window.TidalHUD7=(()=>{
   last=state;mount();
   const c=state.city,u=state.unit;
   summary.innerHTML=RESEARCH.tracker("tech",state.science)+RESEARCH.tracker("civic",state.civic);
-  const next=state.next,acts=next.kind==="end"||next.kind==="result"?next.action:next.kind==="found"&&u?.type==="settler"&&legal(u.i)?"settle":"nextPriority",confirm=next.kind!=="end"&&next.kind!=="result";
+  const next=state.next,acts=next.kind==="end"||next.kind==="result"?next.action:next.kind==="found"&&canSettle(u)&&next.action==="ready:"+u.id?"settle":"nextPriority",confirm=next.kind!=="end"&&next.kind!=="result";
   task.innerHTML=survey?button("cancelSite","Cancel placement","h7Action"):`<div class="h7Prompt">
     <small>${confirm?"Up next · "+state.wait+" pending":state.skips?"Deferred "+state.skips:"Turn actions"}</small>
     ${button(acts,`<span>${glyphs[next.kind]||"➜"}</span><div><strong>${safeText(next.title)}</strong><small>${safeText(next.detail||"")}</small></div>`,"h7Action")}
     ${confirm?`<div class="h7Row">${button("skipPriority","Defer","h7Secondary")}${button("forceEnd","End anyway","h7Secondary")}</div>`:""}</div>`;
-  alerts.innerHTML=beforeCapital(0)?`<span>Choose a site and select your Settler to found a capital</span>`:state.bulletins?.length?button("log",safeText(globalThis.HexNames?.log?.(state.bulletins[0].msg)??state.bulletins[0].msg),"h7Notice"):G.turn<=2?`<span>Select a city for production · Right-click to move or preview combat</span>`:"";
+  alerts.innerHTML=beforeCapital(0)?(next.kind==="found"?`<span>Choose a site and select your Settler to found a capital</span>`:""):state.bulletins?.length?button("log",safeText(globalThis.HexNames?.log?.(state.bulletins[0].msg)??state.bulletins[0].msg),"h7Notice"):G.turn<=2?`<span>Select a city for production · Right-click to move or preview combat</span>`:"";
   let panel=survey?"survey":u?"unit":c&&closed!==c.i?"city":state.detail&&closed!==selected?"detail":"free";
   if(!survey&&drawer!==-1&&c?.i===drawer&&!c.f&&!u&&!G.end){panel="production";production(c)}
   else if(!survey&&c?.i!==drawer)drawer=-1;

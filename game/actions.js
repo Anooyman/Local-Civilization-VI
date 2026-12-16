@@ -5,7 +5,7 @@ function empire(){
  show(getname(0)+" · 城市",`<div class="stack"><h3>城市 · 点选定位</h3><div class="grid">
  ${towns(0).map(c=>button("town:"+c.i,`<b>${c.name}　${c.pop} 人口</b><br><span class="gold">专业区 ${usedZones(c)} / ${capZ(c)}</span><br><small>${CIV.name(c.f,c.q)}　产能 +${projectRate(c)}</small>`)).join("")}
  </div><h3>部队 · 点选定位</h3><div class="grid">
- ${army(0).map(u=>button("unit:"+u.i,`<b>${unitName(u)}　${u.mp} 移动</b><br><small>耐久 ${u.hp} / ${maxhp(u)}</small>`)).join("")}</div></div>`)
+ ${army(0).map(u=>button("unit:"+u.i,`<b>${unitName(u)}　${u.mp} 移动力</b><br><small>生命值 ${u.hp} / ${maxhp(u)}</small>`)).join("")}</div></div>`)
 }
 function victory(){
  const e=G.end;
@@ -14,10 +14,10 @@ function victory(){
 }
 const guide=()=>`<div class="stack"><div class="eyebrow">离线版《文明 VI》 v1.0 · 非官方规则实验版</div>
 <div class="row grow">${button("nation",getname(0)+"领袖","primary")}${button("atlas:guide","建造图鉴")}${button("victory","胜利条件")}</div>
-<h3>开局</h3><p>选中开拓者并建立首都，点城市名选择生产。单击选中部队，再点目标查看路线；右键下令。用滚轮缩放，拖动平移，Q / E 旋转，R 切换视角。尚未接触的文明与尚未发现的城市会保持未知。</p>
+<h3>开局</h3><p>建城消耗 2 点移动力。生命值和移动力是两项独立数值。选中开拓者并建立首都，点城市名选择生产。单击选中部队，再点目标查看路线；右键下令。用滚轮缩放，拖动平移，Q / E 旋转，R 切换视角。尚未接触的文明与尚未发现的城市会保持未知。</p>
 <h3>语言与存档</h3><p>在前厅或对局顶栏点击地球图标，即可切换简体中文和英文。切换时会在当前浏览器标签页临时保留对局进度。移动游戏文件或清除浏览器数据前，请先导出 JSON 存档。</p>
 <div class="row grow">${button("switchLanguage","English")}${button("file","存档")}</div>
-<h3>资源与村庄</h3><p>金色帐篷代表部落村庄，首支进入的单位获得 22 金币、9 科技值。灰色帐篷是上次侦察的记录。其他资源不能直接走过去领取。点左下角「资源与村庄」，选一种图标，再点坐标即可定位，不会移动单位。也可以按键盘字母 I 打开。战略资源要等相应科技研究完成后才会出现。</p>
+<h3>资源与村庄</h3><p>金色帐篷代表部落村庄，首支进入的单位为其文明领取随机赠礼：金币、尤里卡、鼓舞或遗物。领取后会提示并记入世界纪事。灰色帐篷是上次侦察的记录。其他资源不能直接走过去领取。点左下角「资源与村庄」，选一种图标，再点坐标即可定位，不会移动单位。也可以按键盘字母 I 打开。战略资源要等相应科技研究完成后才会出现。</p>
 <div class="row grow">${button("mapGuide","资源与村庄")}</div>
 <h3>研究与政策</h3><p>科技消耗科技值，市政消耗文化值，同时推进。按 T 或 V 进入对应的研究树，点节点查看前置、解锁项目和尤里卡或鼓舞条件，完成条件可加快研究。城市生产只列出已解锁的项目。若地形、人口或资源暂不满足要求，项目卡会说明原因。图鉴中还列有部分仅供查阅的内容。市政会逐步解锁政策卡，点卡可看效果和槽位要求。</p>
 <div class="row grow">${button("research","科技树 · T")}${button("civics","市政树 · V")}${button("civ","政策卡 · P")}</div>
@@ -64,6 +64,7 @@ $("importer").onchange=async e=>{
 };
 function act(action){
  if(action==="close"){modal.close();return}
+ if(action==="dismissVillageGifts"){dismissVillageGifts();return}
  if(action==="load"&&queued){G=queued;queued=undefined;configure(G);modal.close();if(inLobby){inLobby=false;closeLauncher()}boot();toast("已载入第 "+G.turn+" 回合");return}
  if(inLobby||!G)return;
  if(action==="switchLanguage")return window.HexLocale?.change();
@@ -139,7 +140,7 @@ function act(action){
    close();combat(u,j);toast(G.log[0].msg);
    if(picked())selected=u.i;else {selId=-1;selected=j}
  }
- if(a==="settle"&&u){const first=beforeCapital(0);if(settle(u)){selId=-1;toast(G.log[0].msg);update();if(first)return;return projects(city(selected))}}
+ if(a==="settle"&&u){const first=beforeCapital(0);if(settle(u)){selId=-1;toast(G.log[0].msg);update();if(first)return;return projects(city(selected))}toast(u.mp<SETTLE_MP?"建城需要 "+SETTLE_MP+" 点移动力。":settlementWhy(u.i));return}
  if(a==="end"||a==="forceEndConfirm"){
    if(modal.open)modal.close();
    if(typeof movingOnChart==="function"&&movingOnChart())stopChartMotion();

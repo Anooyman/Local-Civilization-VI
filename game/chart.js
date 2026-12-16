@@ -117,7 +117,7 @@ function villageTitle(site,live){
  return live?"部落村庄":"村庄 · 回合 "+site.turn
 }
 function villageAction(site,live){
- return !live?"上次发现：第 "+site.turn+" 回合，需重新侦察":G.end?"未访问村庄":"移入此格：+22 金币、+9 科技值"
+ return !live?"上次发现：第 "+site.turn+" 回合，需重新侦察":G.end?"未访问村庄":"移入此格：领取随机赠礼（一次）"
 }
 function villageTooltip(c,x,y,i){
  const site=Intel.site(i);if(site?.s!=="ruin")return;

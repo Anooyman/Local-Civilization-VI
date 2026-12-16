@@ -38,7 +38,7 @@ function guideSheet(tabKey){
  if(Buildings12.alternatives(q).length)details+=row("互斥",Buildings12.alternatives(q).map(buildLink).join(" / "));
  if(Buildings12.conversions[q])details+="<div>本城需有不同类型的发电厂</div>";
  if(w)details+=row("时代",ERAS[w.stage][0])+`<div>选址：${w.site}。世界唯一，先建成者获得。</div>`;
- if(entry[4])details+=`<div class="ta-current">基础移动 ${entry[4]} · 战力 ${entry[5]} · 耐久 ${entry[6]}</div>`;
+ if(entry[4])details+=`<div class="ta-current">基础移动 ${entry[4]} · 战力 ${entry[5]} · 生命值 ${entry[6]}</div>`;
  if(group==="goal")details+=row("本城须建",buildLink("spaceport"))+(SpaceFlight.sequence.indexOf(q)>0?row("先完成",buildLink(SpaceFlight.sequence[SpaceFlight.sequence.indexOf(q)-1])):"")+open("goals","","查看胜利条件 ›");
  if(nation()?.key===q)details+=open("nations",nation().id,"本邦特色 · "+nation().name+" ›");
  let description=desc(q);

@@ -32,7 +32,7 @@ function clickTile(i){
      if(civilian(u)||inBoat(u)){toast(inBoat(u)?"运输中的队伍无法进攻，请登陆。":"非战斗队不能发起进攻。");return}
      if(!canAttack(u,i)){toast("目标不在该部队的有效攻击范围内。");return}
      const v=at(i),t=v||city(i),d=damage(u,i);
-     show("进攻预览",`<div class="stack"><div class="box">${unitName(u)}　耐久 ${u.hp} → <b class="pink">${Math.max(0,u.hp-d.loss)}</b><hr>${getname(t.f)} · ${v?unitName(v):t.name}　${v?"耐久":"城防"} ${t.hp} → <b class="pink">${(d.defenderAfter??Math.max(v?0:d.ranged||u.hp<=d.loss?1:0,t.hp-d.hit))}</b></div>
+     show("进攻预览",`<div class="stack"><div class="box">${unitName(u)}　生命值 ${u.hp} → <b class="pink">${Math.max(0,u.hp-d.loss)}</b><hr>${getname(t.f)} · ${v?unitName(v):t.name}　${v?"生命值":"城防"} ${t.hp} → <b class="pink">${(d.defenderAfter??Math.max(v?0:d.ranged||u.hp<=d.loss?1:0,t.hp-d.hit))}</b></div>
      <p>${u.hp<=d.loss?"你的部队将在反击中溃散。":v&&city(i)?"驻防部队会先迎战，击败它后还要攻破城防。":d.ranged?"远程攻击用尽本回合行动，不能占领目标。":"进攻会用尽本回合的移动力。"}</p>
      ${button("attack:"+i,"确认进攻","hot")}${button("close","取消")}</div>`);return
    }
@@ -43,7 +43,7 @@ function clickTile(i){
  if(i===selected&&city(i)&&u)flip(i,false);else flip(i)
 }
 function chooseNext(){
- let a=army(0).filter(u=>u.mp>0);
+ let a=army(0).filter(TidalFlow.needsOrders);
  if(!a.length){toast("所有队伍已经行动。可以结束回合。");return}
  let u=a[(a.indexOf(picked())+1)%a.length];flip(u.i,true,true)
 }
@@ -57,14 +57,16 @@ function landText(i){
  if(G.seen[i]||G.end)out+=tileInfo(i);
  return out
 }
+function noOrdersHint(u){return u.mp>0&&!Tactics.ordered(u)&&!TidalFlow.needsOrders(u)?"<small>本回合没有可执行的指令；没有其他待办时可以结束回合。</small>":""}
 function localUnit(u){
  const t=ITEMS[u.type],s=u.type==="settler",own=!u.f,ct=city(u.i),upgrade=upgradeTerms(u);
  return `<div class="line"><span class="eyebrow" style="color:${FA[u.f].light}">${getname(u.f)} · ${own?"我的部队":relationName[rel(0,u.f).state]+"方部队"}</span><small>${X(u.i)+1} / ${Y(u.i)+1}</small></div>
- <div class="line"><h2>${unitName(u)}</h2><span class="tag">${own?"移动 "+u.mp+" / "+speed(u):relationName[rel(0,u.f).state]}</span></div>
- <div class="box"><div class="line"><span>耐久　${u.hp} / ${maxhp(u)}</span><b>战力 ${power(u)}${civilian(u)?"":" · 射程 "+firingRange(u)}</b></div>${bar(u.hp,maxhp(u))}</div>
- ${own&&!G.end?`${u.type==="builder"?builderUI(u):""}<div class="dim">${u.type==="builder"?"每次改良消耗 1 次使用机会和本回合行动力，不能进攻。":s?legal(u.i)?settlementSummary(u.i)+"。建城消耗开拓者。":settlementWhy(u.i)+"。":u.mp?(civilian(u)?CIV.describe(u.f,u.type):"悬停看路径，右键下令；触屏点地块后用行动按钮。攻击先预览，再确认。"+(inBoat(u)?" 当前在海上运输中。":"")):"本回合已行动，可切换至下一支队伍。"}</div>
+ <div class="line"><h2>${unitName(u)}</h2><span class="tag">${own?"移动力 "+u.mp+" / "+speed(u):relationName[rel(0,u.f).state]}</span></div>
+ <div class="box"><div class="line"><span>生命值　${u.hp} / ${maxhp(u)}</span><b>战力 ${power(u)}${civilian(u)?"":" · 射程 "+firingRange(u)}</b></div>${bar(u.hp,maxhp(u))}</div>
+ ${own&&!G.end?`${u.type==="builder"?builderUI(u):""}<div class="dim">${u.type==="builder"?"每次改良消耗 1 次使用机会和本回合行动力，不能进攻。":s?legal(u.i)?settlementSummary(u.i)+"。建城消耗开拓者。":settlementWhy(u.i)+"。":u.mp?(civilian(u)?CIV.describe(u.f,u.type):"悬停看路径，右键下令；触屏点地块后用行动按钮。攻击先预览，再确认。"+(inBoat(u)?" 当前在海上运输中。":"")):"移动力已用完；没有其他待办时可以结束回合。"}</div>
+ ${noOrdersHint(u)}
  ${window.TidalOrders?.unitControls(u)||""}
- ${s?button("settle","在此建城","hot",!legal(u.i))+"<small>小屋标出候选位置，抵达后确认能否建城。</small>":""}
+ ${s?button("settle","在此建城","hot",!canSettle(u))+"<small>建城消耗 "+SETTLE_MP+" 点移动力。"+(u.mp<SETTLE_MP?"当前剩余 "+u.mp+" 点，本回合不能建城。":"")+"</small>":""}
  ${wagonTargets(u).map(c=>button("deliver:"+c.i,"向"+c.name+"交付货物","hot")).join("")}
  ${upgrade?button("upgrade","升级为"+upgrade.name+" · "+upgrade.gold+" 金币"+(upgrade.amount?" / "+upgrade.amount+" "+GOODS[upgrade.kind]:""),"small",!!upgradeWhy(u)):""}
  ${upgrade&&upgradeWhy(u)?"<small>"+upgradeWhy(u)+"</small>":""}
@@ -79,7 +81,7 @@ function townText(c){
   return '<div class="line"><span class="eyebrow">'+getname(c.f)+(G.capitals.includes(c.i)?' · 初始首都':' · 城市')+'</span>'+button('h7Close','×','h7Tiny')+'</div>'+
    '<h2>'+c.name+'</h2><div class="box"><div class="line"><b>人口 '+c.pop+'</b><span>城防 '+c.hp+' / '+maxcity(c)+'</span></div>'+bar(c.hp,maxcity(c))+'</div>'+
    '<small>视野内区划　'+(districts.join("、")||"未发现")+'</small>'+
-   (g?'<div>驻军 · '+unitName(g)+'　耐久 '+g.hp+' / '+maxhp(g)+'</div>':'')+
+   (g?'<div>驻军 · '+unitName(g)+'　生命值 '+g.hp+' / '+maxhp(g)+'</div>':'')+
    '<div class="row grow">'+button('nation:'+c.f,'查看文明','small')+button('diplomacy','外交','primary small')+'</div>'
  }
  const own=!c.f,t=income(c),q=ITEMS[c.q],idle=c.q==="trade",cost=hurry(c);
@@ -107,6 +109,26 @@ function hint(){
  if(!p.target&&p.tech.length<keys(TECH).length)return ["研究席空缺","点击「研究」选择方向。暂不选择时，科技值仍会保留。"];
  return [ERAS[era(0)][0]+" · "+getname(0),"点击小地图定位，点「城市」查看生产与部队。按 P 检查政策卡。"]
 }
+// Dedicated receipt: ordinary movement toasts are deliberately hidden when
+// the order panel is up. The saved journal remains available after dismissal.
+const villageDismissed=new WeakSet();
+let villageShown=[];
+function villageGiftEntries(){return !G||inLobby?[]:G.log.filter(l=>l.turn===G.turn&&/^(部落村庄赠礼[（：]|Tribal Village gift[: (])/.test(l.msg))}
+function dismissVillageGifts(){
+ for(const l of villageGiftEntries())villageDismissed.add(l);
+ villageGiftUI()
+}
+function villageGiftUI(){
+ const host=$("villageGift");
+ if(!host)return;
+ const shown=villageGiftEntries().filter(l=>!villageDismissed.has(l));
+ if(shown.length===villageShown.length&&shown.every((l,i)=>l===villageShown[i]))return;
+ villageShown=shown;host.hidden=!shown.length;
+ host.innerHTML=shown.length?`<strong>✧ 部落村庄 · 赠礼已领取</strong><ul role="status">`+shown.slice().reverse().map(l=>{
+   const msg=globalThis.HexNames?.log?.(l.msg)??l.msg;
+   return "<li>"+safe(msg.replace(/^(?:部落村庄赠礼|Tribal Village gift)\s*/, ""))+"</li>"
+ }).join("")+"</ul><div>"+button("log","世界纪事","small")+button("dismissVillageGifts","收起","small plain")+"</div>":""
+}
 function update(){
  vision();let i=selected,u=picked(),p=G.ps[0],sum=total(0),v=visible.has(i)||G.end;
  if(i<0){selected=towns(0)[0]?.i??cap[0];i=selected;v=Intel.visible(i)}
@@ -118,7 +140,7 @@ function update(){
  $("lower").innerHTML=`<div class="row grow">${button("supplies","资源仓库","small")}${button("overview","文明概况","small")}</div><div class="dim">${ERAS[era(0)][0]} · 政策 ${p.pol.length}/${slots(0)}　商路 ${routeNum(0)}/${routeLimit(0)}　${Intel.others().filter(f=>war(0,f)&&towns(f).length).map(f=>"<span class=pink>与"+FA[f].flag+"交战</span>").join(" ")}</div><button data-act="research"><div class="line"><b>${t?"研究 · "+t[0]:p.tech.length===keys(TECH).length?"所有科技已掌握":"请选择下一项研究"}</b><small>${t?(st?.turns??left(costResearch,p.rp,sum.sci))+" 回合":"查看 ›"}</small></div>${t?bar(st?.have??p.rp,costResearch,"#81c6da"):""}</button>
  <div><div class="line"><h3>世界纪事</h3>${button("log","全部 ›","plain small")}</div>
  ${G.log.slice(0,3).map(l=>`<div class="feed"><small>${l.turn}　</small>${safe(globalThis.HexNames?.log?.(l.msg)??l.msg)}</div>`).join("")}</div>`;
- $("bottom").innerHTML=survey?button("cancelSite","取消选址","wide hot"):`<div><div class="row grow">${button("next","待行动 "+army(0).filter(u=>u.mp).length+" ›","small",!!G.end)}${button("idle","待生产 "+towns(0).filter(c=>c.q==="trade").length,"small",!!G.end)}</div>
+ $("bottom").innerHTML=survey?button("cancelSite","取消选址","wide hot"):`<div><div class="row grow">${button("next","待行动 "+army(0).filter(TidalFlow.needsOrders).length+" ›","small",!!G.end)}${button("idle","待生产 "+towns(0).filter(c=>c.q==="trade").length,"small",!!G.end)}</div>
  <button id="end" class="wide hot" style="margin-top:10px" data-act="${G.end?"victory":"end"}">${G.end?"查看结算":"结束回合　›　<small>Enter</small>"}</button></div>`;
- if(window.TidalHUD7)TidalFlow.refresh();else window.TidalHUD?.refresh();frame();backup();window.Chartroom?.refresh()
+ if(window.TidalHUD7)TidalFlow.refresh();else window.TidalHUD?.refresh();frame();backup();window.Chartroom?.refresh();villageGiftUI()
 }

@@ -96,12 +96,12 @@ window.TidalHUD7=(()=>{
   last=state;mount();
   const c=state.city,u=state.unit;
   summary.innerHTML=RESEARCH.tracker("tech",state.science)+RESEARCH.tracker("civic",state.civic);
-  const next=state.next,acts=next.kind==="end"||next.kind==="result"?next.action:next.kind==="found"&&u?.type==="settler"&&legal(u.i)?"settle":"nextPriority",confirm=next.kind!=="end"&&next.kind!=="result";
+  const next=state.next,acts=next.kind==="end"||next.kind==="result"?next.action:next.kind==="found"&&canSettle(u)&&next.action==="ready:"+u.id?"settle":"nextPriority",confirm=next.kind!=="end"&&next.kind!=="result";
   task.innerHTML=survey?button("cancelSite","取消选址","h7Action"):`<div class="h7Prompt">
     <small>${confirm?"下一步 · "+state.wait+" 项待处理":state.skips?"已跳过 "+state.skips+" 项":"回合指令"}</small>
     ${button(acts,`<span>${glyphs[next.kind]||"➜"}</span><div><strong>${safeText(next.title)}</strong><small>${safeText(next.detail||"")}</small></div>`,"h7Action")}
     ${confirm?`<div class="h7Row">${button("skipPriority","本轮暂缓","h7Secondary")}${button("forceEnd","强制结束","h7Secondary")}</div>`:""}</div>`;
-  alerts.innerHTML=beforeCapital(0)?`<span>先勘察首都位置；选中开拓者后确认建城</span>`:state.bulletins?.length?button("log",safeText(globalThis.HexNames?.log?.(state.bulletins[0].msg)??state.bulletins[0].msg),"h7Notice"):G.turn<=2?`<span>点城名打开生产　·　右键移动或预览攻击</span>`:"";
+  alerts.innerHTML=beforeCapital(0)?(next.kind==="found"?`<span>先勘察首都位置；选中开拓者后确认建城</span>`:""):state.bulletins?.length?button("log",safeText(globalThis.HexNames?.log?.(state.bulletins[0].msg)??state.bulletins[0].msg),"h7Notice"):G.turn<=2?`<span>点城名打开生产　·　右键移动或预览攻击</span>`:"";
   let panel=survey?"survey":u?"unit":c&&closed!==c.i?"city":state.detail&&closed!==selected?"detail":"free";
   if(!survey&&drawer!==-1&&c?.i===drawer&&!c.f&&!u&&!G.end){panel="production";production(c)}
   else if(!survey&&c?.i!==drawer)drawer=-1;

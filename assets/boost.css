@@ -64,3 +64,11 @@ html:lang(en) .rx-sheet .rx-node-name{font-size:12px}
  .rx-eureka-toast b{font-size:15px}
  .rx-eureka-toast small,.rx-eureka-toast strong{font-size:12px}
 }
+
+/* Non-modal Tribal Village receipt, separate from route previews and generic toasts. */
+#chart #villageGift:not([hidden]){position:absolute;left:50%;bottom:154px;transform:translateX(-50%);width:max-content;max-width:min(360px,calc(100% - 28px));box-sizing:border-box;z-index:6;padding:10px 12px;border-radius:6px;border:1px solid #dfb367;color:#fff0c5;background:linear-gradient(125deg,#3a3a29,#19363a);box-shadow:0 5px 16px #10191188;pointer-events:none}
+#villageGift strong{display:block;color:#ffe3a0;font-size:15px}
+#villageGift ul{margin:5px 0 7px;padding:0;list-style:none;max-height:85px;overflow:auto;line-height:1.4;font-size:12px;pointer-events:auto}
+#villageGift li+li{margin-top:4px}
+#villageGift button{pointer-events:auto;padding:3px 7px;margin-right:5px}
+@media(max-width:700px){#chart #villageGift:not([hidden]){bottom:160px;max-width:calc(100% - 22px)}}

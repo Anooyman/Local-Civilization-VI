@@ -5,15 +5,25 @@ const TidalFlow=(()=>{
   if(!G)return;
   if(G!==activeState||turn!==G.turn){activeState=G;turn=G.turn;skipped.clear();focusUnit=-1}
  }
+ // Only a legal action this turn can require an order. Waiting, healing,
+ // defensive stances and planning a future march are optional.
+ function needsOrders(u){
+  if(!u||u.f||u.mp<=0||G.end||Tactics.ordered(u))return false;
+  if(Tactics.canMoveNow(u))return true;
+  if(u.type==="settler")return canSettle(u);
+  if(u.type==="builder")return u.uses>0&&allowedImp(u.f,u.i);
+  if(u.type==="caravan")return wagonTargets(u).length>0;
+  return near(u.i,firingRange(u)).some(i=>visible.has(i)&&canAttack(u,i))||
+   ((holding(u.i)||city(u.i))?.f===u.f&&!upgradeWhy(u));
+ }
  function review(){
   sync();
   if(!G||G.end)return {next:{kind:"result",key:"result",title:"查看结算",action:"victory"},pending:[],skips:0};
   const push=(list,kind,key,title,detail,action)=>list.push({kind,key,title,detail,action});
-  const list=[],founded=!beforeCapital(0);
-  if(!founded){
-   const f=army(0).find(u=>u.type==="settler");
-   if(f)push(list,"found","found","建立首都",legal(f.i)?"选择开拓者，确认在此建城":"寻找三格外、无资源的陆地","ready:"+f.id);
-  }else{
+  const list=[],founded=!beforeCapital(0),ready=army(0).filter(needsOrders);
+  const founders=founded?[]:ready.filter(canSettle);
+  for(const f of founders)push(list,"found","u:"+f.id,"建立首都","选择开拓者，确认在此建城","ready:"+f.id);
+  if(founded){
    for(const kind of ["tech","civic"]){
     const s=RESEARCH.status(0,kind),label=kind==="tech"?"科技":"市政";
     if(s&&!s.target&&s.done<s.total)push(list,kind,kind,"选择"+label,"尚未指定研究",kind==="tech"?"research":"civics")
@@ -24,9 +34,12 @@ const TidalFlow=(()=>{
    if(G.turn>1&&p.civic.length&&p.reform===G.turn)
     push(list,"policy","policy","查看可调整的政策",RESEARCH.govName(0)+" · "+p.pol.length+"/"+slots(0)+" 槽","reviewPolicy");
   }
-  const eligible=(u)=>u.mp>0&&(!founded?u.type!=="settler":true)&&(typeof Tactics==="undefined"||!Tactics.ordered?.(u));
-  const a=army(0).filter(eligible).sort((a,b)=>(a.id===focusUnit)-(b.id===focusUnit)||(+civilian(a))-(+civilian(b)));
-  for(const u of a)push(list,"unit","u:"+u.id,"部队待命",unitName(u)+" · "+u.mp+" 移动力","ready:"+u.id);
+  const a=ready.filter(u=>!founders.includes(u)).sort((a,b)=>(a.id===focusUnit)-(b.id===focusUnit)||(+civilian(a))-(+civilian(b)));
+  for(const u of a){
+   const relocate=!founded&&u.type==="settler";
+   push(list,"unit","u:"+u.id,relocate?"移动开拓者":"部队待命",
+     relocate?(legal(u.i,u.f)?"建城需要 "+SETTLE_MP+" 点移动力 · 当前剩余 "+u.mp+" 点":"此处不能建城 · 剩余移动力 "+u.mp+" 点"):unitName(u)+" · "+u.mp+" 移动力","ready:"+u.id)
+  }
   const pending=list.filter(e=>!skipped.has(e.key));
   return {next:pending[0]||{kind:"end",key:"end",title:"结束回合",detail:"可以进入下一回合",action:"end"},pending,skips:list.length-pending.length}
  }
@@ -54,7 +67,7 @@ const TidalFlow=(()=>{
    return true
   }
   if(action.startsWith("ready:")){
-   const n=Number(action.split(":")[1]),u=army(0).find(u=>u.id===n&&(u.mp>0||u.type==="settler"));
+   const n=Number(action.split(":")[1]),u=army(0).find(u=>u.id===n&&needsOrders(u));
    if(u){focusUnit=u.id;flip(u.i,true,true)}else update();
    return true
   }
@@ -67,6 +80,6 @@ const TidalFlow=(()=>{
   const bulletins=G.log.filter(x=>x.turn>=G.turn-1).filter(x=>/你我|我方|解锁|完成|首都|开拓|生产|取得|自然扩|改组|\b(?:your?|we|our|unlock\w*|complet\w*|capital|settler|produc\w*|gained|expand\w*|reform\w*|founded|built|finished)\b/i.test(x.msg)).slice(0,4);
   window.TidalHUD7.refresh({next,pending,science,civic,city:c&&!u?c:null,detail:!u&&!c&&(Intel.visible(selected)||G.seen[selected]),unit:u,wait:pending.length,skips,bulletins});
  }
- return {review,focusCity,act,refresh,sync};
+ return {needsOrders,review,focusCity,act,refresh,sync};
 })();
 function actGlobal(action){return act(action)}

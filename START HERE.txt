@@ -1,6 +1,11 @@
 CIV VI OFFLINE v1.0  •  UNOFFICIAL SINGLE-PLAYER PROJECT
 ========================================================
 
+Enter an unclaimed Tribal Village to receive one of Gold, a Eureka, an Inspiration, or a Relic (if the Palace slot is free). The map shows a receipt and the Journal keeps it.
+
+Founding uses 2 movement points. Units without an available move, attack or other meaningful action do not block End Turn. Health only measures damage.
+
+
 1. Extract the entire ZIP. Keep the folders next to index.html.
 2. Open index.html in a recent desktop version of Chrome or Edge.
 3. Click the globe marked “English” in the upper right. Click “中文” to switch back.
@@ -47,7 +52,7 @@ click a known location to center the map. This spends no movement. Counts are
 based on exploration; previously observed villages may already be gone.
 
 A gold tent marks a Tribal Village. Move a unit onto it before anyone else
-for a one-time gift of 22 Gold and 9 Science. This edition uses a fixed reward.
+for one gift: Gold, a Eureka, an Inspiration or a Relic.
 
 The generation pool includes 7 strategic, 28 luxury and 11 bonus resources.
 Availability depends on map size, terrain and seed. Only explored deposits

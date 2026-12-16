@@ -484,12 +484,23 @@ function announceBoost(k,t){
  if(!q.timer&&!q.el)q.timer=setTimeout(()=>{q.timer=0;showNextBoost()},0)
 }
 
-function applyBoost(f,k,t){
+function applyBoost(f,k,t,announce=true){
  const p=G.ps[f],record=p.inspired[k];
  if(record.includes(t)||learned(f,k,t))return false;
  record.push(t);
- if(!f)announceBoost(k,t);
+ if(!f&&announce)announceBoost(k,t);
  return true
+}
+function villageOptions(f,k){
+ if(!tabKinds.includes(k))return [];
+ const p=G.ps[f];
+ return Object.keys(toKind(k)).filter(id=>available(f,k,id)&&!p.inspired[k].includes(id)&&basePrice(k,id)>discount(f,k,id));
+}
+function villageBoost(f,k,id){
+ // The acquisition journal and its own in-map card identify the village as
+ // the actual source. Do not show the unrelated normal Eureka condition.
+ if(!villageOptions(f,k).includes(id)||!applyBoost(f,k,id,false))return null;
+ return {name:title(k,id),saved:basePrice(k,id)-discount(f,k,id)}
 }
 function markContact(f,other){
  const r=G.ps[f]?.researchEvents;
@@ -919,7 +930,7 @@ function handbook(key=""){
  add("city","Basics","Population and Housing","City growth","Each citizen works one tile and consumes one Food. Shortages cause starvation. With just one spare Housing, only half the Food surplus goes toward growth. At capacity, only a quarter does. Build Aqueducts and Granaries for more Housing.","empire","View my cities","city amenities citizens population food");
  add("harvest","Basics","Stockpiles and resources","Resources & villages","Click Resources & villages above the minimap. Pick a symbol, then click a known location. Only villages give rewards on arrival. Citizens collect tile yields; matching improvements in your territory automatically supply luxuries and strategic resources. Research reveals strategic resources.","mapGuide","See explored locations","improvements resources citizens supplies");
  add("accord","Basics","Trade and borders","Diplomacy","Meet a neighbor and complete Foreign Trade. Then negotiate a deal in Diplomacy. Trade does not fully open borders. A Market or Lighthouse adds trade capacity once per city.","tree:civic:trade","View Foreign Trade","trade deals relations gold treaties");
- add("walk","Basics","Movement and defense","Map orders","Select a unit, point at a destination to preview the route, then right-click to give the order. Entering hostile melee control ends movement for the turn, except for cavalry. Preview both sides’ HP before battle. Ranged attacks alone cannot capture a city. Send in a melee unit.","empire","Find my units","move route combat war siege archer zone of control");
+ add("walk","Basics","Movement and defense","Map orders","Select a unit, point at a destination to preview the route, then right-click to give the order. Entering hostile melee control ends movement for the turn, except for cavalry. Preview unit health and city defenses before battle. Ranged attacks alone cannot capture a city. Send in a melee unit.","empire","Find my units","move route combat war siege archer zone of control");
  add("victory","Basics","Victory conditions","How to win","Check which victories are active and how to achieve each one.","victory","View victories","science domination conquest score victory");
  for(const k of tabKinds){
   const s=status(0,k);
@@ -934,7 +945,7 @@ function handbook(key=""){
   if(q==="trade")continue;
   const [base,price,,desc,mp,pow,hp]=ITEMS[q],metal=stockCost(q),gate=gateData(q),req=needs(q);
   const priceText=(price?price+" Production":"Continuous")+(metal?" · "+metal+" "+(learned(0,"tech",Resource14.defs[stockKind(q)].tech)?GOODS[stockKind(q)]:"strategic resources"):"");
-  const baseInfo=mp?`Movement ${mp}, Strength ${pow}, HP ${hp}. `:zoned(q)&&ZONES[q][2]&&YIELDS[ZONES[q][1]]?`Base ${YIELDS[ZONES[q][1]]} +${ZONES[q][2]}. `:"";
+  const baseInfo=mp?`Movement ${mp}, Strength ${pow}, Health ${hp}. `:zoned(q)&&ZONES[q][2]&&YIELDS[ZONES[q][1]]?`Base ${YIELDS[ZONES[q][1]]} +${ZONES[q][2]}. `:"";
   const blocked=tabKinds.some(k=>gate[k]&&!learned(0,k,gate[k]));
   const descText=CIV.describe(0,q).replaceAll("Water District","Aqueduct")+(q==="guard"?" After Iron Working, spend 32 Gold and 2 Iron in friendly territory to upgrade to "+ownName("heavy")+".":"");
   add("item"+q,group(q),ownName(q),priceText,baseInfo+descText+(req.length?" "+(blocked?"Research missing · ":"")+"Requires: "+req.join(", ")+".":""),"atlas:guide:"+q,"Details",base);
@@ -946,7 +957,7 @@ function handbook(key=""){
   add("land"+id,"Improvement",name,gate?"Requires "+title("tech",gate):"No tech required",improvements[id]+" A Builder improves the tile. Citizens collect yields; matching luxury or strategic resources enter the stockpile automatically.",gate?"tree:tech:"+gate:"atlas:guide:builder",gate?"Prerequisite":"View Builder")
  }
  for(const [id,[name,gate,gold,iron]] of Object.entries(ARMY_GRADE)){
-  add("grade"+id,"Upgrade",name,gold+" Gold"+(iron?" · "+iron+" Iron":""),ownName(id)+" upgrade. After "+title("tech",gate)+", upgrade in friendly territory with movement remaining. Grants +1 Strength and +2 maximum HP.","tree:tech:"+gate,"Prerequisite","army unit")
+  add("grade"+id,"Upgrade",name,gold+" Gold"+(iron?" · "+iron+" Iron":""),ownName(id)+" upgrade. After "+title("tech",gate)+", upgrade in friendly territory with movement remaining. Grants +1 Strength and +2 maximum Health.","tree:tech:"+gate,"Prerequisite","army unit")
  }
  for(const [id,[name,,desc]] of Object.entries(CARDS)){
   const gate=cards[id];
@@ -1010,5 +1021,5 @@ function act(action){
  return false
 }
 
-return {localText,configureFuture,grantRandom,eraBand,pathOrder,planTo,tracker,init,migrate,valid,step,available,cost,start,status,reason,requirements,policyGate,improvementReason,tradeUnlocked,slots,event,survey,open:render,act,ai,learned,govName,setGovernment,govYields,civic,tech,gates:gateData,cards,governments};
+return {localText,configureFuture,grantRandom,villageOptions,villageBoost,eraBand,pathOrder,planTo,tracker,init,migrate,valid,step,available,cost,start,status,reason,requirements,policyGate,improvementReason,tradeUnlocked,slots,event,survey,open:render,act,ai,learned,govName,setGovernment,govYields,civic,tech,gates:gateData,cards,governments};
 })();
