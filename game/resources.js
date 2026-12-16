@@ -1,5 +1,5 @@
 "use strict";
-// 六角文明 v1.0 | Shared by both localizations. No UI, renderer or map-state dependencies at load time.
+// 离线版《文明 VI》 v1.0 | Shared by both localizations. No UI, renderer or map-state dependencies at load time.
 // Display and player previews must use visible; simulation uses known. raw is for loading/validation only.
 const Resource14=(()=>{
   const defs=Object.create(null);

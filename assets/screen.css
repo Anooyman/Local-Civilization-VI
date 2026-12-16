@@ -1,4 +1,4 @@
-/* 六角文明 · 诸国纪 */
+/* 离线版《文明 VI》 · 诸国纪 */
 .v4face{display:inline-grid;place-items:center;vertical-align:middle;border:1.5px solid var(--a);box-shadow:0 0 0 2px var(--ink),0 2px 6px #0005;border-radius:50%;font:600 calc(var(--size)*.51) var(--serif);width:var(--size);height:var(--size);flex-shrink:0;background-color:var(--ink);background-repeat:no-repeat;color:var(--a)}
 .v4card{display:flex;align-items:center;gap:22px;border:1px solid var(--a);border-radius:11px;background:linear-gradient(112deg,var(--ink),#132738 73%);padding:16px 21px}
 .v4card>div{flex:1}.v4card small{color:#ffedc7}.v4card h2{color:#ffefb0;font-size:25px;padding:3px 0}

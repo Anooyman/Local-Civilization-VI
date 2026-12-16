@@ -1,5 +1,5 @@
 /*
- * 六角文明 v1.0 / The Gilded Atlas
+ * 离线版《文明 VI》 v1.0 / The Gilded Atlas
  * Original WebGL terrain, camera, mesh lighting, visibility and ground picking.
  * No external textures, libraries or network requests. World units: one hex radius.
  */

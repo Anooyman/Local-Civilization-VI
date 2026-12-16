@@ -12,7 +12,7 @@ function victory(){
  const done=e?'<div class="box"><h2>'+(e.f<0?"本局失利":getname(e.f)+"获胜")+'</h2><small>第 '+G.turn+' 回合 · '+ROUTES[e.route]+'</small></div>':"";
  show(e?"对局结束":"胜利条件",done+victoryRules()+(e?button("file","存档与新局","hot"):""))
 }
-const guide=()=>`<div class="stack"><div class="eyebrow">六角文明 v1.0 · 非官方规则实验版</div>
+const guide=()=>`<div class="stack"><div class="eyebrow">离线版《文明 VI》 v1.0 · 非官方规则实验版</div>
 <div class="row grow">${button("nation",getname(0)+"领袖","primary")}${button("atlas:guide","建造图鉴")}${button("victory","胜利条件")}</div>
 <h3>开局</h3><p>选中开拓者并建立首都，点城市名选择生产。单击选中部队，再点目标查看路线；右键下令。用滚轮缩放，拖动平移，Q / E 旋转，R 切换视角。尚未接触的文明与尚未发现的城市会保持未知。</p>
 <h3>语言与存档</h3><p>在前厅或对局顶栏点击地球图标，即可切换简体中文和英文。切换时会在当前浏览器标签页临时保留对局进度。移动游戏文件或清除浏览器数据前，请先导出 JSON 存档。</p>

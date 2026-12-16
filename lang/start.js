@@ -20,8 +20,8 @@
   window.HexLocale = Object.freeze({code, change: switchLanguage});
   if (english) {
     const shell = {
-      "六角文明 v1.0 · 非官方规则实验版":"Hex Civilizations v1.0 · Independent strategy game",
-      "六角文明 v1.0":"Hex Civilizations v1.0", "存档与新局":"Saves & new game",
+      "离线版《文明 VI》 v1.0 · 非官方规则实验版":"Civilization VI Offline v1.0 · Unofficial strategy project",
+      "离线版《文明 VI》 v1.0":"Civilization VI Offline v1.0", "存档与新局":"Saves & new game",
       "文明与领袖":"Civilizations & leaders","科技":"Tech","市政":"Civics","政策":"Policies",
       "交易":"Trade","外交":"Diplomacy","城市":"Cities","胜局":"Victory","图鉴":"Guide","存档":"Saves",
       "六角地图：左键选单位、右键下令；触屏点地格预览":"Hex map: left-click to select, right-click to order. Tap a tile to preview.",

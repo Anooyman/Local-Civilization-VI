@@ -1,4 +1,4 @@
-/* 六角文明 v1.0 · presentation only. The simulation owns every coordinate, hit and death. */
+/* 离线版《文明 VI》 v1.0 · presentation only. The simulation owns every coordinate, hit and death. */
 (function(root){
 'use strict';
 const clamp=(x,a,b)=>Math.max(a,Math.min(x,b));

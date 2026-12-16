@@ -1,4 +1,4 @@
-HEX CIVILIZATIONS v1.0  •  OFFLINE SINGLE-PLAYER EDITION
+CIV VI OFFLINE v1.0  •  UNOFFICIAL SINGLE-PLAYER PROJECT
 ========================================================
 
 1. Extract the entire ZIP. Keep the folders next to index.html.

@@ -1,5 +1,5 @@
 
-// ── 六角文明 v1.0：同一局内所有地图与帝国索引共享一份拓扑。 ──
+// ── 离线版《文明 VI》 v1.0：同一局内所有地图与帝国索引共享一份拓扑。 ──
 let W=23,H=17,SZ=W*H,MAX=250;
 let FA=[],cells=[],adj=[],cap=[],nations=[],opponents=[],gridTag="",costTable,tempo=1;
 const DATA="hex-civilizations-v1";

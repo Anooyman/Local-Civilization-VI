@@ -1,5 +1,5 @@
 "use strict";
-// 六角文明 | 原创离线 4X 规则。坐标采用 odd-r 偏移；模拟与视图独立。
+// 离线版《文明 VI》 | 原创离线 4X 规则。坐标采用 odd-r 偏移；模拟与视图独立。
 // crystal 是地理生成器沿用的内部编号，地块本身是不能穿越的山脉。
 const LAND={sea:["Ocean",1,0,0],grass:["Grassland",2,0,0],forest:["Woods",1,1,0],sand:["Desert",0,0,0],hill:["Hills",1,2,0],crystal:["Mountain",0,0,0]};
 const featureLabel=t=>({rainforest:"Rainforest",reef:"Reef",geothermal:"Geothermal Fissure"})[t?.feature]||(t?.seaResource==="fish"?"Fish":t?.stone?"Stone":t?.floodplain?"Floodplains":null);
@@ -402,7 +402,7 @@ function validBody(s){
 }
 
 
-// ── 六角文明 · 区划、议政与邦交 ──
+// ── 离线版《文明 VI》 · 区划、议政与邦交 ──
 // 类型：中文名、核心产出、基础值、建造费、邻接说明、代表色
 const ZONES={
  college:["Campus","sci",0,24,"+1 Science per adjacent Mountain. +2 per Reef or Geothermal Fissure. +1 per two Rainforests and per two districts, counted separately.","#9eddec"],
@@ -634,7 +634,7 @@ function canApply(s){
  s.cities.every(c=>Array.isArray(c.ds)&&c.ds.length<=Object.keys(ZONES).length&&c.ds.every(d=>typeof d.k==="string"&&zoned(d.k)&&c.land.includes(d.i))&&new Set(c.ds.map(d=>d.i)).size===c.ds.length&&((zoned(c.q)||Wonders.is(c.q))?c.land.includes(c.site):c.site===-1))
 }
 
-// ── 六角文明：领土、人口和地块 ──
+// ── 离线版《文明 VI》：领土、人口和地块 ──
 const GOODS=Object.fromEntries(keys(Resource14.defs).map(k=>[k,Resource14.name(k,true)]));
 const IMP={farm:"Farm",mine:"Mine",mill:"Lumber Mill",plantation:"Plantation",saltern:"Salt Mine",quarry:"Quarry",pasture:"Pasture",camp:"Camp",fishery:"Fishing Boats",oilWell:"Oil Well"};
 const JOB={auto:"Balanced",food:"Food",prod:"Production",sci:"Science",gold:"Gold",resource:"Resources"};

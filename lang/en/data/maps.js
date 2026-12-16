@@ -1,4 +1,4 @@
-// 六角文明 v1.0 · 制图局 | odd-r；所有地理状态均写进普通对象，读档不再消耗随机数。
+// 离线版《文明 VI》 v1.0 · 制图局 | odd-r；所有地理状态均写进普通对象，读档不再消耗随机数。
 const TIDAL_MAP=(()=>{
   "use strict";
   const sizes=Object.freeze({small:Object.freeze([23,17,3,4]),standard:Object.freeze([31,21,4,6]),large:Object.freeze([45,31,5,7]),huge:Object.freeze([57,39,6,8])});

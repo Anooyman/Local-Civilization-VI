@@ -1,5 +1,5 @@
 /*
- * 六角文明 v1.0 · 山海画坊
+ * 离线版《文明 VI》 v1.0 · 山海画坊
  * Original mesh library. Local +Y is up, +Z faces the viewer. One unit = hex radius.
  * No imports, images, scene sprites, gameplay state or event listeners.
  * build(options, emit) emits only non-indexed triangles with opaque sRGB albedo.

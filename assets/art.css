@@ -1,4 +1,4 @@
-/* 六角文明 · 星图蓝与甲板铜。仅改饰面，不改变原布局和交互范围。 */
+/* 离线版《文明 VI》 · 星图蓝与甲板铜。仅改饰面，不改变原布局和交互范围。 */
 :root{--ink:#0c1d32;--jade:#7ae7d7;--line:#3a5772;--gold:#ffdf91;--dim:#b3c9d9}
 body{background:#102539;color:#fff4db}
 header{background:linear-gradient(180deg,#193a59,#0b2038 82%,#101e31);border-bottom-color:#cfab62;box-shadow:0 2px 0 #71532e,0 6px 24px #07132670}

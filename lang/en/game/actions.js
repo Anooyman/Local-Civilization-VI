@@ -12,7 +12,7 @@ function victory(){
  const done=e?'<div class="box"><h2>'+(e.f<0?"Defeat":getname(e.f)+" wins")+'</h2><small>Turn '+G.turn+' · '+ROUTES[e.route]+'</small></div>':"";
  show(e?"Game Over":"Victory Conditions",done+victoryRules()+(e?button("file","Saves & New Game","hot"):""))
 }
-const guide=()=>`<div class="stack"><div class="eyebrow">Hex Civilizations v1.0 · Independent strategy game</div>
+const guide=()=>`<div class="stack"><div class="eyebrow">Civilization VI Offline v1.0 · Unofficial strategy project</div>
 <div class="row grow">${button("nation",getname(0)+" · Leader","primary")}${button("atlas:guide","Build Guide")}${button("victory","Victory Conditions")}</div>
 <h3>Getting started</h3><p>Select your Settler, found a capital, then select the city name to choose production. Select a unit and a destination to preview its route. Right-click to issue orders. Scroll to zoom, drag to pan, press Q / E to rotate and R to change the camera angle. You must meet other civilizations and spot their cities before they appear on the map.</p>
 <h3>Language & saves</h3><p>Use the globe in the lobby or the top bar to switch between English and Simplified Chinese. Your current game carries over in this browser tab. Keep a JSON backup if you move the game or clear browser data.</p>

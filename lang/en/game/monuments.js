@@ -1,4 +1,4 @@
-// 六角文明 · 世界奇观。与普通项目共用城市产能、队列及在建地块。
+// 离线版《文明 VI》 · 世界奇观。与普通项目共用城市产能、队列及在建地块。
 // 只保存 c.wonders；唯一性和所属邦从城市推导，易手后无需复制或移除增益。
 const Wonders=(()=>{
  const adjacentBuilding=(c,i,k)=>c.ds.some(d=>d.k===k&&d.tier>=1&&adj[i].includes(d.i));
