@@ -1,0 +1,12 @@
+{
+  "name": "wanjing-epoch",
+  "version": "1.3.0",
+  "private": true,
+  "type": "module",
+  "description": "万境纪元 — 原创本地 4X 回合制策略游戏原型",
+  "scripts": {
+    "start": "node server.mjs --open",
+    "test": "node --test --test-isolation=none tests/hex-map.test.mjs tests/engine.test.mjs tests/ai.test.mjs tests/faith.test.mjs tests/map-features.test.mjs",
+    "sim": "node tools/simulate.mjs --seeds 8"
+  }
+}

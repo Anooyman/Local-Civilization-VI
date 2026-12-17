@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1b25">
+  <meta name="description" content="万境纪元：一款原创、可离线运行的六边形 4X 回合制策略游戏原型。">
+  <title>万境纪元 · MYRIAD EPOCH</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d222e'/%3E%3Cpath d='M32 7l22 12v24L32 57 10 43V19z' fill='none' stroke='%23e6b35e' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23e6b35e'/%3E%3C/svg%3E">
+</head>
+<body>
+  <a class="skip-link" href="#map-canvas">跳到地图</a>
+  <div id="app">
+
+    <!-- ============================== 标题画面 ============================== -->
+    <section id="title-screen" class="screen is-active" aria-label="标题画面">
+      <canvas id="menu-canvas" aria-hidden="true"></canvas>
+      <div class="menu-shade" aria-hidden="true"></div>
+      <div class="menu-vignette" aria-hidden="true"></div>
+
+      <header class="menu-top">
+        <div class="menu-mark">
+          <span class="menu-mark-hex" aria-hidden="true"></span>
+          <span>万境纪元 <i>MYRIAD EPOCH</i></span>
+        </div>
+        <div class="menu-top-right">
+          <span class="version-chip">原创 4X · 离线版 <b>v1.3</b></span>
+          <button class="btn btn-ghost btn-small" data-action="open-help">玩法图鉴</button>
+        </div>
+      </header>
+
+      <main class="menu-layout">
+        <section class="menu-hero">
+          <div class="hero-kicker"><span></span>原创 4X 回合制策略游戏</div>
+          <h1 class="game-logo" aria-label="万境纪元"><span>万境</span><em>纪元</em></h1>
+          <div class="logo-en">MYRIAD EPOCH</div>
+          <p class="hero-tagline">六边形的大地，正在等待它的名字。</p>
+          <p class="hero-intro">
+            从一簇篝火、一名开拓者和一张未被命名的大陆开始。探索迷雾，建立城市，让工匠与学者各得其所；
+            在星图、歌声与铁与火之间，为你的文明找到通往未来的那条路。
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-xl" id="btn-new" data-action="open-setup">
+              <span class="btn-ornament" aria-hidden="true">✦</span>
+              <span class="btn-text"><b>开始新纪元</b><small>NEW EPOCH</small></span>
+            </button>
+            <button class="btn btn-glass btn-xl" id="btn-continue" data-action="continue-game">
+              <span class="btn-text"><b>继续征程</b><small id="continue-meta">尚无存档</small></span>
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+          <div class="hero-facts" aria-label="内容概览">
+            <div><b>8</b><span>原创文明</span></div>
+            <div><b>11</b><span>科技</span></div>
+            <div><b>7</b><span>市政</span></div>
+            <div><b>9</b><span>单位</span></div>
+            <div><b>4</b><span>胜利可能</span></div>
+          </div>
+        </section>
+
+        <aside class="menu-aside">
+          <div class="journal-card">
+            <div class="journal-orbit" aria-hidden="true">
+              <span class="orbit orbit-a"></span><span class="orbit orbit-b"></span><span class="orbit orbit-c"></span>
+              <span class="orbit-core">✦</span>
+            </div>
+            <div class="journal-kicker">世界手记 <i>·</i> 卷一</div>
+            <h2>从一簇篝火开始</h2>
+            <p>你继承的只是一名开拓者、一位卫士和一顶尚未点燃的火把。大陆不会告诉你答案，但每一片森林、每一条河流、每一块丘陵，都在悄悄写下你的可能。</p>
+            <ul class="journal-list">
+              <li><span>一</span><div><b>同一片大陆，八种活法</b><small>星图、林海、潮汐、匠魂与书香、赤旗、青禾、百川，原创文明各有天赋。</small></div></li>
+              <li><span>二</span><div><b>不止一种胜利</b><small>星穹方舟、万邦庆典、统御诸都，或让纪年评出最高分。</small></div></li>
+              <li><span>三</span><div><b>每次都是新世界</b><small>更辽阔的 40×26 大陆：气候、河流、资源与八方的起跑线都由种子生成。</small></div></li>
+            </ul>
+            <div class="journal-tags"><span>程序化世界</span><span>本地离线</span><span>无外部素材</span></div>
+          </div>
+          <div class="menu-aside-links">
+            <button data-action="open-help"><span>卷</span>玩法图鉴</button>
+            <button data-action="open-about"><span>权</span>关于本作</button>
+          </div>
+        </aside>
+      </main>
+
+      <footer class="menu-footer">
+        <span>《万境纪元》 · 原创独立策略游戏原型</span>
+        <span>与 Firaxis Games / 2K 无关，不包含《文明 VI》的素材、文本或标识</span>
+      </footer>
+    </section>
+
+    <!-- ============================== 游戏画面 ============================== -->
+    <section id="game-screen" class="screen" aria-label="游戏界面">
+      <header id="topbar" class="topbar">
+        <div class="brand">
+          <div class="brand-seal" id="brand-seal">曜</div>
+          <div class="brand-copy">
+            <div class="brand-eyebrow"><span class="brand-dot"></span>万境纪元 <span class="sep">/</span> <span id="era-label">初火时代</span></div>
+            <div class="brand-title"><strong id="faction-name">曜川联邦</strong><span class="turn-chip" id="turn-label">第 1 / 140 回合</span></div>
+          </div>
+        </div>
+        <div id="top-resources" class="top-resources" aria-label="文明资源"></div>
+        <div class="top-actions">
+          <button class="top-action" data-action="open-diplomacy" title="万邦与外交">
+            <span class="top-action-glyph">邦</span><span class="top-action-label">万邦</span>
+          </button>
+          <button class="top-action" data-action="open-help" title="玩法图鉴">
+            <span class="top-action-glyph">卷</span><span class="top-action-label">图鉴</span>
+          </button>
+          <button class="top-action icon-only" data-action="open-menu" title="菜单与设置" aria-label="菜单与设置">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div id="game-body">
+        <main id="map-area">
+          <canvas id="map-canvas" tabindex="0" aria-label="万境纪元世界地图。可拖动、缩放与选择地块。"></canvas>
+          <canvas id="map3d-canvas" tabindex="1" aria-label="万境纪元 3D 世界地图。可拖动、缩放与选择立体地块、人物与城市。"></canvas>
+          <div id="map3d-label-layer" class="map3d-label-layer" aria-hidden="true"></div>
+          <div class="map-top-shade" aria-hidden="true"></div>
+
+          <div class="map-left-stack">
+            <div id="trackers" class="trackers" aria-label="当前研究与市政"></div>
+            <div id="objective-card" class="objective-card"></div>
+          </div>
+          <div id="placement-banner" class="placement-banner" hidden></div>
+          <div id="toasts" class="toasts" aria-live="polite" aria-atomic="false"></div>
+
+          <div class="map-controls" role="group" aria-label="地图控制">
+            <button data-action="zoom-out" title="缩小（−）" aria-label="缩小">−</button>
+            <button data-action="zoom-in" title="放大（+）" aria-label="放大">+</button>
+            <span class="control-sep"></span>
+            <button data-action="toggle-view3d" id="toggle-view3d-btn" title="切换 3D 立体世界 / 平面俯视" aria-label="切换 3D 立体世界"><span class="control-3d">3D</span></button>
+            <button data-action="toggle-yields" id="toggle-yields-btn" title="显示 / 隐藏地块产出（Y）" aria-label="切换地块产出显示"><span class="control-glyph">产</span></button>
+            <button data-action="center-capital" title="定位首都（C）" aria-label="定位首都"><span class="control-target">◎</span></button>
+          </div>
+
+          <div class="minimap-wrap" aria-label="小地图">
+            <div class="minimap-head"><span>镜海舆图</span><small>点击移动视野</small></div>
+            <canvas id="minimap"></canvas>
+          </div>
+
+          <div id="map-tooltip" class="map-tooltip" hidden></div>
+
+          <div id="ai-overlay" class="ai-overlay" hidden aria-live="polite">
+            <span class="ai-spinner" aria-hidden="true"></span>
+            <div><b id="ai-overlay-title">万邦正在行动</b><small id="ai-overlay-sub">世界正在他们手中改变……</small></div>
+            <div id="ai-overlay-flags" class="ai-overlay-flags"></div>
+          </div>
+        </main>
+
+        <aside id="sidebar" aria-label="信息面板">
+          <div id="panel-content" class="panel-scroll"></div>
+          <div class="sidebar-footer">
+            <button id="end-turn" class="end-turn" data-action="end-turn" aria-label="结束回合">
+              <span class="end-turn-main">结束回合</span><span class="end-turn-sub">ENTER</span>
+            </button>
+            <div id="end-hint" class="end-hint"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </div>
+
+  <div id="modal-root" class="modal-root" hidden></div>
+  <div id="confirm-root" class="confirm-root" hidden></div>
+  <div id="loading" class="loading" hidden aria-live="polite">
+    <div class="loading-orbit" aria-hidden="true"><span></span><span></span><span></span><b>✦</b></div>
+    <p class="loading-kicker">万境纪元</p>
+    <h2 id="loading-title">正在编织大陆</h2>
+    <p id="loading-sub" class="loading-sub">山脉、河流与第一簇篝火……</p>
+  </div>
+
+  <noscript><div class="noscript">《万境纪元》需要启用 JavaScript 才能运行。</div></noscript>
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

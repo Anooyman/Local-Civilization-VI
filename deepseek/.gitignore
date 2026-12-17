@@ -1,0 +1,7 @@
+tools/*profile*/
+tools/*.log
+tools/shots*/
+tools/browser-selftest*.json
+tools/__pycache__/
+.DS_Store
+Thumbs.db
