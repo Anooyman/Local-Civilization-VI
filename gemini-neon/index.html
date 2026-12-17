@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>席德·梅尔的文明 VI · 3D典藏复刻版</title>
+  <link rel="stylesheet" href="./src/css/style.css" />
+</head>
+<body>
+  <!-- WebGL 3D 世界画布 + Retina 2D 标牌叠加层 -->
+  <canvas id="map-canvas"></canvas>
+  <canvas id="hud-overlay-canvas"></canvas>
+
+  <!-- ==================== 一、主标题菜单 ==================== -->
+  <div id="title-screen" class="fullscreen-overlay">
+    <div class="title-column">
+      <div class="title-crest">
+        <div class="title-super">SID MEIER'S</div>
+        <div class="title-main">文明 VI</div>
+        <div class="title-sub">3D 典藏复刻版 · AGE OF DISCOVERY</div>
+        <div class="title-divider"></div>
+      </div>
+      <div class="title-menu-list">
+        <button id="btn-title-create" class="civ6-menu-btn gold-cta">创建游戏（选择文明与地图）</button>
+        <button id="btn-title-quick" class="civ6-menu-btn">快速开始（标准大世界）</button>
+        <button id="btn-title-load" class="civ6-menu-btn">读取本地存档</button>
+        <button id="btn-title-resume" class="civ6-menu-btn hidden">返回当前对局</button>
+      </div>
+      <div class="title-footer-note">
+        全 6 时代科技/市政 · 31 种独立 3D 兵种模型 · 羊皮纸钢笔排线迷雾<br />
+        支持 4 种地图类型、游戏速度、城邦宗主国、历史伟人与航天竞赛
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 二、创建游戏配置界面 ==================== -->
+  <div id="setup-screen" class="fullscreen-overlay hidden">
+    <div class="setup-shell">
+      <div class="setup-header">
+        <button id="btn-setup-back" class="small-btn">← 返回主菜单</button>
+        <h1>创建游戏 — 文明与世界规则</h1>
+        <span style="font-size:11.5px;color:var(--text-muted)">3D 本地独立版</span>
+      </div>
+      <div class="setup-body">
+        <!-- 左栏：选择领袖与文明 -->
+        <div class="setup-col">
+          <div class="setup-sec-title">1. 选择你的文明与领袖</div>
+          <div id="setup-leader-list" class="leader-list"></div>
+        </div>
+
+        <!-- 中栏：地图与游戏规则 -->
+        <div class="setup-col">
+          <div class="setup-sec-title">2. 世界地图类型</div>
+          <div id="setup-map-types" class="map-type-cards"></div>
+
+          <div class="setup-sec-title" style="margin-top:16px">3. 规则与世界规模</div>
+          <div class="setup-grid-2">
+            <div class="setup-field">
+              <label for="setup-map-size">地图大小</label>
+              <select id="setup-map-size"></select>
+            </div>
+            <div class="setup-field">
+              <label for="setup-game-speed">游戏速度</label>
+              <select id="setup-game-speed"></select>
+            </div>
+            <div class="setup-field">
+              <label for="setup-difficulty">游戏难度</label>
+              <select id="setup-difficulty"></select>
+            </div>
+            <div class="setup-field">
+              <label for="setup-ai-count">AI 文明数量</label>
+              <select id="setup-ai-count">
+                <option value="2">2 个对手（共 3 文明）</option>
+                <option value="3">3 个对手（共 4 文明）</option>
+                <option value="4" selected>4 个对手（共 5 文明）</option>
+                <option value="5">5 个对手（共 6 文明）</option>
+              </select>
+            </div>
+            <div class="setup-field">
+              <label for="setup-cs-count">独立城邦数量</label>
+              <select id="setup-cs-count">
+                <option value="0">关闭城邦 (0)</option>
+                <option value="2">2 座城邦</option>
+                <option value="4">4 座城邦</option>
+                <option value="6" selected>6 座城邦（推荐）</option>
+              </select>
+            </div>
+            <div class="setup-field">
+              <label for="setup-seed">随机地图种子（留空随机）</label>
+              <input id="setup-seed" type="text" placeholder="例如 20261217" />
+            </div>
+          </div>
+
+          <label class="check-row" style="margin-top:4px">
+            <input id="setup-no-barbs" type="checkbox" />
+            <span>和平探索模式（关闭蛮族营地与蛮族袭击）</span>
+          </label>
+        </div>
+
+        <!-- 右栏：羊皮纸领袖档案 -->
+        <div class="setup-col parchment-dossier" id="setup-dossier"></div>
+      </div>
+      <div class="setup-footer">
+        <div id="setup-summary" style="font-size:12px;color:var(--text-muted)"></div>
+        <button id="btn-setup-start" class="civ6-menu-btn gold-cta" style="width:230px;padding:10px 20px">开始游戏</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 三、文明序幕卷轴 (Dawn of Man) ==================== -->
+  <div id="dawn-screen" class="fullscreen-overlay hidden">
+    <div class="dawn-card">
+      <div class="dawn-era">公元前 4000 年 · 远古时代</div>
+      <div id="dawn-portrait" style="margin:10px auto 0"></div>
+      <div id="dawn-title" class="dawn-title">秦始皇 — 中华帝国</div>
+      <div id="dawn-text" class="dawn-text"></div>
+      <button id="btn-dawn-begin" class="civ6-menu-btn gold-cta" style="width:240px;margin:0 auto">开启文明征程</button>
+    </div>
+  </div>
+
+  <!-- ==================== 四、局内原版文明6精确位置 HUD ==================== -->
+  <div id="ingame-hud" class="hidden">
+    <!-- 1. 顶部超薄资源栏 (34px) -->
+    <header id="top-bar">
+      <div class="top-left">
+        <div class="yield-strip">
+          <div class="y-chip science" title="每回合科技值">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 3v5.5L4.2 17.8A2 2 0 006 20.5h12a2 2 0 001.8-2.7L15 8.5V3h1a1 1 0 100-2H8a1 1 0 100 2h1zm2 0h2v6l3.5 7H7.5L11 9V3z"/></svg>
+            <span id="top-science">+0</span>
+          </div>
+          <div class="y-chip culture" title="每回合文化值">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l2.2 6.2H21l-5.4 3.9 2.1 6.4L12 15.6 6.3 19.5l2.1-6.4L3 9.2h6.8z"/></svg>
+            <span id="top-culture">+0</span>
+          </div>
+          <div class="y-chip faith" title="信仰值（可创立万神殿/购买单位与伟人）">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L9.5 9.5 2 12l7.5 2.5L12 22l2.5-7.5L22 12l-7.5-2.5z"/></svg>
+            <span id="top-faith">0 (+0)</span>
+          </div>
+          <div class="y-chip gold" title="国库金币 (每回合净收入)">
+            <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5" fill="#7c5609"/></svg>
+            <span id="top-gold">0 (+0)</span>
+          </div>
+          <div class="y-chip strat" title="战略资源：马 / 铁 / 硝石 / 煤 / 石油">
+            <span>马<b id="res-horses">0</b></span>
+            <span>铁<b id="res-iron">0</b></span>
+            <span>硝<b id="res-niter">0</b></span>
+            <span>煤<b id="res-coal">0</b></span>
+            <span>油<b id="res-oil">0</b></span>
+          </div>
+          <div class="y-chip trade" title="商路容量">
+            <span>商路 <b id="top-trades">0/0</b></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="top-right">
+        <div class="top-era-pill">
+          <span id="top-era" class="era-badge">远古时代</span>
+          <span>|</span>
+          <span id="top-turn">第 1 回合</span>
+          <span id="top-year">公元前4000年</span>
+        </div>
+        <button class="top-mini-btn" id="btn-toggle-mute" title="开关音效 (M)">音效:开</button>
+        <button class="top-mini-btn" id="btn-toggle-fs" title="全屏切换 (F11)">全屏</button>
+        <button class="top-mini-btn" id="btn-open-save" title="存档/读档">存/读档</button>
+        <button class="top-mini-btn" id="btn-open-mainmenu" title="返回主菜单/创建新游戏">菜单</button>
+      </div>
+    </header>
+
+    <!-- 2. 左上角：圆形启动按钮栏 + 科技/市政圆环追踪器 -->
+    <aside id="top-left-dock">
+      <div class="launch-bar">
+        <button class="launch-orb" id="btn-open-tech" title="科技树 (T)">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 3v5.5L4.2 17.8A2 2 0 006 20.5h12a2 2 0 001.8-2.7L15 8.5V3h1a1 1 0 100-2H8a1 1 0 100 2h1z"/></svg>
+        </button>
+        <button class="launch-orb" id="btn-open-civic" title="市政树 (C)">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l2.2 6.2H21l-5.4 3.9 2.1 6.4L12 15.6 6.3 19.5l2.1-6.4L3 9.2h6.8z"/></svg>
+        </button>
+        <button class="launch-orb" id="btn-open-policy" title="政体与四色政策卡 (P)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h18M5 10v8M9 10v8M15 10v8M19 10v8M2 20h20M12 3L3 8h18z"/></svg>
+        </button>
+        <button class="launch-orb" id="btn-open-gp" title="历史伟人殿堂">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M6 21v-2a4 4 0 014-4h4a4 4 0 014 4v2"/></svg>
+          <span id="badge-gp" class="orb-count hidden">!</span>
+        </button>
+        <button class="launch-orb" id="btn-open-cs" title="独立城邦与使者宗主国">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 19h18M4 15l2-8 6 4 6-4 2 8z"/></svg>
+          <span id="badge-envoys" class="orb-count hidden">0</span>
+        </button>
+        <button class="launch-orb" id="btn-open-pantheon" title="万神殿与信仰">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L9.5 9.5 2 12l7.5 2.5L12 22l2.5-7.5L22 12l-7.5-2.5z"/></svg>
+        </button>
+        <button class="launch-orb" id="btn-open-victory" title="世界排名、胜利与太空竞赛">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0V4zM7 6H4a2 2 0 000 4h3M17 6h3a2 2 0 010 4h-3"/></svg>
+        </button>
+      </div>
+
+      <div class="world-tracker">
+        <div id="tracker-tech" class="wt-banner tech" title="点击打开科技树 (T)">
+          <div id="tracker-tech-ring" class="wt-ring" style="--ring-color:#4bd2ff;--pct:0%">
+            <div class="wt-ring-inner">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 3v5.5L4.2 17.8A2 2 0 006 20.5h12a2 2 0 001.8-2.7L15 8.5V3h1a1 1 0 100-2H8a1 1 0 100 2h1z"/></svg>
+            </div>
+          </div>
+          <div class="wt-info">
+            <div class="wt-top"><span>科技研究</span><span id="tracker-tech-turns" class="wt-turns">--</span></div>
+            <div id="tracker-tech-name" class="wt-name">点击选择科技</div>
+            <div id="tracker-tech-eureka" class="wt-boost"></div>
+          </div>
+        </div>
+
+        <div id="tracker-civic" class="wt-banner civic" title="点击打开市政树 (C)">
+          <div id="tracker-civic-ring" class="wt-ring" style="--ring-color:#d48cff;--pct:0%">
+            <div class="wt-ring-inner">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l2.2 6.2H21l-5.4 3.9 2.1 6.4L12 15.6 6.3 19.5l2.1-6.4L3 9.2h6.8z"/></svg>
+            </div>
+          </div>
+          <div class="wt-info">
+            <div class="wt-top"><span>市政研究</span><span id="tracker-civic-turns" class="wt-turns">--</span></div>
+            <div id="tracker-civic-name" class="wt-name">点击选择市政</div>
+            <div id="tracker-civic-insp" class="wt-boost"></div>
+          </div>
+        </div>
+
+        <div id="event-feed" class="event-feed"></div>
+      </div>
+    </aside>
+
+    <!-- 3. 右上角：文明6标志性领袖情报丝带 (Leader HUD Ribbon) -->
+    <aside id="leader-ribbon"></aside>
+
+    <!-- 4. 左下角：原版文明6古铜金框小地图 + 地图滤镜/3D视角栏 -->
+    <div id="bottom-left-minimap">
+      <div class="lens-toolbar">
+        <button id="btn-toggle-yields" class="lens-btn active" title="开关地块产出图标 (Y)">产出</button>
+        <button id="btn-toggle-resources" class="lens-btn active" title="开关资源/村庄/奇观清晰标牌 (V)">资源</button>
+        <button id="btn-toggle-grid" class="lens-btn" title="开关六边形网格 (G)">网格</button>
+        <button id="btn-lens-settler" class="lens-btn" title="水源宜居滤镜">水源</button>
+        <button id="btn-lens-empire" class="lens-btn" title="帝国疆域滤镜">疆域</button>
+        <button id="btn-cycle-tod" class="lens-btn" title="切换3D日夜光照时段">☀ 正午</button>
+        <button id="btn-cam-rot-l" class="lens-btn" title="左转3D镜头 (Q)">↺</button>
+        <button id="btn-cam-reset" class="lens-btn" title="回正北 (R)">北</button>
+        <button id="btn-cam-rot-r" class="lens-btn" title="右转3D镜头 (E)">↻</button>
+      </div>
+      <div class="minimap-bezel">
+        <canvas id="minimap-canvas" width="262" height="154"></canvas>
+      </div>
+    </div>
+
+    <!-- 5. 右下角：单位指挥面板紧贴黄铜星盘地球「下一回合」大圆轮左侧 -->
+    <div id="bottom-right-dock">
+      <section id="unit-panel" class="unit-panel hidden">
+        <div id="up-actions" class="up-action-bar"></div>
+        <div class="up-header">
+          <div class="up-title-row">
+            <div id="up-emblem" class="up-emblem">近战</div>
+            <div>
+              <div id="up-name" class="up-name">勇士</div>
+              <div id="up-sub" class="up-sub">近战单位 · 1级</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:5px">
+            <button id="btn-zoom-unit" class="small-btn" title="拉近3D视角特写观赏该兵种模型">3D特写</button>
+            <button id="btn-cycle-stack" class="small-btn hidden" title="切换同格堆叠单位">切换</button>
+          </div>
+        </div>
+        <div class="up-hp-strip"><div id="up-hp-fill" class="up-hp-strip-fill"></div></div>
+        <div class="up-stats">
+          <div class="stat-chip">生命 <span id="up-hp">100/100</span></div>
+          <div class="stat-chip">移动 <span id="up-mp">2/2</span></div>
+          <div class="stat-chip" id="up-cs-wrap">战力 <span id="up-cs">20</span></div>
+          <div class="stat-chip hidden" id="up-rcs-wrap">远程 <span id="up-rcs">25</span></div>
+          <div class="stat-chip hidden" id="up-charges-wrap">建造次数 <span id="up-charges">3</span></div>
+          <div class="stat-chip" id="up-xp-wrap">经验 <span id="up-xp">0/15</span></div>
+        </div>
+      </section>
+
+      <div class="action-blocker-wrap">
+        <div class="astrolabe-ring"></div>
+        <button id="action-blocker-btn" class="action-blocker-btn" title="执行提示或进入下一回合 (Space/Enter)">
+          <div id="ab-icon" class="ab-icon">▶</div>
+          <div id="ab-label" class="ab-label">下一回合</div>
+        </button>
+      </div>
+    </div>
+
+    <!-- 右侧城市管理抽屉 -->
+    <aside id="city-panel" class="city-panel hidden">
+      <div class="city-header">
+        <div>
+          <div class="city-title-row">
+            <span id="city-capital-star" class="hidden" style="color:var(--brass-hi)">★</span>
+            <h2 id="city-name">西安</h2>
+            <span id="city-pop-badge" class="pop-badge">1</span>
+          </div>
+          <div id="city-sub" class="city-sub">成长还需 5 回合 · 城防 20</div>
+        </div>
+        <button id="btn-close-city" class="close-btn">✕</button>
+      </div>
+      <div class="city-yields-grid" id="city-yields-grid"></div>
+      <div class="city-status-row">
+        <div class="status-box"><div class="status-label">住房</div><div id="city-housing" class="status-val">1/5</div><div id="city-housing-note" class="status-note">淡水</div></div>
+        <div class="status-box"><div class="status-label">宜居度</div><div id="city-amenities" class="status-val">0/0</div><div id="city-amenities-note" class="status-note">满足</div></div>
+        <div class="status-box"><div class="status-label">区域槽位</div><div id="city-districts-cap" class="status-val">0/1</div><div id="city-districts-note" class="status-note">4人口解锁</div></div>
+      </div>
+      <div class="city-tools-row">
+        <button id="btn-city-citizens" class="small-btn">管理市民地块</button>
+        <button id="btn-city-buy-tile" class="small-btn">金币买地</button>
+        <button id="btn-city-attack" class="small-btn danger hidden">城防远程射击</button>
+      </div>
+      <div class="city-current-prod">
+        <div class="prod-header"><span>当前建造：<strong id="city-prod-name">无</strong></span><span id="city-prod-turns" style="color:var(--brass-hi)">--</span></div>
+        <div class="progress-bar"><div id="city-prod-fill" class="progress-fill prod-bg"></div></div>
+      </div>
+      <div class="city-tabs">
+        <button class="tab-btn active" data-tab="produce">生产建造</button>
+        <button class="tab-btn" data-tab="purchase">金币/信仰购买</button>
+        <button class="tab-btn" data-tab="buildings">已建成</button>
+      </div>
+      <div id="city-tab-content" class="city-tab-content"></div>
+    </aside>
+
+    <!-- 顶部模式横幅 / 实时战斗预览 / 悬停地块详情 -->
+    <div id="mode-banner" class="mode-banner hidden">
+      <span id="mode-banner-text"></span>
+      <button id="btn-cancel-mode" class="small-btn danger">取消 (Esc)</button>
+    </div>
+
+    <div id="combat-preview" class="combat-preview hidden">
+      <div class="cp-header">
+        <div class="cp-side attacker">
+          <div id="cp-atk-name" class="cp-name"></div>
+          <div id="cp-atk-cs" class="cp-cs"></div>
+          <div class="cp-hp-bar"><div id="cp-atk-hp" class="cp-hp-fill"></div></div>
+          <div id="cp-atk-dmg" class="cp-dmg"></div>
+        </div>
+        <div class="cp-vs">VS</div>
+        <div class="cp-side defender">
+          <div id="cp-def-name" class="cp-name"></div>
+          <div id="cp-def-cs" class="cp-cs"></div>
+          <div class="cp-hp-bar"><div id="cp-def-hp" class="cp-hp-fill"></div></div>
+          <div id="cp-def-dmg" class="cp-dmg"></div>
+        </div>
+      </div>
+      <div id="cp-verdict" class="cp-verdict"></div>
+      <div class="cp-mods"><ul id="cp-atk-mods"></ul><ul id="cp-def-mods"></ul></div>
+    </div>
+
+    <div id="tile-tooltip" class="tile-tooltip hidden"></div>
+  </div>
+
+  <!-- 通用全屏模态窗口 -->
+  <div id="modal-backdrop" class="modal-backdrop hidden">
+    <div id="modal-box" class="modal-box">
+      <div class="modal-header">
+        <h2 id="modal-title">标题</h2>
+        <button id="btn-close-modal" class="close-btn">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="./src/dist/civ6_bundle.js"></script>
+</body>
+</html>

@@ -1,0 +1,753 @@
+/* 《席德·梅尔的文明 VI · 3D复刻版》原版大航海时代 UI 视觉体系
+   核心质感：普鲁士深海军蓝 + 拉丝古铜金双层倒角金属框 + 象牙羊皮纸典籍面板 */
+:root {
+  --navy-deep: #07131f;
+  --navy-panel: #0e2033;
+  --navy-mid: #16304b;
+  --navy-light: #204265;
+  --brass-hi: #f3d88e;
+  --brass-mid: #c59b49;
+  --brass-dark: #75561f;
+  --brass-line: rgba(212, 174, 98, 0.45);
+  --parchment-hi: #f4ead0;
+  --parchment-mid: #e6d6b1;
+  --parchment-lo: #d2be92;
+  --ink-dark: #261c10;
+  --ink-mid: #534028;
+  --text-light: #f4eee0;
+  --text-muted: #9fb6cc;
+  --science: #4bd2ff;
+  --culture: #d48cff;
+  --faith: #eef6ff;
+  --gold: #fad049;
+  --food: #72e685;
+  --prod: #f59c42;
+  --danger: #e84e4e;
+  --success: #4ad47c;
+  --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif;
+  --font-serif: "Songti SC", "STSong", "Baskerville", Georgia, serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
+
+html, body {
+  width: 100%; height: 100%;
+  overflow: hidden;
+  background: var(--navy-deep);
+  color: var(--text-light);
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+.hidden { display: none !important; }
+
+/* 3D 画布与 2D Retina 标牌层 */
+#map-canvas {
+  position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; cursor: grab; z-index: 1;
+}
+#map-canvas:active { cursor: grabbing; }
+#hud-overlay-canvas {
+  position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 5;
+}
+
+/* =========================================================
+   一、主标题菜单 (Title Screen) + 创建游戏界面 (Create Game) + 序幕页
+   ========================================================= */
+.fullscreen-overlay {
+  position: fixed; inset: 0; z-index: 70;
+  display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(ellipse at 65% 45%, rgba(8, 22, 38, 0.35) 0%, rgba(6, 15, 26, 0.88) 72%, rgba(4, 10, 18, 0.96) 100%);
+}
+
+/* 主菜单：经典文明6左列深蓝金边导航 + 右侧宏大3D实景透窗 */
+#title-screen {
+  justify-content: flex-start;
+  padding-left: clamp(36px, 6vw, 96px);
+}
+.title-column {
+  width: 410px;
+  background: linear-gradient(180deg, rgba(13, 30, 48, 0.94) 0%, rgba(8, 19, 31, 0.96) 100%);
+  border: 2px solid var(--brass-mid);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.8), inset 0 0 0 1px rgba(243, 216, 142, 0.25), inset 0 1px 0 rgba(255, 245, 210, 0.3);
+  border-radius: 4px;
+  padding: 32px 28px 26px;
+  position: relative;
+}
+.title-column::before, .title-column::after {
+  content: ""; position: absolute; left: 12px; right: 12px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--brass-hi), transparent);
+}
+.title-column::before { top: 10px; }
+.title-column::after { bottom: 10px; }
+
+.title-crest {
+  text-align: center;
+  margin-bottom: 28px;
+}
+.title-super {
+  font-size: 11px; letter-spacing: 5px; color: var(--brass-mid); text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.title-main {
+  font-family: var(--font-serif);
+  font-size: 38px; font-weight: 800; letter-spacing: 4px;
+  background: linear-gradient(180deg, #fff4cc 0%, #e6be62 52%, #a87b29 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.65));
+}
+.title-sub {
+  margin-top: 6px; font-size: 12px; color: var(--text-muted); letter-spacing: 2px;
+}
+.title-divider {
+  width: 72%; height: 2px; margin: 14px auto 0;
+  background: linear-gradient(90deg, transparent, var(--brass-hi), transparent);
+}
+
+.title-menu-list {
+  display: flex; flex-direction: column; gap: 11px;
+}
+.civ6-menu-btn {
+  width: 100%; padding: 13px 18px;
+  font-family: var(--font-serif); font-size: 16px; font-weight: 700; letter-spacing: 1.5px;
+  color: var(--text-light);
+  background: linear-gradient(180deg, #1b3b5a 0%, #10253a 100%);
+  border: 1.5px solid var(--brass-mid);
+  box-shadow: inset 0 1px 0 rgba(255, 240, 196, 0.22), 0 4px 14px rgba(0, 0, 0, 0.45);
+  border-radius: 3px; cursor: pointer;
+  transition: all 0.16s ease;
+  text-align: center;
+}
+.civ6-menu-btn:hover {
+  background: linear-gradient(180deg, #27517a 0%, #173452 100%);
+  border-color: var(--brass-hi);
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255, 248, 220, 0.35), 0 0 18px rgba(230, 190, 98, 0.32);
+  transform: translateY(-1px);
+}
+.civ6-menu-btn.gold-cta {
+  background: linear-gradient(180deg, #c69a43 0%, #8a621a 100%);
+  border-color: var(--brass-hi);
+  color: #fffdf5;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+.civ6-menu-btn.gold-cta:hover {
+  background: linear-gradient(180deg, #ddb155 0%, #a27422 100%);
+  box-shadow: 0 0 24px rgba(243, 216, 142, 0.5);
+}
+.title-footer-note {
+  margin-top: 22px; text-align: center; font-size: 11px; color: var(--text-muted); line-height: 1.6;
+}
+
+/* 创建游戏界面 (Create Game — 原版三栏典雅布局：左选领袖、中设规则、右羊皮纸领袖档案) */
+.setup-shell {
+  width: min(1180px, 94vw);
+  height: min(760px, 90vh);
+  background: linear-gradient(180deg, #12283e 0%, #0a1826 100%);
+  border: 2px solid var(--brass-mid);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.88), inset 0 0 0 1px rgba(243, 216, 142, 0.22);
+  border-radius: 5px;
+  display: flex; flex-direction: column;
+  overflow: hidden;
+}
+.setup-header {
+  padding: 14px 22px;
+  background: linear-gradient(90deg, #0d2135 0%, #193754 50%, #0d2135 100%);
+  border-bottom: 2px solid var(--brass-mid);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.setup-header h1 {
+  font-family: var(--font-serif); font-size: 22px; letter-spacing: 3px;
+  color: var(--brass-hi); text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+}
+.setup-body {
+  flex: 1; display: grid; grid-template-columns: 310px 1fr 340px;
+  overflow: hidden;
+}
+.setup-col {
+  padding: 16px 18px;
+  overflow-y: auto;
+  border-right: 1px solid rgba(197, 155, 73, 0.25);
+}
+.setup-col:last-child { border-right: none; }
+.setup-sec-title {
+  font-family: var(--font-serif); font-size: 13.5px; font-weight: 700;
+  color: var(--brass-hi); letter-spacing: 1.5px;
+  padding-bottom: 7px; margin-bottom: 12px;
+  border-bottom: 1px solid rgba(212, 174, 98, 0.35);
+}
+
+/* 左侧领袖列表 */
+.leader-list { display: flex; flex-direction: column; gap: 8px; }
+.leader-item {
+  display: flex; align-items: center; gap: 11px;
+  padding: 8px 10px;
+  background: linear-gradient(180deg, rgba(22, 46, 70, 0.85), rgba(14, 30, 47, 0.92));
+  border: 1.5px solid rgba(197, 155, 73, 0.28);
+  border-radius: 4px; cursor: pointer; transition: all 0.14s;
+}
+.leader-item:hover { border-color: var(--brass-mid); background: rgba(32, 66, 98, 0.95); }
+.leader-item.selected {
+  border-color: var(--brass-hi);
+  background: linear-gradient(90deg, rgba(197, 155, 73, 0.28), rgba(26, 56, 86, 0.95));
+  box-shadow: 0 0 16px rgba(230, 190, 98, 0.25);
+}
+.leader-item-name { font-family: var(--font-serif); font-weight: 700; font-size: 14.5px; color: #fff; }
+.leader-item-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+/* 中栏世界与规则表单 */
+.setup-field { margin-bottom: 14px; }
+.setup-field label {
+  display: block; font-size: 11.5px; font-weight: 700; color: var(--brass-hi);
+  margin-bottom: 5px; letter-spacing: 0.5px;
+}
+.setup-field select, .setup-field input[type="text"], .setup-field input[type="number"] {
+  width: 100%; padding: 8px 11px;
+  background: #0a1724; color: #f7f1e3;
+  border: 1px solid var(--brass-mid); border-radius: 4px; font-size: 13px;
+}
+.setup-field-hint { font-size: 11px; color: var(--text-muted); margin-top: 4px; line-height: 1.4; }
+.setup-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+.map-type-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.map-type-card {
+  padding: 9px 10px;
+  background: rgba(10, 23, 36, 0.78);
+  border: 1.5px solid rgba(197, 155, 73, 0.28);
+  border-radius: 5px; cursor: pointer; transition: all 0.14s;
+}
+.map-type-card:hover { border-color: var(--brass-mid); }
+.map-type-card.selected {
+  border-color: var(--brass-hi);
+  background: rgba(197, 155, 73, 0.20);
+}
+.map-type-title { font-family: var(--font-serif); font-weight: 700; font-size: 13.5px; color: #fff; }
+.map-type-desc { font-size: 10.5px; color: var(--text-muted); margin-top: 3px; line-height: 1.35; }
+
+.check-row {
+  display: flex; align-items: center; gap: 8px; cursor: pointer;
+  padding: 8px 10px; background: rgba(10, 23, 36, 0.65);
+  border: 1px solid rgba(197, 155, 73, 0.25); border-radius: 4px;
+}
+
+/* 右栏：经典文明6羊皮纸领袖档案卷轴 */
+.parchment-dossier {
+  background: radial-gradient(ellipse at 50% 25%, var(--parchment-hi) 0%, var(--parchment-mid) 68%, var(--parchment-lo) 100%);
+  color: var(--ink-dark);
+  border-left: 2px solid var(--brass-mid);
+  box-shadow: inset 12px 0 24px rgba(54, 36, 12, 0.18);
+  display: flex; flex-direction: column;
+}
+.dossier-portrait-wrap {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding-bottom: 12px; border-bottom: 1px solid rgba(92, 64, 24, 0.25);
+}
+.dossier-civ { font-family: var(--font-serif); font-size: 21px; font-weight: 800; color: #2a1c0c; margin-top: 8px; }
+.dossier-leader { font-size: 12.5px; font-weight: 700; color: #6c4d20; letter-spacing: 1px; margin-top: 2px; }
+.dossier-quote {
+  font-family: var(--font-serif); font-style: italic; font-size: 12px; color: #543d1d;
+  margin-top: 8px; line-height: 1.5;
+}
+.dossier-block {
+  margin-top: 12px; padding: 9px 11px;
+  background: rgba(255, 250, 236, 0.56);
+  border: 1px solid rgba(138, 102, 42, 0.35);
+  border-radius: 4px;
+}
+.dossier-block-title { font-family: var(--font-serif); font-weight: 800; font-size: 13px; color: #6d4a14; margin-bottom: 4px; }
+.dossier-block-desc { font-size: 11.5px; color: #2f2314; line-height: 1.48; }
+
+.setup-footer {
+  padding: 12px 22px;
+  background: linear-gradient(90deg, #0b1b2b, #142c44, #0b1b2b);
+  border-top: 2px solid var(--brass-mid);
+  display: flex; justify-content: space-between; align-items: center;
+}
+
+/* 文明序幕卷轴 (Dawn of Man) */
+.dawn-card {
+  width: min(720px, 92vw);
+  background: radial-gradient(ellipse at 50% 25%, var(--parchment-hi) 0%, var(--parchment-mid) 70%, var(--parchment-lo) 100%);
+  color: var(--ink-dark);
+  border: 3px solid var(--brass-mid);
+  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.9), inset 0 0 40px rgba(84, 54, 16, 0.22);
+  border-radius: 6px;
+  padding: 32px 38px;
+  text-align: center;
+}
+.dawn-era { font-size: 11px; letter-spacing: 4px; color: #7a541a; font-weight: 700; }
+.dawn-title { font-family: var(--font-serif); font-size: 28px; font-weight: 800; color: #24170a; margin: 8px 0 14px; }
+.dawn-text { font-family: var(--font-serif); font-size: 15px; line-height: 1.85; color: #362714; text-align: left; margin: 16px 0 24px; }
+
+/* =========================================================
+   二、原版文明6精确位置 HUD 布局
+   ========================================================= */
+
+/* 1. 顶部超薄资源与时代栏 (34px) */
+#top-bar {
+  position: fixed; top: 0; left: 0; right: 0; height: 34px;
+  background: linear-gradient(180deg, #102235 0%, #081421 100%);
+  border-bottom: 1.5px solid var(--brass-mid);
+  box-shadow: 0 3px 16px rgba(0, 0, 0, 0.65);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 12px; z-index: 42;
+}
+.top-left, .top-right { display: flex; align-items: center; gap: 10px; }
+.yield-strip { display: flex; align-items: center; gap: 2px; }
+.y-chip {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 9px; font-size: 12px; font-weight: 700;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  white-space: nowrap;
+}
+.y-chip:last-child { border-right: none; }
+.y-chip svg { width: 13px; height: 13px; }
+.y-chip.science { color: var(--science); }
+.y-chip.culture { color: var(--culture); }
+.y-chip.faith   { color: var(--faith); }
+.y-chip.gold    { color: var(--gold); }
+.y-chip.strat   { color: #dcc89e; gap: 7px; font-size: 11px; }
+.y-chip.trade   { color: #f0bc72; }
+
+.top-era-pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 11.5px; color: var(--text-light);
+}
+.era-badge { color: var(--brass-hi); font-family: var(--font-serif); font-weight: 700; }
+.top-mini-btn {
+  padding: 2px 8px; height: 24px;
+  background: linear-gradient(180deg, #1b3856, #0f2236);
+  border: 1px solid var(--brass-line); border-radius: 3px;
+  color: var(--brass-hi); font-size: 11px; font-weight: 600; cursor: pointer;
+}
+.top-mini-btn:hover { border-color: var(--brass-hi); color: #fff; }
+
+/* 2. 左上角：文明6原版圆形启动栏 + 世界追踪器 (科技蓝/市政紫圆环卡片) */
+#top-left-dock {
+  position: fixed; top: 42px; left: 10px;
+  display: flex; flex-direction: column; gap: 8px;
+  z-index: 35; pointer-events: none;
+}
+.launch-bar {
+  pointer-events: auto;
+  display: flex; align-items: center; gap: 6px;
+}
+.launch-orb {
+  position: relative;
+  width: 38px; height: 38px; border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #275077 0%, #10253b 72%, #091724 100%);
+  border: 2px solid var(--brass-mid);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 244, 210, 0.35);
+  color: var(--brass-hi);
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: all 0.14s;
+}
+.launch-orb svg { width: 17px; height: 17px; }
+.launch-orb:hover {
+  transform: translateY(-2px) scale(1.06);
+  border-color: var(--brass-hi); color: #fff;
+  box-shadow: 0 0 16px rgba(243, 216, 142, 0.48);
+}
+.launch-orb.pulse { animation: brassPulse 1.7s infinite; border-color: var(--brass-hi); }
+.launch-orb .orb-count {
+  position: absolute; top: -4px; right: -4px;
+  min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px;
+  background: #e8b93d; color: #111b29; border: 1.5px solid #fff3cc;
+  font-size: 10px; font-weight: 800; display: flex; align-items: center; justify-content: center;
+}
+@keyframes brassPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(243, 216, 142, 0.55); }
+  50% { box-shadow: 0 0 16px 3px rgba(243, 216, 142, 0.85); }
+}
+
+.world-tracker { width: 256px; display: flex; flex-direction: column; gap: 7px; }
+.wt-banner {
+  pointer-events: auto;
+  display: flex; align-items: center; gap: 10px;
+  padding: 7px 11px 7px 8px;
+  border-radius: 26px 8px 8px 26px;
+  border: 1.5px solid var(--brass-mid);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  cursor: pointer; transition: transform 0.13s, border-color 0.13s;
+}
+.wt-banner:hover { transform: translateX(3px); border-color: var(--brass-hi); }
+.wt-banner.tech  { background: linear-gradient(90deg, #103c57 0%, #0c263b 70%, rgba(10, 26, 40, 0.94) 100%); }
+.wt-banner.civic { background: linear-gradient(90deg, #431c59 0%, #261238 70%, rgba(24, 14, 36, 0.94) 100%); }
+
+/* 文明6标志性左侧圆形进度环徽章 */
+.wt-ring {
+  width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
+  padding: 3px;
+  background: conic-gradient(var(--ring-color, #4bd2ff) var(--pct, 0%), rgba(255,255,255,0.12) 0%);
+  box-shadow: 0 0 0 1.5px var(--brass-mid);
+  display: flex; align-items: center; justify-content: center;
+}
+.wt-ring-inner {
+  width: 100%; height: 100%; border-radius: 50%;
+  background: #0b1a2a;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--brass-hi);
+}
+.wt-ring-inner svg { width: 17px; height: 17px; }
+.wt-info { flex: 1; min-width: 0; }
+.wt-top { display: flex; justify-content: space-between; align-items: center; font-size: 10px; color: var(--text-muted); }
+.wt-turns { color: var(--brass-hi); font-weight: 800; font-size: 11px; }
+.wt-name { font-family: var(--font-serif); font-size: 14px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 1px 0; }
+.wt-boost { font-size: 10px; color: #8fe6a8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.event-feed { display: flex; flex-direction: column; gap: 4px; max-height: 150px; overflow: hidden; }
+.event-item {
+  pointer-events: auto;
+  background: rgba(11, 22, 35, 0.86);
+  border: 1px solid rgba(197, 155, 73, 0.22);
+  border-left: 3px solid var(--brass-mid);
+  padding: 4px 8px; border-radius: 4px; font-size: 11px; color: var(--text-light); line-height: 1.35;
+}
+.event-item.eureka { border-left-color: var(--science); }
+.event-item.inspiration { border-left-color: var(--culture); }
+.event-item.war { border-left-color: var(--danger); }
+.event-item.goody { border-left-color: var(--gold); }
+
+/* 3. 右上角：文明6标志性领袖情报丝带 (Leader HUD Ribbon!) */
+#leader-ribbon {
+  position: fixed; top: 42px; right: 12px;
+  display: flex; align-items: flex-start; gap: 8px;
+  z-index: 35;
+}
+.ribbon-leader {
+  display: flex; flex-direction: column; align-items: center;
+  cursor: pointer; transition: transform 0.14s;
+}
+.ribbon-leader:hover { transform: translateY(2px); }
+.ribbon-portrait {
+  width: 50px; height: 50px; border-radius: 50%; overflow: hidden;
+  border: 2.5px solid var(--brass-mid);
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.65);
+  background: #0d1f32;
+  position: relative;
+}
+.ribbon-leader.at-war .ribbon-portrait { border-color: #ef4444; box-shadow: 0 0 14px rgba(239, 68, 68, 0.65); }
+.ribbon-leader.is-player .ribbon-portrait { border-color: var(--brass-hi); }
+.ribbon-stats {
+  margin-top: -6px; padding: 6px 6px 4px;
+  min-width: 56px;
+  background: linear-gradient(180deg, rgba(14, 30, 48, 0.94), rgba(9, 20, 32, 0.94));
+  border: 1px solid var(--brass-line);
+  border-radius: 0 0 6px 6px;
+  font-size: 9.5px; text-align: center; line-height: 1.35;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+.ribbon-name { font-weight: 700; color: var(--brass-hi); font-size: 10px; margin-bottom: 2px; }
+.rs-row { display: flex; justify-content: space-between; gap: 4px; }
+
+/* 4. 左下角：原版位置古铜金框小地图 + 地图滤镜工具条 */
+#bottom-left-minimap {
+  position: fixed; bottom: 12px; left: 12px;
+  display: flex; flex-direction: column; gap: 5px;
+  z-index: 35;
+}
+.lens-toolbar {
+  display: flex; align-items: center; gap: 4px;
+  background: linear-gradient(180deg, rgba(16, 35, 55, 0.94), rgba(9, 21, 34, 0.94));
+  border: 1.5px solid var(--brass-mid);
+  border-radius: 16px;
+  padding: 3px 7px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
+}
+.lens-btn {
+  background: transparent; border: 1px solid transparent;
+  color: var(--text-muted); font-size: 11px; font-weight: 600;
+  padding: 3px 7px; border-radius: 10px; cursor: pointer; transition: all 0.13s;
+}
+.lens-btn:hover { color: #fff; background: rgba(243, 216, 142, 0.14); }
+.lens-btn.active {
+  background: linear-gradient(180deg, #b88f3d, #7e5c1b);
+  border-color: var(--brass-hi); color: #fff;
+}
+.minimap-bezel {
+  background: linear-gradient(135deg, #274360 0%, #0e2033 50%, #1c344d 100%);
+  border: 2.5px solid var(--brass-mid);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.72), inset 0 0 0 1px rgba(243, 216, 142, 0.32);
+  border-radius: 6px; padding: 5px;
+}
+#minimap-canvas { display: block; border-radius: 3px; cursor: crosshair; border: 1px solid rgba(0, 0, 0, 0.5); }
+
+/* 5. 右下角：原版位置 —— 单位面板紧贴黄铜齿轮「下一回合」地球大圆轮左侧！ */
+#bottom-right-dock {
+  position: fixed; bottom: 12px; right: 12px;
+  display: flex; align-items: flex-end; gap: 0;
+  z-index: 36;
+}
+
+.unit-panel {
+  width: 344px;
+  margin-right: -24px; /* 经典文明6弧形贴合进下一回合大圆轮！ */
+  padding: 10px 34px 11px 14px;
+  background: linear-gradient(180deg, rgba(16, 36, 56, 0.95) 0%, rgba(9, 21, 34, 0.97) 100%);
+  border: 2px solid var(--brass-mid);
+  border-right: none;
+  border-radius: 12px 0 0 12px;
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(243, 216, 142, 0.25);
+  position: relative;
+}
+.up-action-bar {
+  position: absolute; bottom: calc(100% + 7px); left: 6px; right: 24px;
+  display: flex; flex-wrap: wrap; gap: 6px;
+}
+.up-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.up-title-row { display: flex; align-items: center; gap: 10px; }
+.up-emblem {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #2e5d88, #102438);
+  border: 2.5px solid var(--brass-hi);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.55);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-serif); font-size: 13px; font-weight: 800; color: var(--brass-hi);
+}
+.up-name { font-family: var(--font-serif); font-weight: 700; font-size: 16px; color: #fff; }
+.up-sub { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
+.up-hp-strip { width: 100%; height: 5px; background: rgba(0, 0, 0, 0.45); border-radius: 3px; overflow: hidden; margin-bottom: 8px; border: 1px solid rgba(255,255,255,0.08); }
+.up-hp-strip-fill { height: 100%; background: linear-gradient(90deg, #27b85e, #86efac); transition: width 0.2s; }
+.up-stats { display: flex; flex-wrap: wrap; gap: 6px; }
+.stat-chip {
+  padding: 2px 8px; border-radius: 4px;
+  background: rgba(6, 14, 24, 0.72); border: 1px solid var(--brass-line);
+  font-size: 11.5px; font-weight: 700; color: var(--text-light);
+}
+
+/* 文明6最具辨识度的黄铜星盘地球「下一回合」按钮 */
+.action-blocker-wrap {
+  position: relative; width: 124px; height: 124px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+}
+.astrolabe-ring {
+  position: absolute; inset: 0; border-radius: 50%;
+  border: 3px dashed rgba(243, 216, 142, 0.55);
+  box-shadow: 0 0 0 3px #142a40, 0 0 0 5px var(--brass-mid), 0 10px 30px rgba(0, 0, 0, 0.8);
+  pointer-events: none;
+  animation: slowSpin 38s linear infinite;
+}
+@keyframes slowSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+.action-blocker-btn {
+  width: 106px; height: 106px; border-radius: 50%;
+  border: 3px solid var(--brass-hi);
+  background: radial-gradient(circle at 35% 28%, #2e6799 0%, #143352 62%, #0a1b2e 100%);
+  color: #fff; cursor: pointer; z-index: 2;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  box-shadow: inset 0 4px 14px rgba(255, 255, 255, 0.22), inset 0 -6px 16px rgba(0, 0, 0, 0.65);
+  transition: transform 0.14s, filter 0.14s;
+}
+.action-blocker-btn:hover { transform: scale(1.05); filter: brightness(1.12); }
+.action-blocker-btn.ready {
+  background: radial-gradient(circle at 35% 28%, #2f8f5a 0%, #165232 64%, #0b2c1a 100%);
+  border-color: #9af5bd;
+}
+.action-blocker-btn.warning {
+  background: radial-gradient(circle at 35% 28%, #c78b2a 0%, #7d4f0f 64%, #452905 100%);
+}
+.ab-icon { font-size: 24px; line-height: 1; }
+.ab-label { font-family: var(--font-serif); font-size: 12.5px; font-weight: 800; text-align: center; padding: 0 8px; line-height: 1.2; text-shadow: 0 1px 3px rgba(0,0,0,0.8); }
+
+/* 城市管理抽屉 (右侧滑入，停靠在领袖丝带下方与下一回合按钮上方) */
+.city-panel {
+  position: fixed; top: 112px; right: 12px; bottom: 150px;
+  width: 376px;
+  background: linear-gradient(180deg, rgba(15, 33, 52, 0.96) 0%, rgba(9, 20, 32, 0.98) 100%);
+  border: 2px solid var(--brass-mid);
+  box-shadow: 0 16px 46px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(243, 216, 142, 0.24);
+  border-radius: 6px;
+  display: flex; flex-direction: column; padding: 13px 14px; z-index: 38;
+}
+.city-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
+.city-title-row { display: flex; align-items: center; gap: 7px; }
+.city-title-row h2 { font-family: var(--font-serif); font-size: 21px; color: var(--brass-hi); }
+.pop-badge { background: linear-gradient(180deg, #2d76c4, #1a4b85); border: 1px solid rgba(255,255,255,0.3); color: #fff; padding: 1px 8px; border-radius: 12px; font-weight: 800; font-size: 12px; }
+.city-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+.city-yields-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; margin-bottom: 8px; }
+.cy-cell { background: rgba(6, 14, 24, 0.72); border: 1px solid var(--brass-line); border-radius: 4px; padding: 4px 2px; text-align: center; font-size: 11px; font-weight: 700; }
+.city-status-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 8px; }
+.status-box { background: rgba(6, 14, 24, 0.65); border: 1px solid var(--brass-line); border-radius: 4px; padding: 5px; text-align: center; }
+.status-label { font-size: 10px; color: var(--text-muted); }
+.status-val { font-size: 13px; font-weight: 800; margin: 2px 0; }
+.status-note { font-size: 10px; color: #9fc7e8; }
+.city-tools-row { display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
+.city-current-prod { background: rgba(6, 14, 24, 0.74); border: 1px solid var(--brass-line); border-radius: 5px; padding: 7px 10px; margin-bottom: 8px; }
+.prod-header { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 5px; }
+.progress-bar { width: 100%; height: 5px; background: rgba(255,255,255,0.12); border-radius: 3px; overflow: hidden; }
+.progress-fill { height: 100%; width: 0%; transition: width 0.25s; }
+.prod-bg { background: linear-gradient(90deg, #cf741d, #f8c152); }
+.science-bg { background: linear-gradient(90deg, #0ea5e9, #7dd3fc); }
+.city-tabs { display: flex; gap: 4px; margin-bottom: 7px; }
+.tab-btn { flex: 1; padding: 6px; background: #0e2033; border: 1px solid var(--brass-line); color: var(--text-muted); cursor: pointer; border-radius: 4px; font-weight: 600; font-size: 12px; }
+.tab-btn.active { background: linear-gradient(180deg, #274d73, #17324e); border-color: var(--brass-hi); color: var(--brass-hi); }
+.city-tab-content { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; padding-right: 3px; }
+.prod-cat-title { font-family: var(--font-serif); font-size: 12px; font-weight: 700; color: var(--brass-hi); margin-top: 6px; padding-bottom: 3px; border-bottom: 1px solid var(--brass-line); }
+.prod-item { display: flex; justify-content: space-between; align-items: center; padding: 7px 9px; background: rgba(20, 41, 64, 0.88); border: 1px solid rgba(197, 155, 73, 0.25); border-radius: 5px; cursor: pointer; transition: all 0.12s; }
+.prod-item:hover:not(.disabled) { background: #264d75; border-color: var(--brass-hi); }
+.prod-item.disabled { opacity: 0.42; cursor: not-allowed; }
+.prod-item-title { font-weight: 700; font-size: 12.5px; color: #fff; }
+.prod-item-desc { font-size: 11px; color: var(--text-muted); margin-top: 2px; line-height: 1.35; }
+.prod-item-cost { text-align: right; font-weight: 700; font-size: 12px; color: var(--prod); white-space: nowrap; margin-left: 8px; }
+
+/* 按钮通用（黄铜边框立体按钮） */
+.action-btn {
+  padding: 6px 11px; border-radius: 4px;
+  border: 1.5px solid var(--brass-mid);
+  background: linear-gradient(180deg, #224468 0%, #132940 100%);
+  color: var(--text-light); cursor: pointer; font-size: 11.5px; font-weight: 700;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 240, 196, 0.18);
+  transition: all 0.13s;
+}
+.action-btn:hover:not(:disabled) { border-color: var(--brass-hi); background: linear-gradient(180deg, #2e5a88, #1b3a59); color: #fff; transform: translateY(-1px); }
+.action-btn:disabled { opacity: 0.38; cursor: not-allowed; }
+.action-btn.primary { background: linear-gradient(180deg, #b88b35, #7d5917); border-color: var(--brass-hi); color: #fff; }
+.action-btn.heal { background: linear-gradient(180deg, #22825a, #14543a); border-color: #7ee3b0; color: #fff; }
+.action-btn.promote { background: linear-gradient(180deg, #2b8a4e, #195930); border-color: #86efac; color: #fff; animation: brassPulse 1.6s infinite; }
+.action-btn.danger { background: linear-gradient(180deg, #992a2a, #631818); border-color: #f87171; color: #fff; }
+
+.small-btn {
+  padding: 4px 9px; border-radius: 4px; border: 1px solid var(--brass-mid);
+  background: linear-gradient(180deg, #1f3d5c, #12263b); color: var(--text-light);
+  cursor: pointer; font-size: 11px; font-weight: 600;
+}
+.small-btn:hover:not(:disabled) { border-color: var(--brass-hi); color: #fff; }
+.small-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.small-btn.danger { background: #6e2020; border-color: #f87171; }
+.small-btn.active { background: #9b7325; border-color: var(--brass-hi); color: #fff; }
+.close-btn {
+  background: rgba(255, 255, 255, 0.08); border: 1px solid var(--brass-mid);
+  color: var(--brass-hi); width: 28px; height: 28px; border-radius: 50%; cursor: pointer; font-size: 13px;
+}
+.close-btn:hover { background: #852424; border-color: #f87171; color: #fff; }
+
+/* 模式横幅、实时战斗预览、地块悬浮框 */
+.mode-banner {
+  position: fixed; top: 44px; left: 50%; transform: translateX(-50%);
+  background: linear-gradient(180deg, #17334f, #0d1f32);
+  border: 2px solid var(--brass-hi); border-radius: 24px;
+  padding: 6px 16px; display: flex; align-items: center; gap: 12px; z-index: 48;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.7); font-weight: 700; color: var(--brass-hi);
+}
+.combat-preview {
+  position: fixed; bottom: 164px; left: 50%; transform: translateX(-50%);
+  width: 460px; background: linear-gradient(180deg, rgba(16, 33, 52, 0.97), rgba(9, 20, 32, 0.98));
+  border: 2px solid var(--brass-mid); border-radius: 8px; padding: 12px 16px;
+  z-index: 44; pointer-events: none; box-shadow: 0 12px 36px rgba(0, 0, 0, 0.8);
+}
+.cp-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.cp-side { flex: 1; }
+.cp-side.defender { text-align: right; }
+.cp-name { font-family: var(--font-serif); font-weight: 700; font-size: 14px; color: #fff; }
+.cp-cs { font-size: 22px; font-weight: 800; color: var(--brass-hi); margin: 2px 0; }
+.cp-vs { font-family: var(--font-serif); font-weight: 900; color: var(--danger); font-size: 18px; }
+.cp-hp-bar { width: 100%; height: 6px; background: #2c1414; border-radius: 3px; overflow: hidden; margin: 4px 0; }
+.cp-hp-fill { height: 100%; background: linear-gradient(90deg, #22c55e, #86efac); }
+.cp-dmg { font-size: 11.5px; color: #fca5a5; font-weight: 700; }
+.cp-verdict { text-align: center; margin: 7px 0; padding: 4px; border-radius: 4px; background: rgba(243, 216, 142, 0.12); border: 1px solid var(--brass-line); color: var(--brass-hi); font-weight: 700; }
+.cp-mods { display: flex; justify-content: space-between; gap: 12px; font-size: 11px; color: var(--text-muted); }
+.cp-mods ul { list-style: none; flex: 1; line-height: 1.45; }
+.cp-mods ul:last-child { text-align: right; }
+
+.tile-tooltip {
+  position: fixed; pointer-events: none;
+  background: linear-gradient(180deg, rgba(16, 33, 52, 0.96), rgba(9, 20, 32, 0.97));
+  border: 1.5px solid var(--brass-mid); border-radius: 6px; padding: 8px 11px;
+  min-width: 182px; max-width: 260px; z-index: 55; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
+  font-size: 12px; line-height: 1.45;
+}
+.tt-title { font-family: var(--font-serif); font-weight: 700; font-size: 13px; color: var(--brass-hi); margin-bottom: 3px; }
+.tt-yields { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 5px; font-weight: 700; }
+.tt-sub { color: var(--text-muted); font-size: 11px; }
+
+/* 模态弹窗（普鲁士蓝金外框） */
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(5, 11, 19, 0.78);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 80; backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
+}
+.modal-box {
+  width: min(1160px, 94vw); max-height: 88vh;
+  background: linear-gradient(180deg, #13283e 0%, #0b1928 100%);
+  border: 2px solid var(--brass-mid); border-radius: 6px;
+  display: flex; flex-direction: column;
+  box-shadow: 0 24px 72px rgba(0, 0, 0, 0.88), inset 0 0 0 1px rgba(243, 216, 142, 0.22);
+  overflow: hidden;
+}
+.modal-header {
+  padding: 13px 20px;
+  background: linear-gradient(90deg, #0d2034 0%, #1b3a58 50%, #0d2034 100%);
+  border-bottom: 2px solid var(--brass-mid);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.modal-header h2 { font-family: var(--font-serif); color: var(--brass-hi); font-size: 19px; letter-spacing: 1px; }
+.modal-body { padding: 18px; overflow: auto; flex: 1; }
+
+/* 科技树 / 市政树 / 政策卡 / 通用卡片 */
+.tree-scroll { position: relative; overflow-x: auto; padding-bottom: 14px; }
+.tree-canvas-wrap { position: relative; min-height: 520px; }
+.tree-svg { position: absolute; top: 0; left: 0; pointer-events: none; }
+.tree-era-col { position: absolute; top: 0; bottom: 0; border-right: 1px dashed rgba(212, 174, 98, 0.28); padding-top: 4px; }
+.tree-era-label { text-align: center; font-family: var(--font-serif); font-size: 13px; color: var(--brass-hi); font-weight: 700; letter-spacing: 2px; }
+.tree-node {
+  position: absolute; width: 205px; height: 92px;
+  background: linear-gradient(180deg, #1b3754, #12253a);
+  border: 1.5px solid rgba(197, 155, 73, 0.42); border-radius: 5px;
+  padding: 8px 10px; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between;
+  transition: transform 0.12s, border-color 0.14s;
+}
+.tree-node:hover { transform: translateY(-2px); border-color: var(--brass-hi); }
+.tree-node.researched { background: linear-gradient(180deg, #1d4d3e, #123329); border-color: #4ade80; }
+.tree-node.active { background: linear-gradient(180deg, #1b5078, #10324d); border-color: var(--science); box-shadow: 0 0 16px rgba(75, 210, 255, 0.45); }
+.tree-node.active.civic { background: linear-gradient(180deg, #4b246e, #2b1442); border-color: var(--culture); box-shadow: 0 0 16px rgba(212, 140, 255, 0.45); }
+.tree-node.locked { opacity: 0.50; }
+.tn-top { display: flex; justify-content: space-between; align-items: center; }
+.tn-name { font-family: var(--font-serif); font-weight: 700; font-size: 13.5px; color: #fff; }
+.tn-cost { font-size: 11px; color: var(--brass-hi); font-weight: 700; }
+.tn-unlocks { font-size: 10.5px; color: #b9cde0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tn-boost { font-size: 10px; color: #86efac; }
+.tn-boost.done { color: var(--gold); font-weight: 700; }
+
+.gov-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; margin-bottom: 16px; }
+.gov-card { background: #142a42; border: 1.5px solid var(--brass-line); border-radius: 6px; padding: 10px; cursor: pointer; }
+.gov-card.selected { border-color: var(--brass-hi); background: #224569; }
+.gov-card.locked { opacity: 0.42; cursor: not-allowed; }
+.slot-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 18px; }
+.policy-slot { width: 210px; min-height: 82px; border: 2px dashed rgba(255,255,255,0.28); border-radius: 6px; padding: 9px; background: rgba(7, 16, 26, 0.6); cursor: pointer; }
+.policy-slot.military { border-color: #e05a54; }
+.policy-slot.economic { border-color: #eab308; }
+.policy-slot.diplomatic { border-color: #4ade80; }
+.policy-slot.wildcard { border-color: #c084fc; }
+.policy-pool { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 8px; }
+.policy-card { padding: 9px 11px; border-radius: 5px; border: 1px solid rgba(255,255,255,0.14); background: #17304a; cursor: pointer; }
+.policy-card.military { border-left: 5px solid #e05a54; }
+.policy-card.economic { border-left: 5px solid #eab308; }
+.policy-card.diplomatic { border-left: 5px solid #4ade80; }
+.policy-card.wildcard { border-left: 5px solid #c084fc; }
+.policy-card.equipped { opacity: 0.42; }
+.policy-card:hover { border-color: var(--brass-hi); }
+
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(305px, 1fr)); gap: 12px; }
+.info-card { background: linear-gradient(180deg, #17304a, #102337); border: 1.5px solid var(--brass-line); border-radius: 6px; padding: 13px; }
+.info-card.highlight { border-color: var(--brass-hi); box-shadow: 0 0 18px rgba(243, 216, 142, 0.18); }
+.setup-row { display: flex; gap: 12px; flex-wrap: wrap; margin: 12px 0; align-items: center; }
+.setup-row select, .setup-row input { background: #0a1724; color: #fff; border: 1px solid var(--brass-mid); padding: 6px 10px; border-radius: 4px; font-size: 13px; }
+.gp-bar-wrap { margin: 8px 0; }
+.cs-tier-row { display: flex; gap: 6px; margin: 6px 0; font-size: 11px; flex-wrap: wrap; }
+.cs-tier { padding: 3px 7px; border-radius: 4px; background: rgba(0,0,0,0.32); border: 1px solid rgba(255,255,255,0.12); color: var(--text-muted); }
+.cs-tier.active { border-color: var(--brass-hi); color: var(--brass-hi); background: rgba(243,216,142,0.16); font-weight: 700; }
+
+.toast-container { position: fixed; top: 48px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; gap: 6px; z-index: 95; pointer-events: none; align-items: center; }
+.toast {
+  background: linear-gradient(180deg, #17334f, #0d1f32);
+  border: 1.5px solid var(--brass-hi); padding: 8px 16px; border-radius: 20px;
+  color: #fff; font-weight: 600; font-size: 12.5px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
+  animation: fadeSlide 0.22s ease-out;
+}
+@keyframes fadeSlide { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.22); }
+::-webkit-scrollbar-thumb { background: rgba(197, 155, 73, 0.5); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--brass-hi); }

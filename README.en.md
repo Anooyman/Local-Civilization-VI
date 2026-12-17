@@ -2,9 +2,33 @@
 
 [简体中文](README.md)　|　**English**　·　[Download ZIP](https://github.com/Anooyman/Local-Civilization-VI/archive/refs/heads/main.zip)　·　[Play](#play)　·　[Architecture](#architecture)
 
-First release v1.0 · Single-player, turn-based 4X strategy · Unofficial fan project
+**Two offline browser games, one brief.** I used natural language to ask Dot and Gemini Neon to build separate, simplified games inspired by Civilization VI. Both went through several iterations. The prompts differed and the Neon project was built independently of the Dot code. This is a comparison of the two playable projects, with no claim about model rankings.
 
-Can you build a strategy game worth playing for one more turn by describing what you want in plain language? I used Dot to find out. Settle a capital, explore a hex map, plan districts, and compete with local computer players. The entire game runs offline in a desktop browser.
+## Choose a game
+
+[Download the ZIP](https://github.com/Anooyman/Local-Civilization-VI/archive/refs/heads/main.zip), extract the whole folder, then double-click one of these files. GitHub file links display source code. Neither game needs a live AI service.
+
+| | [Dot](index.html) | [Gemini Neon](gemini-neon/index.html) |
+| --- | --- | --- |
+| Local file | `index.html` at the root | `gemini-neon/index.html` |
+| Interface | Chinese and English, 3D and 2D | Chinese, WebGL 3D |
+| Setup | 12 civilizations, small map 23 × 17 | 6 civilizations, small map 40 × 26 |
+| Science victory | Continue past Mars to an exoplanet | Complete the Mars colony |
+| Standard speed | 500 turns | 300 turns |
+
+| Dot · Rome | Gemini Neon · Rome |
+| --- | --- |
+| ![Dot opening map](docs/screenshots/dot-opening.png) | ![Gemini Neon opening map](docs/screenshots/neon-opening.png) |
+
+These are first-turn screenshots. Each map generator interprets size and seed differently. The comparison covers setup, interface and rule definitions, not full campaigns.
+
+### Gemini Neon quick start
+
+Open the second file in a WebGL-capable desktop browser. Choose **创建游戏** (create game), a leader, map and speed. Click **开始游戏**, then **开启文明征程**. Drag to pan, scroll to zoom, press **Q/E** to rotate, **V** for resource labels and **Y** for yields. Look at the trophy panel to see how each civilization is progressing. The score text always says 300 turns. The [rules](gemini-neon/src/js/engine/gameState.js) use 200, 250, 300 or 400 for online, quick, standard or epic speed.
+
+The [original instructions](gemini-neon/README.txt) are in Chinese. [Source modules](gemini-neon/src/js/) include the map, renderer, rules and UI. The page loads [the bundled JavaScript](gemini-neon/src/dist/civ6_bundle.js) directly. Editing a module alone does not update the bundle. The optional [Python launcher](gemini-neon/start_server.py) runs on localhost for folder-based saves.
+
+**The guide, architecture notes and tests below apply to Dot.**
 
 ![Exploring a map in English with the Ink style enabled](docs/screenshots/exploration-en.png)
 
@@ -12,7 +36,7 @@ Can you build a strategy game worth playing for one more turn by describing what
 
 <a id="play"></a>
 
-## Play your first turns
+## Dot · Play your first turns
 
 1. [Download the ZIP](https://github.com/Anooyman/Local-Civilization-VI/archive/refs/heads/main.zip) and extract the **whole folder**, or clone the repository with the commands below.
 2. Open **[index.html](index.html)** locally in desktop Chrome or Edge. Keep the neighboring folders in place. You do not need Node.js, Python, a server, or an account.
@@ -39,7 +63,7 @@ Starting with a Settler? Founding a city costs **2 movement points**. Look for a
 | Pick a Harbor site | Press A for adjacency rules and preview a coastal site from the city menu | The Harbor's own yield, the neighboring Commercial Hub and the city's net change can all differ |
 | Share a Factory | Put an Industrial Zone between cities and open the building ledger | A city six tiles from a Factory can benefit while one seven tiles away misses out. Overlapping bonuses do not simply add up |
 
-## Explore the first release
+## Explore the Dot edition
 
 | System | Playable scope | Limits |
 | --- | --- | --- |

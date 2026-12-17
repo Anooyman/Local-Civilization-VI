@@ -2,9 +2,35 @@
 
 **简体中文**　|　[English](README.en.md)　·　[下载 ZIP](https://github.com/Anooyman/Local-Civilization-VI/archive/refs/heads/main.zip)　·　[上手](#play)　·　[技术架构](#architecture)
 
-首版 v1.0 · 单人回合制 4X 策略游戏 · 非官方项目
+**同一个目标，两份独立的离线游戏。** 我分别用自然语言让 Dot 和 Gemini Neon 做一款简化版《文明 VI》。两边都经过多轮迭代，提示词略有不同，Gemini Neon 从零开始，没有参考 Dot 的代码。这里可以直接下载两份作品，自己试试它们对同一个游戏的理解。
 
-如果你只能用自然语言提需求，不亲手改游戏代码，能做出一款值得点「下一回合」的策略游戏吗？这个项目记录了我和 Dot 的一次尝试。建都、探图、安排研究、给城市排生产，再和电脑对手竞争。解压后用桌面浏览器打开，全程离线。
+## 先选一个版本
+
+[下载 ZIP](https://github.com/Anooyman/Local-Civilization-VI/archive/refs/heads/main.zip)，完整解压后双击下表中的本地文件。在 GitHub 直接点 HTML 链接会看到源码。两版均可离线打开，对局不调用在线 AI。
+
+| | [Dot](index.html) | [Gemini Neon](gemini-neon/index.html) |
+| --- | --- | --- |
+| 本地入口 | 根目录 `index.html` | `gemini-neon/index.html` |
+| 界面 | 中英文，3D 和 2D | 中文，WebGL 3D |
+| 开局 | 12 个文明，小图 23 × 17 | 6 个文明，小图 40 × 26 |
+| 科技胜利 | 火星之后，还要飞抵系外行星 | 完成火星殖民 |
+| 标准速度上限 | 500 回合 | 300 回合 |
+
+| Dot · 罗马 | Gemini Neon · 罗马 |
+| --- | --- |
+| ![Dot 罗马开局](docs/screenshots/dot-opening.png) | ![Gemini Neon 罗马开局](docs/screenshots/neon-opening.png) |
+
+两张图均截自第一回合。两版的地图生成方式不同，即使填写同一个种子也不会得到相同地形。表中信息来自开局界面与规则代码，未做全流程通关对比。
+
+### Gemini Neon 上手
+
+用支持 WebGL 的桌面浏览器打开第二个入口。点「创建游戏」，选择领袖、地图和速度，再点「开始游戏」「开启文明征程」。拖动平移，滚轮缩放，**Q / E** 旋转，**V** 切换资源标牌，**Y** 切换地块产出。点奖杯看各文明的胜利进度。面板中的分数胜利说明固定写着 300 回合，[结算代码](gemini-neon/src/js/engine/gameState.js)按联机、快速、标准、史诗分别设置为 200、250、300、400 回合。
+
+[原包说明](gemini-neon/README.txt) · [JavaScript 源码](gemini-neon/src/js/) · [网页实际加载的脚本](gemini-neon/src/dist/civ6_bundle.js) · [可选的本地存档服务](gemini-neon/start_server.py)
+
+直接打开 HTML 即可体验。需要将存档写入目录时，可在 `gemini-neon` 目录执行 `python start_server.py`。开发时注意，单改源码模块不会自动更新网页实际加载的打包脚本。
+
+**以下上手指南、架构说明和测试均对应 Dot 版。**
 
 ![罗马沿海开局，写实地貌视图](docs/screenshots/rome-zh.png)
 
@@ -12,7 +38,7 @@
 
 <a id="play"></a>
 
-## 五分钟开一局
+## Dot · 五分钟开一局
 
 1. [下载完整项目](https://github.com/Anooyman/Local-Civilization-VI/archive/refs/heads/main.zip)，解压到本地，也可以用下方命令克隆。
 2. 在根目录双击 **[index.html](index.html)**，用桌面版 Chrome 或 Edge 打开。保留同目录下的文件夹。无需安装 Node.js、Python 或启动服务器。
@@ -39,7 +65,7 @@ cd Local-Civilization-VI
 
 ![港口选址界面，同时显示相邻加成和全城收益](docs/screenshots/harbor-preview.png)
 
-## 首版能玩到哪里
+## Dot 版能玩到哪里
 
 | 系统 | 已实现 | 边界 |
 | --- | --- | --- |
