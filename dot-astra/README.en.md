@@ -1,6 +1,6 @@
 # Dot / 6.3 Astra · Player and developer guide
 
-[All three games](README.en.md) · [简体中文](DOT.md) · [Play](#play) · [Architecture](#architecture)
+[All three games](../README.en.md) · [简体中文](README.md) · [Play](#play) · [Architecture](#architecture)
 
 ![Exploring a map in English with the Ink style enabled](docs/screenshots/exploration-en.png)
 
@@ -11,14 +11,14 @@
 ## Dot · Play your first turns
 
 1. [Download the ZIP](https://github.com/Anooyman/Local-Civilization-VI/archive/refs/heads/main.zip) and extract the **whole folder**, or clone the repository with the commands below.
-2. Open **[index.html](index.html)** locally in desktop Chrome or Edge. Keep the neighboring folders in place. You do not need Node.js, Python, a server, or an account.
+2. Open **[index.html](index.html)** from the `dot-astra/` folder in desktop Chrome or Edge. Keep the neighboring folders in place. You do not need Node.js, Python, a server, or an account.
 3. Click **English** beside the globe in the top right. Switching languages reloads the page, so confirm pending selections first.
 4. Try **Rome / Heartland / Small / Capital founded / two opponents**. Leave the seed blank for a random world or enter a number to share a starting map with friends. Online sets the pace of a single-player match.
 5. Click the city name to choose production. Use **T** for technology and **V** for civics. **Enter** steps through pending tasks and **Shift + Enter** ends the turn. Choose Settler at setup if you want to place the capital yourself.
 
 ```sh
 git clone https://github.com/Anooyman/Local-Civilization-VI.git
-cd Local-Civilization-VI
+cd Local-Civilization-VI/dot-astra
 ```
 
 ![Language and world setup in the English lobby](docs/screenshots/lobby-en.png)
@@ -76,7 +76,7 @@ The browser loads plain HTML, CSS and JavaScript. No bundler, backend database o
 
 ## Development and testing
 
-Run from the repository root. Players can skip these steps.
+Run from the `dot-astra/` folder. Players can skip these steps.
 
 ```sh
 # Node.js, no npm install needed

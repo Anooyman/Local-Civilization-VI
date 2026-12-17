@@ -1,6 +1,6 @@
 # Dot / 6.3 Astra · 玩法与开发指南
 
-[返回三款游戏总览](README.md) · [English](DOT.en.md) · [上手](#play) · [技术架构](#architecture)
+[返回三款游戏总览](../README.md) · [English](README.en.md) · [上手](#play) · [技术架构](#architecture)
 
 ![罗马沿海开局，写实地貌视图](docs/screenshots/rome-zh.png)
 
@@ -11,14 +11,14 @@
 ## Dot · 五分钟开一局
 
 1. [下载完整项目](https://github.com/Anooyman/Local-Civilization-VI/archive/refs/heads/main.zip)，解压到本地，也可以用下方命令克隆。
-2. 在根目录双击 **[index.html](index.html)**，用桌面版 Chrome 或 Edge 打开。保留同目录下的文件夹。无需安装 Node.js、Python 或启动服务器。
+2. 在 `dot-astra/` 目录双击 **[index.html](index.html)**，用桌面版 Chrome 或 Edge 打开。保留同目录下的文件夹。无需安装 Node.js、Python 或启动服务器。
 3. 初次体验建议选 **罗马 / 丰饶大陆 / 小图 / 已有首都 / 两位对手**。想自己探索新地图就把种子留空。若想加快节奏，速度选「联机速度」。这只是节奏选项，游戏仍然是单人模式。
 4. 点城市名选择生产，按 **T** 安排科技，按 **V** 安排市政。按 **Enter** 逐项处理待办，再用 **Shift + Enter** 结束回合。想自己选首都位置，开局改选「远古开拓」。
 5. 右上角地球按钮可以切换中英文。语言切换会重载页面，请先确认正在编辑的选择。
 
 ```sh
 git clone https://github.com/Anooyman/Local-Civilization-VI.git
-cd Local-Civilization-VI
+cd Local-Civilization-VI/dot-astra
 ```
 
 ### 第一趟探索
@@ -76,7 +76,7 @@ cd Local-Civilization-VI
 
 ## 开发和验证
 
-在仓库根目录执行。只玩游戏可以跳过本节。
+在 `dot-astra/` 目录执行。只玩游戏可以跳过本节。
 
 ```sh
 # Node.js，无需 npm install

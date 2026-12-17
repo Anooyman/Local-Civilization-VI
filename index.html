@@ -1,85 +1,9 @@
 <!doctype html>
-<html lang="zh-CN"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="color-scheme" content="dark"><title>离线版《文明 VI》 v1.0 · 非官方规则实验版</title>
-<link rel="stylesheet" href="assets/layout.css">
-<link rel="stylesheet" href="assets/art.css">
-<link rel="stylesheet" href="assets/screen.css">
-<link rel="stylesheet" href="assets/atlas.css">
-<link rel="stylesheet" href="assets/cabinet.css">
-<link rel="stylesheet" href="assets/viewport.css">
-<link rel="stylesheet" href="assets/tree.css">
-<link rel="stylesheet" href="assets/orders.css">
-<link rel="stylesheet" href="assets/hud-reserve.css">
-<link rel="stylesheet" href="assets/hud.css">
-<link rel="stylesheet" href="assets/policy.css">
-<link rel="stylesheet" href="assets/chartroom.css">
-<link rel="stylesheet" href="assets/tabletop.css">
-<link rel="stylesheet" href="assets/gallery.css">
-<link rel="stylesheet" href="lang/locale.css">
-<link rel="stylesheet" href="assets/boost.css">
-<link rel="stylesheet" href="assets/controls.css">
-</head>
-<body>
-<header>
-<div class="logo" data-act="file" title="存档与新局">
-<svg width="43" height="51" viewBox="0 0 48 56" fill="none" stroke="#e5c27b" stroke-width="1.5" aria-hidden="true"><path d="M24 2L45 14V40L24 54L3 40V14Z"/><circle cx="24" cy="24" r="13"/><path fill="#ebcf89" d="M25 10L32 32L19 29Z"/><path fill="#5edbc9" stroke="#5edbc9" d="M20 17L11 29L17 29Z"/><path d="M10 34Q14 31 19 34T28 34T38 34M13 40Q17 37 21 40T30 40T36 40"/></svg>
-<div><h1>离线版《文明 VI》 v1.0</h1><small>CIV VI OFFLINE</small></div></div>
-<button id="crest" data-act="nation" title="文明与领袖"></button><div class="row" id="stats"></div>
-<div class="nav"><button data-act="research">科技</button><button data-act="civics" class="civic">市政</button><button data-act="civ">政策</button><button data-act="deal:1">交易</button><button data-act="diplomacy">外交</button><button data-act="empire">城市</button><button data-act="victory">胜局</button><button data-act="help">图鉴</button><button data-act="file">存档</button></div>
-</header>
-<div id="main">
-<div id="chart"><canvas id="terrain3d" hidden aria-hidden="true"></canvas><canvas id="map" aria-label="六角地图：左键选单位、右键下令；触屏点地格预览"></canvas>
-<div id="floating" class="float"></div>
-<section id="villageGift" hidden></section>
-<div class="float" id="tools"><button data-act="plus" title="放大">＋</button><button data-act="minus" title="缩小">−</button><button data-act="fit" title="全图">⤢</button><button data-act="home" title="回到首都">⌂</button><button data-act="rotateL" title="向左转 45°（Q）" aria-label="向左旋转">↶</button><button data-act="rotateR" title="向右转 45°（E）" aria-label="向右旋转">↷</button><button data-act="tilt" title="切换俯瞰角度（R）" aria-label="切换俯瞰角度">∠</button><button data-act="mapStyle" title="切换立体 / 平面地图">3D</button><button data-act="grid" title="显示或隐藏全局网格" aria-pressed="false">格</button><button data-act="yieldLens" title="显示或隐藏地块产出" aria-pressed="false">产</button><button data-act="motion" title="移动动画：正常／快速／轻动／关闭，Esc 跳过">动</button>
-<button data-act="terrainNames" title="显示地貌名称（L）" aria-label="切换地貌名称" aria-pressed="false" class="map-rule-glyph"><svg viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M7 2 12 5v6l-5 3-5-3V5zm10 0 5 3v6l-5 3-5-3V5zM7 14v5l5 3 5-3v-5M4 8h6M7 5v6"/></svg></button>
-<div id="mapPreferences"><button data-act="mapTheme" title="切换地图画风（M）">写实地貌</button><button id="stylePicker" title="选择地图画风" aria-label="选择地图画风" aria-controls="styleDeck" aria-expanded="false">▾</button><button data-act="adjacency" title="区域、建筑与相邻加成速查（A）">区域速查</button><button id="mapLegend" aria-haspopup="dialog"></button></div></div>
-<div class="float" id="atlas"><canvas id="mini" width="316" height="220" aria-label="点小地图快速定位"></canvas></div>
-<div class="float" id="ribbon">拖动平移　·　滚轮缩放　·　点选地块</div><div class="float" id="toast" role="status"></div>
-</div>
-<aside id="panel"><div id="scroll"><div id="detail"></div><hr><div id="lower"></div></div><div id="bottom"></div></aside>
-</div>
-<section id="styleDeck" aria-label="地图画风" hidden></section>
-<dialog id="modal"><div id="modalTitle" class="line"><h2 id="title"></h2><button class="plain" data-act="close" aria-label="关闭">✕</button></div><div id="content"></div></dialog>
-<input type="file" id="importer" hidden accept=".json,application/json">
-<template id="gameScripts">
-<script defer src='lang/names.js'></script>
-<script defer src="game/policy.js"></script>
-<script defer src="game/space.js"></script>
-<script defer src="game/resources.js"></script>
-<script defer src="game/engine.js"></script>
-<script defer src="game/intel.js"></script>
-<script defer src="game/world.js"></script>
-<script defer src="game/armies.js"></script>
-<script defer src="game/tactics.js"></script>
-<script defer src="data/civs.js"></script>
-<script defer src="data/maps.js"></script>
-<script defer src="game/contracts.js"></script>
-<script defer src="game/monuments.js"></script>
-<script defer src="game/cityrings.js"></script>
-<script defer src="game/progression.js"></script>
-<script defer src="game/atlas.js"></script>
-<script defer src="game/ART.js"></script>
-<script defer src="art/art.js"></script>
-<script defer src="renderer/motion.js"></script>
-<script defer src="renderer/terrain3d.js"></script>
-<script defer src="game/chart.js"></script>
-<script defer src="game/status.js"></script>
-<script defer src="game/panels.js"></script>
-<script defer src="game/town.js"></script>
-<script defer src="game/cabinet-reserve.js"></script>
-<script defer src="game/lineage.js"></script>
-<script defer src="assets/hud-reserve.js"></script>
-<script defer src="assets/city-reserve.js"></script>
-<script defer src="game/flow.js"></script>
-<script defer src="game/orders.js"></script>
-<script defer src="game/chartroom.js"></script>
-<script defer src="game/rules.js"></script>
-<script defer src="game/district-guide.js"></script>
-<script defer src="game/actions.js"></script>
-<script defer src='game/map-key.js'></script>
-<script defer src='game/controls.js'></script>
-</template>
-<script src='lang/start.js'></script>
-</body></html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>Dot / 6.3 Astra</title>
+<script>
+  location.replace("dot-astra/index.html" + location.search + location.hash);
+</script>
+<a href="dot-astra/index.html">打开 Dot / Open Dot</a>
+</html>

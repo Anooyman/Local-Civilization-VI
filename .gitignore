@@ -7,4 +7,7 @@ Thumbs.db
 /captures/
 /test-results/
 /HexCivilizations-*.json
+/dot-astra/captures/
+/dot-astra/test-results/
+/dot-astra/HexCivilizations-*.json
 /gemini-neon/saves/*.json

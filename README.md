@@ -10,7 +10,7 @@
 
 | 按键 | 作品与位置 | 单独启动 | 先读哪份说明 |
 | --- | --- | --- | --- |
-| **1** | Dot · 指定 6.3 Astra，仓库根目录 | 双击 [index.html](index.html)，中英文界面 | [Dot 玩法与开发指南](DOT.md) |
+| **1** | Dot · 指定 6.3 Astra · [dot-astra/](dot-astra/) | 双击 [dot-astra/index.html](dot-astra/index.html)，中英文界面 | [Dot 玩法与开发指南](dot-astra/README.md) |
 | **2** | Gemini Neon · [gemini-neon/](gemini-neon/) | 双击 [gemini-neon/index.html](gemini-neon/index.html)，中文界面，需 WebGL | [操作说明](gemini-neon/README.txt) |
 | **3** | DeepSeek · [deepseek/](deepseek/) | 安装 Node.js 20+ 后双击 [deepseek/启动游戏.bat](deepseek/启动游戏.bat)，中文界面 | [万境纪元完整手册](deepseek/README.md) |
 
@@ -58,8 +58,8 @@ node deepseek/server.mjs --open
 
 | 作品 | 页面与逻辑 | 渲染及验证 |
 | --- | --- | --- |
-| Dot | 根目录 [index.html](index.html)、[game/](game/)、[data/](data/)、[lang/](lang/) | [renderer/](renderer/) · [tests/](tests/) · [规则手册](DOT.md#architecture) |
+| Dot | [dot-astra/index.html](dot-astra/index.html)、[game/](dot-astra/game/)、[data/](dot-astra/data/)、[lang/](dot-astra/lang/) | [renderer/](dot-astra/renderer/) · [tests/](dot-astra/tests/) · [规则手册](dot-astra/README.md#architecture) |
 | Gemini Neon | [源码模块](gemini-neon/src/js/) · [页面加载的打包文件](gemini-neon/src/dist/civ6_bundle.js) | [WebGL 渲染](gemini-neon/src/js/renderer/) · 修改模块后须同步打包文件 |
 | DeepSeek | [本地服务](deepseek/server.mjs) · [规则](deepseek/src/game.js) · [数据](deepseek/src/data.js) | [3D 渲染](deepseek/src/render3d.js) · [测试](deepseek/tests/) · [原包验收记录](deepseek/docs/VERIFICATION.md) · [Three.js 许可](deepseek/vendor/THREE-LICENSE.txt) |
 
-根目录保留 Dot 的旧路径，已有书签仍可使用。项目为非官方个人实验，与《文明 VI》的开发商或发行商无隶属关系。反馈问题时请注明版本、浏览器、启动方式和复现步骤。
+根目录的 [index.html](index.html) 会自动跳转到 Dot。浏览器存档可能随文件路径变化，升级前请在旧版导出 JSON，再到新版导入。项目为非官方个人实验，与《文明 VI》的开发商或发行商无隶属关系。反馈问题时请注明版本、浏览器、启动方式和复现步骤。

@@ -10,7 +10,7 @@ I asked three AI tools, in plain language, to make an offline strategy game insp
 
 | Key | Project and location | Direct launch | Guide |
 | --- | --- | --- | --- |
-| **1** | Dot, with 6.3 Astra requested · repository root | Open [index.html](index.html). Chinese and English. | [Dot player and developer guide](DOT.en.md) |
+| **1** | Dot, with 6.3 Astra requested · [dot-astra/](dot-astra/) | Open [dot-astra/index.html](dot-astra/index.html). Chinese and English. | [Dot player and developer guide](dot-astra/README.en.md) |
 | **2** | [Gemini Neon](gemini-neon/) | Open [gemini-neon/index.html](gemini-neon/index.html). Chinese, WebGL required. | [Controls in Chinese](gemini-neon/README.txt) |
 | **3** | [DeepSeek · Myriad Epoch](deepseek/) | Install Node.js 20+ and double-click [deepseek/启动游戏.bat](deepseek/启动游戏.bat) on Windows. Chinese. | [Full manual in Chinese](deepseek/README.md) |
 
@@ -58,8 +58,8 @@ Select **开始新纪元** (new game), **曜川联邦** (science faction), **均
 
 | Project | Entry and logic | Rendering and checks |
 | --- | --- | --- |
-| Dot | Root [index.html](index.html), [game/](game/), [data/](data/), [lang/](lang/) | [renderer/](renderer/) · [tests/](tests/) · [architecture](DOT.en.md#architecture) |
+| Dot | [dot-astra/index.html](dot-astra/index.html), [game/](dot-astra/game/), [data/](dot-astra/data/), [lang/](dot-astra/lang/) | [renderer/](dot-astra/renderer/) · [tests/](dot-astra/tests/) · [architecture](dot-astra/README.en.md#architecture) |
 | Gemini Neon | [Source modules](gemini-neon/src/js/) · [bundle loaded by the page](gemini-neon/src/dist/civ6_bundle.js) | [WebGL](gemini-neon/src/js/renderer/) · Keep the bundle in sync when changing modules. |
 | DeepSeek | [Local server](deepseek/server.mjs) · [rules](deepseek/src/game.js) · [data](deepseek/src/data.js) | [3D renderer](deepseek/src/render3d.js) · [tests](deepseek/tests/) · [original verification notes](deepseek/docs/VERIFICATION.md) · [Three.js license](deepseek/vendor/THREE-LICENSE.txt) |
 
-Dot retains its original paths so existing bookmarks still work. These unofficial projects have no affiliation with the developers or publishers of Civilization VI. When reporting issues, include the edition, browser, launch method and steps to reproduce.
+The original [index.html](index.html) redirects to Dot. If you use browser saves, export them to JSON from the old version before upgrading, then import them in Dot. These unofficial projects have no affiliation with the developers or publishers of Civilization VI. When reporting issues, include the edition, browser, launch method and steps to reproduce.

@@ -16,7 +16,7 @@ if errorlevel 2 goto neon
 if errorlevel 1 goto dot
 goto done
 :dot
-start "" "%CD%\index.html"
+start "" "%CD%\dot-astra\index.html"
 goto done
 :neon
 start "" "%CD%\gemini-neon\index.html"

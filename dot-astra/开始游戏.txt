@@ -1,5 +1,5 @@
-Windows 双击 Play.cmd，按 1 选 Dot，2 选 Gemini Neon，3 选 DeepSeek（需要 Node.js 20+）。
-其他系统和各版本入口见 README.md。下方手册只介绍 Dot 版。
+Windows 双击上一级目录的 Play.cmd，按 1 选 Dot，2 选 Gemini Neon，3 选 DeepSeek（需要 Node.js 20+）。
+其他系统和各版本入口见 ../README.md。下方手册只介绍 Dot 版。
 
 离线版《文明 VI》 v1.0  /  本地单人策略游戏  /  非官方规则实验版
 =====================================================
@@ -146,5 +146,5 @@ https://civ6bbg.github.io/en_US/world_wonder_base_game.html
 https://civ6bbg.github.io/zh_Hans_CN/units_base_game.html
 
 仅开发者重跑测试需要另装 Node.js 或 Python、Playwright 和 Chromium，正常游戏完全不需要。
-在项目根目录执行 node tests/run.cjs 运行规则测试。界面测试可运行 python tests/controls.py 和 python tests/language-switch.py。
+在 dot-astra/ 目录执行 node tests/run.cjs 运行规则测试。界面测试可运行 python tests/controls.py 和 python tests/language-switch.py。
 可设置 CHROMIUM 环境变量指定 Chromium 可执行文件。
