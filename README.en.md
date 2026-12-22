@@ -1,20 +1,21 @@
-# Three offline strategy games built with AI
+# Four offline strategy games built with AI
 
-[简体中文](README.md)　|　**English**　·　[Download all three games](https://github.com/Anooyman/Local-Civilization-VI/archive/refs/heads/main.zip)　·　[Source map](#code)
+[简体中文](README.md)　|　**English**　·　[Download all four games](https://github.com/Anooyman/Local-Civilization-VI/archive/refs/heads/main.zip)　·　[Source map](#code)
 
-I asked three AI tools, in plain language, to make an offline strategy game inspired by Civilization VI. Dot and Gemini Neon produced two simplified takes on the game. DeepSeek created Myriad Epoch, with its own factions, technology tree and victory projects. Each went through several iterations with different prompts and tools.
+I asked four AI tools, in plain language, to make an offline strategy game inspired by Civilization VI. Dot and Gemini Neon produced two simplified takes on the game. DeepSeek created Myriad Epoch, with its own factions, technology tree and victory projects. Claude Code (Sonnet 5.6) made 寰宇纪元. I shared screenshots from Astra and DeepSeek during revisions. Each went through several iterations with different prompts and tools.
 
 ## Pick a game
 
-**Extract the entire ZIP. On Windows, double-click [Play.cmd](Play.cmd) in the root folder and press 1, 2 or 3.** You can also launch each project directly as shown below. GitHub displays the source when you click an HTML link. Open the extracted files locally in desktop Chrome or Edge.
+**Extract the entire ZIP. On Windows, double-click [Play.cmd](Play.cmd) in the root folder and press 1, 2, 3 or 4.** You can also launch each project directly as shown below. GitHub displays the source when you click an HTML link. Open the extracted files locally in desktop Chrome or Edge.
 
 | Key | Project and location | Direct launch | Guide |
 | --- | --- | --- | --- |
 | **1** | Dot, with 6.3 Astra requested · [dot-astra/](dot-astra/) | Open [dot-astra/index.html](dot-astra/index.html). Chinese and English. | [Dot player and developer guide](dot-astra/README.en.md) |
 | **2** | [Gemini Neon](gemini-neon/) | Open [gemini-neon/index.html](gemini-neon/index.html). Chinese, WebGL required. | [Controls in Chinese](gemini-neon/README.txt) |
 | **3** | [DeepSeek · Myriad Epoch](deepseek/) | Install Node.js 20+ and double-click [deepseek/启动游戏.bat](deepseek/启动游戏.bat) on Windows. Chinese. | [Full manual in Chinese](deepseek/README.md) |
+| **4** | [Claude Code · Sonnet 5.6 · 寰宇纪元](claude-sonnet/) | Node.js 20+ and WebGL 2. Run `node claude-sonnet/server.mjs --open`. Chinese. | [Controls and caveats](claude-sonnet/README.md#english) |
 
-All three run locally without an AI account, API key or commercial game files. Keep each folder intact and use separate saves.
+All four run locally without an AI account, API key or commercial game files. Keep each folder intact and use separate saves.
 
 | 1 · Dot | 2 · Gemini Neon | 3 · DeepSeek |
 | --- | --- | --- |
@@ -51,6 +52,12 @@ No `npm install` is needed. ES modules require the local server, so opening `dee
 
 Select **开始新纪元** (new game), **曜川联邦** (science faction), **均衡** (balanced), then **启程** (begin). Select a settler and press **B** to found a city. Click a highlighted tile to move. **Y** toggles yields, **Esc** clears selection to show victory routes, and **Enter/Space** ends the turn. For a cultural win, unlock 文明共鸣 and complete 万邦庆典.
 
+### 4 · Claude Code / Sonnet 5.6
+
+[![First turn after settling](docs/screenshots/sonnet-opening.png)](docs/screenshots/sonnet-opening.png)
+
+Run `node claude-sonnet/server.mjs --open` from the root. The default address is [127.0.0.1:8792](http://127.0.0.1:8792/). Close help, click **建立城市**, choose production and press **T** for research. Use **Space** for the next task. Deselect units before clicking the castle.
+
 <a id="architecture"></a>
 <a id="code"></a>
 
@@ -61,5 +68,6 @@ Select **开始新纪元** (new game), **曜川联邦** (science faction), **均
 | Dot | [dot-astra/index.html](dot-astra/index.html), [game/](dot-astra/game/), [data/](dot-astra/data/), [lang/](dot-astra/lang/) | [renderer/](dot-astra/renderer/) · [tests/](dot-astra/tests/) · [architecture](dot-astra/README.en.md#architecture) |
 | Gemini Neon | [Source modules](gemini-neon/src/js/) · [bundle loaded by the page](gemini-neon/src/dist/civ6_bundle.js) | [WebGL](gemini-neon/src/js/renderer/) · Keep the bundle in sync when changing modules. |
 | DeepSeek | [Local server](deepseek/server.mjs) · [rules](deepseek/src/game.js) · [data](deepseek/src/data.js) | [3D renderer](deepseek/src/render3d.js) · [tests](deepseek/tests/) · [original verification notes](deepseek/docs/VERIFICATION.md) · [Three.js license](deepseek/vendor/THREE-LICENSE.txt) |
+| Claude | [Game](claude-sonnet/index.html) · [Map and paths](claude-sonnet/core.js) | [Models](claude-sonnet/assets/) · [Local server](claude-sonnet/server.mjs) · [Three.js license](claude-sonnet/THREE-LICENSE.txt) |
 
 The original [index.html](index.html) redirects to Dot. If you use browser saves, export them to JSON from the old version before upgrading, then import them in Dot. These unofficial projects have no affiliation with the developers or publishers of Civilization VI. When reporting issues, include the edition, browser, launch method and steps to reproduce.

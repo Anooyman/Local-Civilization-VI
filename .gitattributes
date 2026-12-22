@@ -3,3 +3,8 @@
 *.json -text
 *.cmd text eol=crlf
 *.bat text eol=crlf
+
+# Preserve the original files from the packaged game byte for byte.
+claude-sonnet/assets/** -text
+claude-sonnet/assets/*.bin binary
+claude-sonnet/assets/*.glb binary
