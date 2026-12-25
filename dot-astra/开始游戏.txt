@@ -1,4 +1,4 @@
-Windows 双击上一级目录的 Play.cmd，按 1 选 Dot，2 选 Gemini Neon，3 选 DeepSeek（需要 Node.js 20+）。
+Windows 双击上一级目录的 Play.cmd，按 1 选 Dot，2 选 Gemini Neon，3 选 DeepSeek，4 选 Claude Sonnet（3、4 需要 Node.js 20+）。
 其他系统和各版本入口见 ../README.md。下方手册只介绍 Dot 版。
 
 离线版《文明 VI》 v1.0  /  本地单人策略游戏  /  非官方规则实验版

@@ -1,6 +1,6 @@
 # 万境纪元 · MYRIAD EPOCH v1.3
 
-[返回三款游戏总览](../README.md) · [English quick start](../README.en.md#play)
+[返回四款游戏总览](../README.md) · [English quick start](../README.en.md#play)
 
 > 收录说明　标题页的统计仍为旧版数字。当前代码中有 24 项科技、13 项市政和 11 类单位。以下保留原包的玩法说明与测试记录。
 

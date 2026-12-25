@@ -1,6 +1,6 @@
 # Dot / 6.3 Astra · Player and developer guide
 
-[All three games](../README.en.md) · [简体中文](README.md) · [Play](#play) · [Architecture](#architecture)
+[All four games](../README.en.md) · [简体中文](README.md) · [Play](#play) · [Architecture](#architecture)
 
 ![Exploring a map in English with the Ink style enabled](docs/screenshots/exploration-en.png)
 

@@ -17,14 +17,14 @@ I asked four AI tools, in plain language, to make an offline strategy game inspi
 
 All four run locally without an AI account, API key or commercial game files. Keep each folder intact and use separate saves.
 
-| 1 · Dot | 2 · Gemini Neon | 3 · DeepSeek |
-| --- | --- | --- |
-| [![Dot Rome](docs/screenshots/dot-opening.png)](docs/screenshots/dot-opening.png) | [![Gemini Neon Rome](docs/screenshots/neon-opening.png)](docs/screenshots/neon-opening.png) | [![Myriad Epoch opening](docs/screenshots/deepseek-opening.png)](docs/screenshots/deepseek-opening.png) |
-| 12 civilizations, 3D and 2D | 6 civilizations, 3D with unit close-ups | 8 original factions, 3D and overhead views |
-| Reach an exoplanet after Mars | Establish a Mars colony | Research star navigation and build the ark |
-| 500 turns at standard speed | 300 turns at standard speed | 140 turns until scoring |
+| 1 · Dot | 2 · Gemini Neon | 3 · DeepSeek | 4 · Claude |
+| --- | --- | --- | --- |
+| [![Dot Rome](docs/screenshots/dot-opening.png)](docs/screenshots/dot-opening.png) | [![Gemini Neon Rome](docs/screenshots/neon-opening.png)](docs/screenshots/neon-opening.png) | [![Myriad Epoch opening](docs/screenshots/deepseek-opening.png)](docs/screenshots/deepseek-opening.png) | [![First turn after settling](docs/screenshots/sonnet-opening.png)](docs/screenshots/sonnet-opening.png) |
+| 12 civilizations, 3D and 2D | 6 civilizations, 3D with unit close-ups | 8 original factions, 3D and overhead views | 2 factions, 3D map and unit models |
+| Reach an exoplanet after Mars | Establish a Mars colony | Research star navigation and build the ark | Research 星航 and build 星舟 |
+| 500 turns at standard speed | 300 turns at standard speed | 140 turns until scoring | No fixed turn limit |
 
-Click a first-turn screenshot to enlarge it. The two Rome starts use small maps of 23 × 17 and 40 × 26 respectively. Myriad Epoch uses 40 × 26. Map generators differ across projects.
+Click a first-turn screenshot to enlarge it. The two Rome starts use small maps of 23 × 17 and 40 × 26 respectively. Myriad Epoch uses 40 × 26 and Huanyu Epoch uses 26 × 18. Map generators differ across projects.
 
 <a id="play"></a>
 
@@ -53,8 +53,6 @@ No `npm install` is needed. ES modules require the local server, so opening `dee
 Select **开始新纪元** (new game), **曜川联邦** (science faction), **均衡** (balanced), then **启程** (begin). Select a settler and press **B** to found a city. Click a highlighted tile to move. **Y** toggles yields, **Esc** clears selection to show victory routes, and **Enter/Space** ends the turn. For a cultural win, unlock 文明共鸣 and complete 万邦庆典.
 
 ### 4 · Claude Code / Sonnet 5.6
-
-[![First turn after settling](docs/screenshots/sonnet-opening.png)](docs/screenshots/sonnet-opening.png)
 
 Run `node claude-sonnet/server.mjs --open` from the root. The default address is [127.0.0.1:8792](http://127.0.0.1:8792/). Close help, click **建立城市**, choose production and press **T** for research. Use **Space** for the next task. Deselect units before clicking the castle.
 

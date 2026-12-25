@@ -17,14 +17,14 @@
 
 四款游戏都在本地运行，游玩不需要 AI 账号、API 密钥或原版游戏。请保留各自的文件与子目录。四个版本的存档请分别使用。
 
-| 1 · Dot | 2 · Gemini Neon | 3 · DeepSeek |
-| --- | --- | --- |
-| [![Dot 罗马开局](docs/screenshots/dot-opening.png)](docs/screenshots/dot-opening.png) | [![Gemini Neon 罗马开局](docs/screenshots/neon-opening.png)](docs/screenshots/neon-opening.png) | [![万境纪元曜川开局](docs/screenshots/deepseek-opening.png)](docs/screenshots/deepseek-opening.png) |
-| 12 个文明，支持 3D 和 2D | 6 个文明，3D 地图与单位特写 | 8 个原创派系，3D 与俯视切换 |
-| 科技路线需飞抵系外行星 | 科技路线在火星殖民后获胜 | 研究星穹航行，再建星穹方舟 |
-| 标准速度 500 回合 | 标准速度 300 回合 | 纪年结算 140 回合 |
+| 1 · Dot | 2 · Gemini Neon | 3 · DeepSeek | 4 · Claude |
+| --- | --- | --- | --- |
+| [![Dot 罗马开局](docs/screenshots/dot-opening.png)](docs/screenshots/dot-opening.png) | [![Gemini Neon 罗马开局](docs/screenshots/neon-opening.png)](docs/screenshots/neon-opening.png) | [![万境纪元曜川开局](docs/screenshots/deepseek-opening.png)](docs/screenshots/deepseek-opening.png) | [![寰宇纪元第一回合建城后](docs/screenshots/sonnet-opening.png)](docs/screenshots/sonnet-opening.png) |
+| 12 个文明，支持 3D 和 2D | 6 个文明，3D 地图与单位特写 | 8 个原创派系，3D 与俯视切换 | 2 个阵营，3D 地图与单位模型 |
+| 科技路线需飞抵系外行星 | 科技路线在火星殖民后获胜 | 研究星穹航行，再建星穹方舟 | 研究星航，再建星舟 |
+| 标准速度 500 回合 | 标准速度 300 回合 | 纪年结算 140 回合 | 无固定回合上限 |
 
-上面三张图均为第一回合，可点开查看原图。两版罗马开局选了小图，分别为 23 × 17、40 × 26。《万境纪元》使用 40 × 26 地图。它们的地图生成方式不同。
+上面四张图均为第一回合，可点开查看原图。两版罗马开局选了小图，分别为 23 × 17、40 × 26。《万境纪元》使用 40 × 26 地图，《寰宇纪元》使用 26 × 18 地图。它们的地图生成方式不同。
 
 <a id="play"></a>
 
@@ -53,8 +53,6 @@ node deepseek/server.mjs --open
 点「开始新纪元」，选「曜川联邦」和「均衡」，点「启程」。选中开拓者，按 **B** 建城，点击高亮地块移动。**Y** 切换产出，**Esc** 取消选择后看「胜利之路」，**Enter / 空格** 结束回合。想走文化路线，可推行「文明共鸣」并完成「万邦庆典」。
 
 ### 4 · Claude Code / Sonnet 5.6 · 寰宇纪元
-
-[![寰宇纪元第一回合建城后](docs/screenshots/sonnet-opening.png)](docs/screenshots/sonnet-opening.png)
 
 从仓库根目录运行 `node claude-sonnet/server.mjs --open`，默认地址为 [127.0.0.1:8792](http://127.0.0.1:8792/)。关闭帮助，点「建立城市」，选生产，按 **T** 选科技。按 **空格** 切换待办。查看城市时先取消部队选择，再点城堡。选中部队点城名有可能让部队移动。
 

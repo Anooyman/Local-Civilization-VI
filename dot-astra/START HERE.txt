@@ -1,4 +1,4 @@
-WINDOWS   ../Play.cmd  |  1 Dot, 2 Gemini Neon, 3 DeepSeek (Node.js 20+)
+WINDOWS   ../Play.cmd  |  1 Dot, 2 Gemini Neon, 3 DeepSeek, 4 Claude Sonnet (3 and 4 need Node.js 20+)
 Other platforms and details: ../README.en.md. This guide covers Dot only.
 
 CIV VI OFFLINE v1.0  •  UNOFFICIAL SINGLE-PLAYER PROJECT

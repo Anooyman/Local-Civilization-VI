@@ -1,6 +1,6 @@
 # Dot / 6.3 Astra · 玩法与开发指南
 
-[返回三款游戏总览](../README.md) · [English](README.en.md) · [上手](#play) · [技术架构](#architecture)
+[返回四款游戏总览](../README.md) · [English](README.en.md) · [上手](#play) · [技术架构](#architecture)
 
 ![罗马沿海开局，写实地貌视图](docs/screenshots/rome-zh.png)
 
